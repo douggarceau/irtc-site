@@ -1600,7 +1600,7 @@ async function renderDirectory(){
   const box=document.getElementById('dirBody');
   if(!dataReady){
     box.replaceChildren(loadDone&&!db
-      ? el('div',{class:'gate'}, el('div',null, el('b',{text:'Members only'}), el('span',{text:'Sign in to claude.ai with your work email to see the directory, post projects and join working groups. Ask the consortium coordinator for an invitation if you do not have access.'})))
+      ? el('div',{class:'gate'}, el('div',null, el('b',{text:'Members only'}), el('span',{text:STATIC_SITE?'Member sign-in is coming soon. Until then, enjoy the research radar.':'Sign in with your work email to see the directory, post projects and join working groups. Ask the consortium coordinator for an invitation if you do not have access.'})))
       : el('div',{class:'empty',text:'Loading directory…'}));
     return;
   }
@@ -2126,7 +2126,7 @@ const HELP=[
   ['Getting started',[
     ['What is this site?','A members-only workspace for pediatric neuro-oncology researchers working on atypical teratoid/rhabdoid tumor (AT/RT). It gathers new research, trials, funding and drug development in one place, and lets members find each other, discuss and meet.'],
     ['What should I do first?','1. Complete your profile (organization, specialty, work email). 2. Join the working groups you care about. 3. Open “Today’s radar” to see what is new.'],
-    ['How do I sign in?','You sign in with your claude.ai account under your work email. If you cannot see member areas, ask the webmaster to invite you with Contributor access.'],
+    ['How do I sign in?','You sign in with your work email. If you cannot see member areas, ask the webmaster to invite you with Contributor access.'],
     ['How do I edit my profile?','Go to Member directory, find your card and click “Edit my profile”.']]],
   ['Research radar & data',[
     ['How fresh is the information?','Papers, preprints, trials and grants refresh every morning. The date and source of the last refresh appear at the top of “Moving forward”.'],
