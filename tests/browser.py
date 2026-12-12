@@ -44,10 +44,22 @@ async function run() {
     first('#entries .recordfoot button').click();
     item('briefTab').click();
     check(item('briefEntries').childElementCount===1 && !item('actions').hidden,'Save failed');
+    const original=frame.contentWindow.URL.createObjectURL;
+    const downloads=[];
+    frame.contentWindow.URL.createObjectURL=blob=>{ downloads.push(blob); return original(blob); };
+    doc.addEventListener('click',e=>{ if(e.target.download) e.preventDefault(); });
+    item('csv').click();
+    item('ris').click();
+    check(downloads.length===2 && (await downloads[0].text()).includes('https://clinicaltrials.gov/study/') &&
+      (await downloads[1].text()).includes('UR  - https://clinicaltrials.gov/study/'),'Export files');
+    frame.contentWindow.URL.createObjectURL=original;
     size();
     first('#briefEntries .recordfoot button').click();
     check(item('briefEntries').childElementCount===0,'Remove failed');
     item('back').click();
+    item('reset').click();
+    first('[data-topic="atrt"]').click();
+    check(item('heading').textContent==='AT/RT','Diagnosis jump');
     item('reset').click();
     item('query').value='medulloblastoma';
     item('query').dispatchEvent(new Event('input'));
@@ -98,6 +110,16 @@ def run():
             if result.returncode or '<output>passed</output>' not in result.stdout:
                 raise RuntimeError(result.stdout[:350] + '\n' + result.stderr[-450:])
             print('Browser passed at widths 1440, 1024, 390 and 320, including bundled preview')
+            if '--screens' in sys.argv:
+                output = Path('layout-checks')
+                output.mkdir(exist_ok=True)
+                for width, height in ((1440, 1000), (390, 844)):
+                    with tempfile.TemporaryDirectory() as profile:
+                        subprocess.run([browser, '--headless', '--disable-gpu', '--disable-background-networking',
+                            '--no-first-run', '--user-data-dir='+profile, '--hide-scrollbars',
+                            f'--window-size={width},{height}', '--virtual-time-budget=8000',
+                            f'--screenshot={output.resolve()}/{width}.png',
+                            f'http://127.0.0.1:{server.server_port}/research/'], check=True, timeout=50)
         finally:
             server.shutdown()
 

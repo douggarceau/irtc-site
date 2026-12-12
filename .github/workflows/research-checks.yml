@@ -15,4 +15,10 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: node --test tests/*.test.cjs
-      - run: python3 tests/browser.py
+      - run: python3 tests/browser.py --screens
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-layout-checks
+          path: layout-checks/*.png
+          retention-days: 1
+          if-no-files-found: error
