@@ -27,7 +27,7 @@ def pages():
       if child_only(p):yield p
     if stop or not d.get('nextPageToken'):break
     args['pageToken']=d['nextPageToken']
-def convert(p):
+def convert(p,expanded=False):
   idm=p['identificationModule']
   sm=p['statusModule']; dm=p.get('designModule',{})
   ivs=p.get('armsInterventionsModule',{}).get('interventions',[])
@@ -37,7 +37,10 @@ def convert(p):
   conditions=p.get('conditionsModule',{}).get('conditions',[])
   info=title+' '+' '.join(conditions)
   if not ONC.search(info) or re.search(r'(?i)\b(?:benign|non[- ]?malignant|non[- ]?cancer|non[- ]?oncolog|sickle cell|cerebral palsy|autism|healthy volunteers|ha?emangioma)\b',info): return
-  if ADULT.search(title) or re.search(r'\bHPV\b|papillomavirus|sun protection|ultraviolet radiation exposure|breast cancer awareness|healthy participants',title,re.I):return
+  if expanded:
+    from cohorts import trial_group
+    if trial_group(p) not in ('mixed','aya','survivorship'):return
+  if (not expanded and ADULT.search(title)) or re.search(r'\bHPV\b|papillomavirus|sun protection|ultraviolet radiation exposure|breast cancer awareness|healthy participants',title,re.I):return
   if not re.search(r'\byears?\b',p['eligibilityModule']['maximumAge'],re.I) and not PED.search(info+' '+summ) and not re.search(r'infant|baby|neonat|babies',info+' '+summ,re.I):return
   if re.search(r'\b18 (?:Days|Weeks|Months)\b',p['eligibilityModule'].get('minimumAge','')) and not PED.search(info+' '+summ):return
   if not ONC.search(title+' '+summ) and not any(tags(c)[0] not in ('general','care') for c in conditions):return

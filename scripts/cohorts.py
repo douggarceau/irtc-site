@@ -21,8 +21,9 @@ def classify(title, abstract=''):
     if re.search(r'child[\s‐-―-]+(?:turcotte[\s‐-―-]+)?pugh\b',title,re.I) and not PED.search(title):
         return 'unresolved'
     span = SPAN.search(text)
+    lead=abstract[:550]
     pediatric = PED.search(title) or GROUP.search(abstract) or re.search(
-        r'\b(?:pa?ediatric|childhood|children with|adolescents with|infants with)\b',abstract[:550],re.I)
+        r'\b(?:children with|adolescents with|infants with|(?:in|among|for|of|on|treating) (?:pa?ediatric|childhood)|^(?:pa?ediatric|childhood))\b',lead,re.I)
     if pediatric and (SURV.search(title) or (SURV.search(abstract[:220]) and re.search('childhood cancer',text,re.I))):
         return 'survivorship'
     if pediatric and (MODEL.search(title) or MODEL.search(abstract[:500]) and

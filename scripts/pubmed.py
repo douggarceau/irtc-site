@@ -15,12 +15,15 @@ def dateof(a):
     m=int(m) if m.isdigit() else dict(zip(calendar.month_abbr,range(13))).get(m[:3],0)
     try: return dt.date(int(a.findtext('Year','')),m,int(a.findtext('Day',''))).isoformat()
     except ValueError: return ''
-def article(a):
+def article(a,expanded=False):
     b=a.find('MedlineCitation/Article')
     if b is None: return
     title=value(b,'ArticleTitle')
     abstract=' '.join(clean(''.join(e.itertext())) for e in b.findall('Abstract/AbstractText'))
-    if not in_scope(title,abstract): return
+    if expanded:
+        from cohorts import classify
+        if classify(title,abstract)=='unresolved': return
+    elif not in_scope(title,abstract): return
     e=dateof(b.find('ArticleDate'))
     d=e or dateof(b.find('Journal/JournalIssue/PubDate')) or dateof(a.find('.//PubMedPubDate[@PubStatus="epublish"]'))
     if not d or not ago(365)<=d<=ago(0):return
