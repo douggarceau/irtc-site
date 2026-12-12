@@ -55,6 +55,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <input id="query" type="search" maxlength="180" aria-label="Search public research" placeholder="Search a diagnosis, drug, author or trial ID">
         </div>
+        <select id="population" aria-label="Study population or setting"><option value="">All groups</option></select>
         <select id="period" aria-label="Date range">
           <option value="1">Index day</option><option value="7">7 days</option><option value="30">30 days</option>
           <option value="90">90 days</option><option value="365" selected>Past year</option>
@@ -68,12 +69,18 @@
       </div>
       <div class="resultline">
         <span id="total" role="status"></span>
-        <button id="reset">Reset filters</button>
+        <button id="follow">Follow this feed</button><button id="reset">Reset filters</button>
       </div>
       <div id="entries"></div>
       <button id="more" class="wide" hidden>Show more records</button>
     </section>
     <aside id="locations">
+      <details class="panel" id="people">
+        <summary>Researchers</summary>
+        <div class="inside"><input type="search" id="person" placeholder="Author or investigator" aria-label="Researcher name">
+        <p class="small">Names as indexed. Initials can refer to different people. Only selected authors and investigators are available.</p>
+        <p class="small" role="status" id="peopleTotal"></p><ul id="peopleList"></ul><button class="wide" id="morePeople">More names</button></div>
+      </details>
       <details class="panel" id="directory" open>
         <summary>Worldwide facilities</summary>
         <div class="inside">
@@ -83,7 +90,7 @@
             <select id="category" aria-label="Facility type">
               <option value="">All types</option><option value="brain">Neuro-oncology</option>
               <option value="care">Treatment</option><option value="program">Programs</option>
-              <option value="trials">Trial sites</option><option value="research">Research</option>
+              <option value="trials">Trial sites</option><option value="research">Research</option><option value="grant">Grant recipients</option>
             </select>
           </div>
           <div class="resultline"><span id="facilityTotal" role="status"></span><button id="clearSites">Reset</button></div>
@@ -97,11 +104,18 @@
   </div>
   <section id="briefing" class="subpage" hidden>
     <div class="heading"><h2>My briefing</h2><button id="back" class="outline">Back to feed</button></div>
+    <section id="daily">
+      <h3>Daily briefing</h3>
+      <p id="dailyText" class="small"></p>
+      <div class="actions"><button id="openDaily">View today’s records</button><button id="unfollow">Stop following</button></div>
+    </section>
+    <h3>Saved records</h3>
     <p id="briefMeta"></p>
     <div id="actions" class="actions">
       <button id="print">Print / Save PDF</button>
       <button id="csv">Download CSV</button>
       <button id="ris">Export citations (RIS)</button>
+      <button id="email">Email draft (.eml)</button>
       <button id="clear">Clear briefing</button>
     </div>
     <p class="small" id="printNote">Public records only. Citations contain available metadata. Follow the original links for complete author lists, trial status and study limitations.</p>
@@ -114,30 +128,31 @@
   </section>
   <section id="methods" class="subpage" hidden>
     <div class="heading"><h2>How Enclave works</h2><button id="return" class="outline">Back to feed</button></div>
-    <p>Enclave is an independent AI-assisted project. This preview uses deterministic software to compare the index with saved source records. No language model runs in this page. Headlines may be automated or edited. Clinical findings have not been independently verified.</p>
+    <p>Enclave is an independent AI-assisted project. The release process retrieves original records and compares structured fields. This page runs no language model. Headlines are attributed to their sources. Clinical findings have not been independently verified.</p>
     <div class="metrics" id="metrics"></div>
     <h3>Sources and dates</h3>
     <p id="methodDate"></p>
-    <div class="table"><table><thead><tr><th>Source</th><th>Source snapshot (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>
+    <div class="table"><table><thead><tr><th>Source</th><th>Retrieved / requested</th><th>Check completed (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>
+    <h3>Screening benchmark</h3><p id="bench"></p><p id="claims"></p>
     <h3>Withheld records</h3><ul id="reasons"></ul>
     <h3>Review and correction history</h3>
-    <div id="history"></div>
+    <ul id="notices"></ul><div id="history"></div>
     <h3>What the checks cover</h3>
     <p>The index uses titles, dates, source names, topics, identifiers and registry fields. It checks for duplicates, missing data and possible correction notices. A source match only means that the stored fields agree. The software does not read the full paper or establish a treatment benefit.</p>
-    <p>The feed covers up to 365 days ending on the index date. Coverage depends on search limits and pediatric keywords. One record can have several topics. The registry filter requires a child-only age group and an upper age below 18. This omits some studies open to older participants. Registry updates may be administrative. Preprints can change, grants describe funded projects and announcements may reflect the source’s perspective.</p>
+    <p>The feed covers up to 365 days ending on the index date. Coverage depends on search limits and pediatric keywords. One record can have several topics. The pediatric category includes studies focused on children. Mixed-age trial eligibility does not establish enrollment of children. AYA means adolescents and young adults. Preclinical records are separate from clinical evidence. Some ambiguous studies are withheld. Registry updates may be administrative. Preprints can change, grants describe funded projects and announcements may reflect the source’s perspective.</p>
     <h3>Scientific review</h3>
     <ol id="layers">
-      <li>Source comparison covers saved metadata. Claim-level verification is pending.</li>
+      <li>Original registry fields and publication notices are checked against the source. Full-text claims remain outside this release.</li>
       <li>Independent model review is offline.</li>
       <li>Adversarial scientific review is offline.</li>
-      <li>Numerical checks cover registry fields. Statistical claims need separate review.</li>
-      <li>Topic checks use the local taxonomy. Medical terminology review is pending.</li>
+      <li>Numerical checks cover enrollment fields and one predefined published fraction. Statistical interpretation needs independent review.</li>
+      <li>Topic labels use local rules. Available MeSH identifiers come from PubMed. Clinical terminology review is incomplete.</li>
       <li>The index hides records that fail checks. Generated scientific analyses are disabled.</li>
-      <li>Checks repeat on load. Continuous retraction surveillance is pending.</li>
+      <li>Each audit inspects PubMed correction, concern and retraction links. Updates after the snapshot are not reflected here.</li>
       <li>Professional challenges and public discussions are disabled pending independent review.</li>
     </ol>
     <h3>Privacy and limitations</h3>
-    <p>Enter only public research terms. Never enter patient information. Searches run locally. Your briefing saves public record links in this browser when storage is available. No user accounts, messaging or clinical advice are provided.</p>
+    <p>Enter only public research terms. Never enter patient information. Searches run locally. Your briefing saves public links and followed categories locally when browser storage is available. No email is sent automatically. No user accounts, messaging or clinical advice are provided.</p>
   </section>
 </main>
 <footer class="wrap"><span>Enclave &nbsp; / &nbsp; Pediatric Oncology</span><span>Public research records · Development preview</span></footer>

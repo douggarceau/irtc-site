@@ -4,15 +4,11 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const core = require('../research/core.js');
-const snapshot = process.env.SNAPSHOT || path.join(__dirname,'../data/oncology');
-const base = {history:require('../research/history.json')};
-for (const name of ['latest','topics',...Object.keys(core.sources)]) {
-  base[name] = JSON.parse(fs.readFileSync(path.join(snapshot,name+'.json'),'utf8'));
-}
+const base = require('../scripts/review.cjs').snapshots();
 const now = Date.parse(base.latest.updated);
 const run = d=>core.audit(d,now);
 const paper = base.latest.items.find(n=>n.kind==='paper' && !core.ambiguous(n.title));
-const trial = base.latest.items.find(n=>n.trial && n.channels.includes('recruiting'));
+const trial = base.latest.items.find(n=>n.trial && n.channels.includes('recruiting') && base.trials.items.some(t=>t.nct===n.trial && core.childLimit(t.maxAge)));
 function sample(n=paper) {
   return structuredClone({...base,history:[],latest:{...base.latest,items:[n]}});
 }

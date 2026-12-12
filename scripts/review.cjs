@@ -8,12 +8,10 @@ const ROOT = path.resolve(__dirname,'..');
 const RULES = 'metadata-v1';
 const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-function snapshots(dir=path.join(ROOT,'data/oncology')) {
-  const inputs = {history:JSON.parse(fs.readFileSync(path.join(ROOT,'research/history.json'),'utf8'))};
-  for (const key of ['latest','topics',...Object.keys(core.sources)]) {
-    inputs[key] = JSON.parse(fs.readFileSync(path.join(dir,key+'.json'),'utf8'));
-  }
-  return inputs;
+function snapshots() {
+  const raw=JSON.parse(require('node:child_process').execFileSync('python3',
+    [path.join(ROOT,'scripts/publish.py'),'--candidates'],{maxBuffer:12*1024*1024}));
+  return require('./publication.cjs').inputs(raw);
 }
 
 // A refresh timestamp alone does not change evidence. A content edit or rule change does.

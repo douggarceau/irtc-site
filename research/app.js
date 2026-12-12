@@ -1,7 +1,7 @@
 /* Public staging only. No account, backend SDK, telemetry or patient inputs. */
 (() => {
   'use strict';
-  const {audit, sources, fold, safeURL} = Enclave;
+  const {release, sources, fold, safeURL} = Enclave;
   const $ = id => document.getElementById(id);
   const el = (tag,value,cls) => {
     const node = document.createElement(tag);
@@ -34,10 +34,11 @@
   const matches = (s,terms) => terms.every(t=>s.includes(t));
   const compact = matchMedia('(max-width: 780px)');
   const bundle = $('snapshotData');
+  const scopeNames = {pediatric:'Pediatric focus',mixed:'Mixed ages',aya:'Adolescent & young adult',preclinical:'Preclinical',survivorship:'Survivorship',announcement:'Announcement'};
   const modes = {
     all:'All',trials:'Trials',papers:'Articles',preprints:'Preprints',funding:'Grants',news:'News',
     recruiting:'Recruiting',results:'Results posted',guidance:'Guidelines & reviews',
-    industry:'Industry',advances:'Research advances',teams:'Care teams',caregivers:'Caregivers',regulatory:'Regulatory'
+    industry:'Industry',advances:'Research advances',teams:'Care teams',caregivers:'Caregivers',regulatory:'Regulatory',meetings:'Meetings'
   };
   const pageNames = {feed:'workspace',brief:'briefing',method:'methods'};
   const storageKey = 'enclave.public.briefing.v1';
@@ -63,7 +64,7 @@
   }
   async function load() {
     if (bundle) return JSON.parse(bundle.textContent);
-    const names = ['topics','latest','centers','sites','history',...Object.keys(sources)];
+    const names = ['topics','latest','centers','history'];
     const pairs = await Promise.all(names.map(async k=>{
       try {
         const res = await fetch(k==='history' ? 'history.json' : '../data/oncology/'+k+'.json',
@@ -181,13 +182,13 @@
     $('rss').hidden = !!bundle;
     $('rss').href = '../feeds/'+(trialFeed ? topic==='brain'?'brain-trials':'trials' : topic)+'.xml';
     $('rss').textContent = trialFeed ? 'Trial RSS' : 'Topic RSS';
-    // Legacy RSS does not implement the preview's review ledger.
-    if (data.history.some(event=>event.action==='hold')) $('rss').hidden = true;
-    $('rss').title = 'Existing feed, before preview checks';
+
+    
+    $('rss').title = 'Screened records for this topic';
     const terms = tokens($('query').value);
     const cutoff = new Date(Date.parse(report.asOf)-(Number($('period').value)-1)*86400000).toISOString().slice(0,10);
     const status = $('status').value, phase = $('phase').value, country = $('country').value;
-    list = report.rows.filter(r=>isTopic(r,topic) && r.date>=cutoff &&
+    list = report.rows.filter(r=>(!$('population').value || r.population===$('population').value) && isTopic(r,topic) && r.date>=cutoff &&
       (mode==='all' || r.channels.includes(mode)) && matches(r.search,terms) &&
       (!isTrial() || ((!status || r.status===status) && (!phase || r.phase?.includes(phase)) &&
         (!country || r.countries?.includes(country)))));
@@ -211,11 +212,12 @@
     h.append(link(r.title,r.url));
     a.append(meta,h);
     if (r.nct) a.append(el('p',[pretty(r.status),...r.phase.filter(v=>v!=='N/A'),r.age].join(' · '),'registry'));
+    if (r.population!=='pediatric') meta.append(el('span',scopeNames[r.population],'scope'));
     const id = r.nct || (r.pmid ? 'PMID '+r.pmid : r.award || r.preprint);
     const source = el('div',null,'byline');
     source.append(el('span',r.source));
     if (id) source.append(el('span',id));
-    if (r.key==='news') source.append(el('span','Edited headline'));
+    if (r.key==='news') source.append(el('span','Source headline'));
     if (r.key==='preprints') source.append(el('span','Peer review unconfirmed'));
     a.append(source);
     const foot = el('div',null,'recordfoot'), details = el('details'), body = el('div',null,'detail');
@@ -225,7 +227,12 @@
       v.append(el('strong',key+'  '),String(value));
       body.append(v);
     }
-    fact('Index',sources[r.key]);
+    fact('Source',sources[r.key]);
+    fact('Evidence type',r.level);
+    fact('Scope',scopeNames[r.population]);
+    fact('Limitations',r.limit);
+    fact('Evidence fingerprint',r.evidence);
+    if (r.mesh?.length) fact('PubMed MeSH identifiers',r.mesh.join(', '));
     fact('Source snapshot',r.updated ? timestamp(r.updated) : 'No retrieval timestamp');
     fact('Topic matches',r.topics.map(name).join(' · '));
     if (r.nct) {
@@ -233,7 +240,7 @@
       fact('Interventions listed',r.therapies.join(', '));
       fact('Countries',r.countries.join(', '));
       fact('Locations listed',r.sites);
-      fact('Registry enrollment field',r.enroll);
+      fact('Registry enrollment ('+pretty(r.enrollmentType)+')',r.enroll);
       fact('First posted',date(r.first));
       if (r.results) body.append(link('Results posted '+date(r.results),r.url+'?tab=results'));
       body.append(el('p','Confirm recruitment, eligibility and enrollment details at the registry.'));
@@ -242,10 +249,10 @@
     fact('Indexed authors',r.authors);
     fact('Investigators listed',r.investigators?.join(', '));
     if (r.doi && /^10\.\d{4,9}\/\S+$/.test(r.doi)) body.append(link('DOI '+r.doi,'https://doi.org/'+r.doi));
-    body.append(el('p','Index fields match the saved source record. No clinical verification.'));
+    body.append(el('p','Source fields were screened at the displayed time. No clinical verification.'));
     const hist = data.history.filter(h=>h.url.replace(/\/$/,'')===r.url.replace(/\/$/,''));
     for (const item of hist) body.append(el('p',item.date+' · '+pretty(item.action)+' · '+item.reason));
-    body.append(link('Open original record ↗',r.url));
+    body.append(link('Open original record ↗',r.url),button('Download a challenge form · local only',()=>form(r),'challenge'));
     details.append(el('summary',r.nct?'Trial & source details':'Source details'),body);
     const toggle = button('',()=>{
       if (saved.has(r.url)) saved.delete(r.url); else saved.add(r.url);
@@ -288,7 +295,7 @@
       ['Study',r=>r.title],['Status',r=>pretty(r.status)],['Phase',r=>r.phase.join(', ')],
       ['Age range',r=>r.age],['Conditions',r=>r.conditions.join(', ')],
       ['Interventions listed',r=>r.therapies.join(', ')],['Sponsor',r=>r.source],
-      ['Enrollment field',r=>r.enroll],['Locations listed',r=>r.sites],
+      ['Enrollment',r=>r.enroll==null?'':r.enroll+' · '+pretty(r.enrollmentType)],['Locations listed',r=>r.sites],
       ['Countries',r=>r.countries.join(', ')],['First posted',r=>date(r.first)],
       ['Results posted',r=>r.results ? date(r.results) : '']
     ]) {
@@ -302,13 +309,97 @@
     }
     $('comparison').append(head,body);
   }
+  const followKey='enclave.public.follow.v1';
+  let subscription=null;
+  function personalize(){
+    try{
+      const f=JSON.parse(localStorage.getItem(followKey));
+      if(f && (f.topic==='all'||report.topics.has(f.topic)) && Object.hasOwn(modes,f.mode) &&
+          (!f.scope || Object.hasOwn(scopeNames,f.scope))) subscription=f;
+    }catch{}
+    $('follow').onclick=()=>{
+      subscription={topic,mode,scope:$('population').value};
+      try{localStorage.setItem(followKey,JSON.stringify(subscription));}catch{persistent=false;}
+      go('brief');
+    };
+    $('unfollow').onclick=()=>{
+      subscription=null;
+      try{localStorage.removeItem(followKey);}catch{}
+      renderBrief();
+    };
+    $('openDaily').onclick=()=>{
+      if(!subscription)return;
+      $('period').value='1';
+      $('population').value=subscription.scope;
+      setTopic(subscription.topic,subscription.mode);
+      go('feed');
+    };
+    $('email').onclick=()=>{
+      const lines=['X-Unsent: 1','Subject: Enclave public research records '+report.asOf,
+        'MIME-Version: 1.0','Content-Type: text/plain; charset=UTF-8','Content-Transfer-Encoding: 8bit','',
+        'Public research index. Not clinically validated. Source check '+report.updated,''];
+      for(const r of picks()) lines.push(r.title,r.source+' | '+r.date,r.level+' | '+r.population,r.limit,r.url,'');
+      download('eml','message/rfc822',lines.join('\r\n'));
+    };
+  }
+  function daily(){
+    $('openDaily').hidden=$('unfollow').hidden=!subscription;
+    if(!subscription){$('dailyText').textContent='Choose “Follow this feed” to track a topic, channel and population on the latest index day.';return;}
+    const {topic:t,mode:m,scope}=subscription;
+    const n=report.rows.filter(r=>r.date===report.asOf && isTopic(r,t) &&
+      (m==='all'||r.channels.includes(m)) && (!scope||r.population===scope)).length;
+    $('dailyText').textContent=[name(t),modes[m],scopeNames[scope]||'All groups',date(report.asOf),
+      n+' records on the index day'].join(' · ');
+    $('openDaily').textContent='Open index day';
+  }
+  function researchers(){
+    const names=new Map();
+    for(const r of report.rows){
+      const labels=r.investigators || (r.authors||'').split(' … ');
+      for(const person of labels.filter(Boolean)){
+        const id=fold(person);
+        if(!names.has(id)) names.set(id,{person,num:0});
+        names.get(id).num++;
+      }
+    }
+    let size=8;
+    const sorted=[...names.values()].sort((a,b)=>a.person.localeCompare(b.person,'en'));
+    const drawPeople=()=>{
+      const q=tokens($('person').value);
+      const rows=sorted.filter(v=>matches(fold(v.person),q));
+      $('peopleTotal').textContent=count(rows.length)+' indexed names';
+      $('peopleList').replaceChildren(...rows.slice(0,size).map(x=>{
+        const li=el('li');
+        li.append(button(x.person+' · '+x.num,()=>{
+          $('reset').click();
+          $('query').value=x.person;
+          draw();
+          $('heading').scrollIntoView({block:'start'});
+        }));
+        return li;
+      }));
+      $('morePeople').hidden=rows.length<=size;
+    };
+    $('person').oninput=()=>{size=8;drawPeople();};
+    $('morePeople').onclick=()=>{size+=20;drawPeople();};
+    drawPeople();
+  }
+  function form(r){
+    const lines=['Enclave | Draft for scientific review','Local file only. No submission has been made.',
+      'Do not include patient information.','',r.title,r.url,'Record date '+r.date,
+      'Source checked '+r.updated,'Evidence SHA-256 '+r.evidence,'',
+      'Specific disputed statement or field','','Reason','','Primary evidence URL or DOI','',
+      'Proposed correction','','Potential safety concern','','Conflicts of interest',''];
+    download('txt','text/plain;charset=utf-8',lines.join('\n'));
+  }
   function renderBrief() {
+    daily();
     const rows = picks(), missing = saved.size-rows.length;
     $('briefMeta').textContent = (rows.length ? count(rows.length)+' saved · ' : 'Use “Add to briefing” on a record. ')+
       (persistent ? 'Public links saved in this browser.' : 'Storage unavailable. Selections last until you close or reload this page.')+
       (missing ? ' '+missing+' unavailable or held for review. These are excluded from exports.' : '');
     $('actions').hidden = !saved.size;
-    for (const id of ['print','csv','ris']) $(id).hidden = !rows.length;
+    for (const id of ['print','csv','ris','email']) $(id).hidden = !rows.length;
     compare(rows);
     $('briefEntries').replaceChildren(...rows.map(r=>card(r,true)));
   }
@@ -320,8 +411,16 @@
     }
     for (const s of report.diagnostics) {
       const tr = el('tr');
-      for (const val of [sources[s.key],s.updated?.replace('T',' ').replace('Z','') || 'Unavailable',count(s.count),s.state]) tr.append(el('td',val));
+      for (const val of [sources[s.key],s.returned+' / '+s.requested,s.updated?.replace('T',' ').replace('Z','') || 'Unavailable',count(s.count),s.state]) tr.append(el('td',val));
       $('sourceTable').append(tr);
+    }
+    const score=report.benchmark;
+    $('bench').textContent=score.exact+' of '+score.size+' exact classifications on authored screening cases. Inclusion precision '+(score.precision*100).toFixed(1)+'%, recall '+(score.recall*100).toFixed(1)+'%. Independent clinical accuracy has not been measured.';
+    $('claims').textContent=report.registry+' registry entries matched structured source fields. '+report.headings+' displayed papers have MeSH identifiers. Scientific claims approved by AI or physicians: 0.';
+    for(const notice of report.corrections){
+      const li=el('li','Held PMID '+notice.affected+' · ');
+      li.append(link('Notice '+notice.notice,'https://pubmed.ncbi.nlm.nih.gov/'+notice.notice+'/'));
+      $('notices').append(li);
     }
     for (const [why,n] of Object.entries(report.held)) $('reasons').append(el('li',count(n)+' · '+why));
     if (visible===report.checked) $('reasons').append(el('li','No records withheld by these checks.'));
@@ -335,17 +434,17 @@
   function directory() {
     const entries = new Map();
     let limit = 8;
-    const grants = (data.grants?.items || []).filter(g=>g.org && g.country).map(g=>({
+    const grants = report.grants.filter(g=>g.org && g.country).map(g=>({
       name:g.org,city:g.city,country:g.country,kind:'Grant recipient',source:'NIH RePORTER',url:g.url,topics:g.topics
     }));
-    const dirSources = [data.centers,data.sites];
+    const dirSources = [data.centers,{items:report.locations}];
     const records = [...dirSources.flatMap(d=>Array.isArray(d?.items)?d.items:[]),...grants];
-    $('siteWarning').hidden = dirSources.every(d=>Array.isArray(d?.items)) && !!data.grants;
+    $('siteWarning').hidden = dirSources.every(d=>Array.isArray(d?.items)) && !!report.grants;
     for (const s of records) {
       const url = s.url || (/^NCT\d{8}$/.test(s.trial)?'https://clinicaltrials.gov/study/'+s.trial:'');
       if (!s.name || !s.country || !s.kind || !safeURL(url) || !Array.isArray(s.topics)) continue;
-      const alias = fold(s.name).replace(/^the /,'').replace(/\bsaint\b/g,'st').replace(/^childrens hospital boston$/,'boston childrens hospital');
-      const key = [alias,fold(s.city),fold(s.country)].join('|');
+      const alias = fold(s.name).replace(/^the /,'').replace(/\buniv\b/g,'university').replace(/\bcentre\b/g,'center').replace(/\bchildrens hospital of philadelphia\b/g,'chop').replace(/\bsaint\b/g,'st').replace(/^childrens hospital boston$/,'boston childrens hospital');
+      const key = [alias,fold(s.city).replace(/^muenster$/,'munster').replace(/^zuerich$/,'zurich'),fold(s.country)].join('|');
       if (!entries.has(key)) entries.set(key,{...s,links:new Map(),kinds:new Set(),search:'',brain:false});
       const v = entries.get(key);
       v.links.set(url,s.kind+' · '+(s.source || s.trial));
@@ -355,8 +454,8 @@
     }
     const sites = [...entries.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
     options('region',sites.map(s=>s.country));
-    const groups = {care:['Treatment','Care & research'],program:['Pediatric program','Shared care'],
-      trials:['Trial site'],research:['Trial network','Research lab','Grant recipient','Care & research']};
+    const groups = {grant:['Grant recipient'],care:['Treatment','Care & research'],program:['Pediatric program','Shared care'],
+      trials:['Trial site'],research:['Trial network','Research lab','Care & research']};
     function drawSites() {
       const terms = tokens($('facility').value), country = $('region').value, group = $('category').value;
       const rows = sites.filter(s=>(!country || s.country===country) && matches(s.search,terms) &&
@@ -379,18 +478,19 @@
   }
   async function start() {
     data = await load();
-    report = audit(data);
+    report = release(data);
     for (const r of report.rows) r.search = fold([r.title,r.source,r.label,r.authors,r.nct,r.pmid,r.doi,
       r.therapies,r.conditions,r.investigators,r.countries,r.award,...r.topics.map(name)].join(' '));
     $('snapshot').textContent = timestamp(report.updated);
     $('snapshot').dateTime = report.updated;
-    const alert = report.diagnostics.filter(d=>!d.valid || d.state==='Over 24 hours old');
+    const alert = report.diagnostics.filter(d=>!d.valid || d.state==='Over 24 hours old' || d.state==='Partial coverage');
     $('message').hidden = !alert.length;
     $('message').textContent = alert.map(d=>sources[d.key]+' · '+d.state).join(' / ');
-    restoreSaved(); updateSaved(); restoreRoute(); tree(); channels(); methods();
-    for (const id of ['query','period','phase','status','country']) $(id).oninput = ()=>{limit=15;draw();};
+    for(const [k,v] of Object.entries(scopeNames)) $('population').add(new Option(v,k));
+    restoreSaved(); updateSaved(); restoreRoute(); tree(); channels(); methods(); personalize(); researchers();
+    for (const id of ['query','period','phase','status','country','population']) $(id).oninput = ()=>{limit=15;draw();};
     $('more').onclick = ()=>{limit+=15;draw();};
-    $('reset').onclick = ()=>{$('period').value='365';setTopic('all','all');};
+    $('reset').onclick = ()=>{$('population').value='';$('period').value='365';setTopic('all','all');};
     for (const id of Object.keys(pageNames)) $(id+'Tab').onclick = ()=>go(id);
     $('quality').onclick = ()=>go('method');
     $('mobileBrain').onclick = ()=>setTopic('brain','trials');

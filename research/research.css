@@ -199,3 +199,20 @@ footer{padding-block:25px;border-top:1px solid var(--line);flex-wrap:wrap}
   #comparison th,#comparison td{min-width:0;font-size:9pt;padding:5px}
   #comparison tr{break-inside:avoid}
 }
+
+#population{width:137px}
+.scope{color:var(--cream);font-size:12px}
+#people{margin-bottom:12px}
+#peopleList{list-style:none;padding:0}
+#people .small{margin:9px 0}
+#peopleList li{border-top:1px solid var(--line);padding:9px 0}
+#peopleList button{text-align:left}
+#daily{padding:18px;background:var(--panel);margin:20px 0}
+#daily .actions{margin:12px 0 0}
+.detail .challenge{white-space:normal;text-align:left}
+@media(max-width:1200px){
+  .center>.filters:not(#trialOptions){display:grid;grid-template-columns:1fr 1fr}
+  .search{grid-column:1/-1}
+  #population,#period{width:100%}
+}
+@media print{#daily{display:none}}

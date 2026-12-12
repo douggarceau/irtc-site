@@ -2,7 +2,7 @@ name: Enclave public research checks
 on:
   push:
     branches: [enclave-next]
-    paths: ["research/**", "scripts/**", "tests/**", ".github/workflows/research-checks.yml"]
+    paths: ["index.html", "data/oncology/**", "feeds/**", "research/**", "scripts/**", "tests/**", ".github/workflows/research-checks.yml"]
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - run: python3 scripts/publish.py --check
       - run: python3 -m unittest discover -s tests -v
       - run: node --test tests/*.test.cjs
       - run: python3 tests/browser.py --screens

@@ -42,7 +42,7 @@ async function run() {
     item('status').value='RECRUITING';
     item('status').dispatchEvent(new Event('input'));
     check(first('#entries .registry')?.textContent.startsWith('Recruiting'),'Status filter');
-    first('#entries .recordfoot button').click();
+    first('#entries .recordfoot > button').click();
     item('briefTab').click();
     check(item('briefEntries').childElementCount===1 && !item('actions').hidden,'Save failed');
     const original=frame.contentWindow.URL.createObjectURL;
@@ -51,18 +51,19 @@ async function run() {
     doc.addEventListener('click',e=>{ if(e.target.download) e.preventDefault(); });
     item('csv').click();
     item('ris').click();
-    check(downloads.length===2 && (await downloads[0].text()).includes('https://clinicaltrials.gov/study/') &&
+    item('email').click();
+    check(downloads.length===3 && (await downloads[2].text()).includes('X-Unsent: 1') && (await downloads[0].text()).includes('https://clinicaltrials.gov/study/') &&
       (await downloads[1].text()).includes('UR  - https://clinicaltrials.gov/study/'),'Export files');
     frame.contentWindow.URL.createObjectURL=original;
     size();
     item('back').click();
-    doc.querySelectorAll('#entries .recordfoot button')[1].click();
+    doc.querySelectorAll('#entries .recordfoot > button')[1].click();
     item('briefTab').click();
     check(!item('compare').hidden && doc.querySelectorAll('#comparison thead a').length===2,'Compare trials');
     size();
-    first('#briefEntries .recordfoot button').click();
+    first('#briefEntries .recordfoot > button').click();
     check(item('compare').hidden,'Clear comparison');
-    first('#briefEntries .recordfoot button').click();
+    first('#briefEntries .recordfoot > button').click();
     check(item('briefEntries').childElementCount===0,'Remove failed');
     item('back').click();
     item('reset').click();
@@ -77,6 +78,16 @@ async function run() {
     item('facility').dispatchEvent(new Event('input'));
     check(item('facilities').textContent.includes('Boston'),'Directory filter');
     size();
+    item('reset').click();
+    item('people').open=true;
+    check(item('peopleList').children.length>0,'Researcher index');
+    item('population').value='aya';
+    item('population').dispatchEvent(new Event('input'));
+    check(first('#entries .scope')?.textContent==='Adolescent & young adult','Age cohort');
+    item('follow').click();
+    check(!item('openDaily').hidden && item('dailyText').textContent.includes('Adolescent'),'Daily topic');
+    item('openDaily').click();
+    check(item('period').value==='1','Daily filter');
     item('methodTab').click();
     check(item('sourceTable').childElementCount===5,'Source table');
     size();

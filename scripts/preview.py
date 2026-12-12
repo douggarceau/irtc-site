@@ -8,7 +8,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = ROOT / 'research'
-SNAPSHOTS = ('topics', 'latest', 'pubs', 'trials', 'preprints', 'grants', 'news', 'centers', 'sites')
+SNAPSHOTS = ('topics', 'latest', 'centers')
 
 
 def encoded(raw):
@@ -28,9 +28,8 @@ def preview():
     scripts = [(PAGE / name).read_text(encoding='utf-8') for name in ('core.js', 'app.js')]
     data = {n: json.loads((ROOT / 'data' / 'oncology' / (n+'.json')).read_text(encoding='utf-8')) for n in SNAPSHOTS}
     data['history'] = json.loads((PAGE / 'history.json').read_text(encoding='utf-8'))
-    for key in ('latest', 'trials', 'news'):
-        for row in data[key]['items']:
-            row.pop('summary', None)
+    if data['latest'].get('schema')!=2 or data['latest']['history']!=data['history']:
+        raise ValueError('No current gated release')
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     html = html.replace("script-src 'self'", 'script-src ' + ' '.join(map(digest, scripts)))
     html = html.replace("style-src 'self'", 'style-src ' + digest(css))

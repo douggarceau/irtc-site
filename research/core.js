@@ -56,7 +56,15 @@ const Enclave = (() => {
   }
   function checkTrial(s,n,asOf) {
     const event = s.events?.[0];
-    if (s.nct !== n.trial || !childLimit(s.maxAge) || !trialStatuses.has(s.status) ||
+    const years = t => {
+      const m=/^(\d+(?:\.\d+)?) (year|month|week|day|hour|minute)s?$/i.exec(t);
+      return m ? Number(m[1])/({year:1,month:12,week:52,day:365,hour:8760,minute:525600})[m[2].toLowerCase()] : NaN;
+    };
+    const lo=years(s.minAge),hi=years(s.maxAge);
+    const range = childLimit(s.maxAge) ? (!s.minAge || lo<=hi) :
+      (s.cohort==='mixed' && lo<18 && hi>=18) || (s.cohort==='aya' && lo<=hi && hi>=18 && hi<=39) ||
+      (s.cohort==='survivorship' && lo>=18 && lo<=hi);
+    if (s.nct !== n.trial || !range || !trialStatuses.has(s.status) ||
         !day(s.firstPosted) || s.firstPosted > n.date || !day(s.lastUpdate) || s.lastUpdate > asOf ||
         (s.results && (!day(s.results) || s.results < s.firstPosted || s.results > asOf)) ||
         ![s.phase,s.conditions,s.countries,s.therapies].every(strings) ||
@@ -168,22 +176,46 @@ const Enclave = (() => {
     rows.sort((a,b)=>b.date.localeCompare(a.date));
     return {asOf,updated:index.updated,checked:index.items.length,held,rows,diagnostics,topics};
   }
+  function release(data,now=Date.now()){
+    const index=data.latest;
+    if(index?.schema!==2 || !stamp(index.updated) || Date.parse(index.updated)>now+300000 ||
+        !Array.isArray(index.items) || !Array.isArray(data.topics) ||
+        !Array.isArray(index.history) || JSON.stringify(index.history)!==JSON.stringify(data.history))
+      throw Error('Missing release or stale review history');
+    const asOf=index.updated.slice(0,10);
+    const holds=ledger(data.history,asOf),topics=new Map();
+    for(const t of data.topics) for(const v of [t,...t.children]) topics.set(v.id,{parent:t.id,label:v.label});
+    const seen=new Set();
+    for(const row of index.items){
+      const key=row.url?.replace(/\/$/,'');
+      if(!safeURL(row.url) || seen.has(key) || holds.get(key)?.action==='hold' ||
+         !/^[0-9a-f]{64}$/.test(row.evidence) || !text(row.level) || !text(row.limit) ||
+         !text(row.title) || !Object.hasOwn(sources,row.key) || row.updated!==index.updated ||
+         !day(row.date) || !row.topics.every(t=>topics.has(t)) || !strings(row.channels) || 'summary' in row)
+        throw Error('Invalid or withheld public row');
+      seen.add(key);
+    }
+    if(index.items.length+Object.values(index.held).reduce((a,b)=>a+b,0)!==index.checked)
+      throw Error('Invalid public totals');
+    const diagnostics=index.diagnostics.map(s=>({...s,state:now-Date.parse(s.updated)>86400000?'Over 24 hours old':s.state}));
+    return {...index,asOf,topics,diagnostics,rows:index.items};
+  }
   function csv(rows) {
     const field = v => {
       let s = String(v ?? '').replace(/[\r\n\t]/g,' ');
       if (/^\s*[=+@-]/.test(s)) s = "'"+s;
       return '"'+s.replace(/"/g,'""')+'"';
     };
-    const table = [['Date','Type','Title','Source','URL','DOI','Registry ID','Registry status','Source snapshot (UTC)'],
-      ...rows.map(r=>[r.date,r.label,r.title,r.source,r.url,r.doi,r.nct,r.status,r.updated])];
+    const table = [['Date','Type','Title','Source','URL','DOI','Registry ID','Registry status','Source snapshot (UTC)','Population or setting','Evidence','Limitations','Source SHA-256','Enrollment basis'],
+      ...rows.map(r=>[r.date,r.label,r.title,r.source,r.url,r.doi,r.nct,r.status,r.updated,r.population,r.level,r.limit,r.evidence,r.enrollmentType])];
     return table.map(line=>line.map(field).join(',')).join('\r\n')+'\r\n';
   }
   function ris(rows) {
     return rows.map(r=>[['TY',r.key==='pubs'?'JOUR':r.key==='preprints'?'UNPB':'ELEC'],['TI',r.title],
       [r.key==='pubs'?'JO':'PB',r.source],['DA',r.date.replaceAll('-','/')],['DO',r.doi],
-      ['AN',r.nct||r.pmid||r.preprint||r.award],['UR',r.url],['ER','']]
+      ['AN',r.nct||r.pmid||r.preprint||r.award],['UR',r.url],['N1',[r.level,r.population,r.limit,r.updated,r.evidence].filter(Boolean).join(' | ')],['ER','']]
       .filter(([k,v])=>v || k==='ER').map(([k,v])=>k+'  - '+String(v).replace(/[\r\n]/g,' ')).join('\r\n')+'\r\n').join('\r\n');
   }
-  return {sources,labels,fold,safeURL,audit,csv,ris,childLimit,ambiguous,ledger};
+  return {sources,labels,fold,safeURL,audit,release,csv,ris,childLimit,ambiguous,ledger};
 })();
 if (typeof module !== 'undefined') module.exports = Enclave;
