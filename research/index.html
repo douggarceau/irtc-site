@@ -49,6 +49,7 @@
     </aside>
     <section class="center" aria-labelledby="heading">
       <div class="heading"><h2 id="heading">All pediatric oncology</h2><a id="rss" class="small" href="../feeds/all.xml">Topic RSS</a></div>
+      <button id="mobileBrain" class="shortcut">Neuro-oncology trials <span aria-hidden="true">→</span></button>
       <div class="filters">
         <div class="search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -104,6 +105,11 @@
       <button id="clear">Clear briefing</button>
     </div>
     <p class="small" id="printNote">Public records only. Citations contain available metadata. Follow the original links for complete author lists, trial status and study limitations.</p>
+    <section id="compare" hidden aria-labelledby="compareTitle">
+      <h3 id="compareTitle">Trial comparison</h3>
+      <p id="compareNote" class="small"></p>
+      <div class="table" role="region" aria-label="Saved registry records" tabindex="0"><table id="comparison"></table></div>
+    </section>
     <div id="briefEntries"></div>
   </section>
   <section id="methods" class="subpage" hidden>

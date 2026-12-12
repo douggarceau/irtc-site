@@ -25,7 +25,7 @@
   };
   const pretty = s => s.replaceAll('_',' ').toLowerCase().replace(/^\w/,x=>x.toUpperCase());
   const date = d => new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
-  const timestamp = s => date(s)+' · '+s.slice(11,16)+' UTC';
+  const timestamp = s => date(s)+' · '+s.slice(11,16)+'\u00a0UTC';
   const count = n => n.toLocaleString('en-US');
   const options = (id,values,label = v=>v) => {
     for (const v of [...new Set(values)].filter(Boolean).sort()) $(id).add(new Option(label(v),v));
@@ -181,6 +181,8 @@
     $('rss').hidden = !!bundle;
     $('rss').href = '../feeds/'+(trialFeed ? topic==='brain'?'brain-trials':'trials' : topic)+'.xml';
     $('rss').textContent = trialFeed ? 'Trial RSS' : 'Topic RSS';
+    // Legacy RSS does not implement the preview's review ledger.
+    if (data.history.some(event=>event.action==='hold')) $('rss').hidden = true;
     $('rss').title = 'Existing feed, before preview checks';
     const terms = tokens($('query').value);
     const cutoff = new Date(Date.parse(report.asOf)-(Number($('period').value)-1)*86400000).toISOString().slice(0,10);
@@ -189,7 +191,10 @@
       (mode==='all' || r.channels.includes(mode)) && matches(r.search,terms) &&
       (!isTrial() || ((!status || r.status===status) && (!phase || r.phase?.includes(phase)) &&
         (!country || r.countries?.includes(country)))));
-    $('total').textContent = count(list.length)+' record'+(list.length===1?'':'s')+' · Newest first';
+    const registryCount = list.filter(r=>r.nct).length;
+    const split = isTrial() && list.length>registryCount ?
+      ' · '+count(registryCount)+' registry, '+count(list.length-registryCount)+' other' : '';
+    $('total').textContent = count(list.length)+' record'+(list.length===1?'':'s')+split+' · Newest first';
     $('entries').replaceChildren(...list.slice(0,limit).map(r=>card(r)));
     if (!list.length) $('entries').append(el('p','No matching records. Try a wider date range or reset filters.'));
     $('more').hidden = list.length<=limit;
@@ -238,7 +243,7 @@
     fact('Investigators listed',r.investigators?.join(', '));
     if (r.doi && /^10\.\d{4,9}\/\S+$/.test(r.doi)) body.append(link('DOI '+r.doi,'https://doi.org/'+r.doi));
     body.append(el('p','Index fields match the saved source record. No clinical verification.'));
-    const hist = data.history.filter(h=>h.url===r.url);
+    const hist = data.history.filter(h=>h.url.replace(/\/$/,'')===r.url.replace(/\/$/,''));
     for (const item of hist) body.append(el('p',item.date+' · '+pretty(item.action)+' · '+item.reason));
     body.append(link('Open original record ↗',r.url));
     details.append(el('summary',r.nct?'Trial & source details':'Source details'),body);
@@ -265,6 +270,38 @@
     document.body.append(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(blob),2000);
   }
+  function compare(rows) {
+    const trials = rows.filter(r=>r.nct);
+    $('comparison').replaceChildren();
+    $('compare').hidden = trials.length<2;
+    if (trials.length<2) return;
+    const selected = trials.slice(0,3);
+    $('compareNote').textContent = (trials.length>3 ? 'Showing the three most recent saved registry updates. ' : '')+
+      'Source snapshot '+timestamp(report.updated)+'. Check each registry for eligibility and current status.';
+    const head = el('thead'), header = el('tr'), body = el('tbody');
+    header.append(el('th','Registry ID'));
+    for (const r of selected) {
+      const th = el('th'); th.scope = 'col'; th.append(link(r.nct,r.url)); header.append(th);
+    }
+    head.append(header);
+    for (const [label,value] of [
+      ['Study',r=>r.title],['Status',r=>pretty(r.status)],['Phase',r=>r.phase.join(', ')],
+      ['Age range',r=>r.age],['Conditions',r=>r.conditions.join(', ')],
+      ['Interventions listed',r=>r.therapies.join(', ')],['Sponsor',r=>r.source],
+      ['Enrollment field',r=>r.enroll],['Locations listed',r=>r.sites],
+      ['Countries',r=>r.countries.join(', ')],['First posted',r=>date(r.first)],
+      ['Results posted',r=>r.results ? date(r.results) : '']
+    ]) {
+      const tr = el('tr'), th = el('th',label);
+      th.scope = 'row'; tr.append(th);
+      for (const r of selected) {
+        const v = value(r);
+        tr.append(el('td',v==null || v==='' ? 'Not listed' : v));
+      }
+      body.append(tr);
+    }
+    $('comparison').append(head,body);
+  }
   function renderBrief() {
     const rows = picks(), missing = saved.size-rows.length;
     $('briefMeta').textContent = (rows.length ? count(rows.length)+' saved · ' : 'Use “Add to briefing” on a record. ')+
@@ -272,6 +309,7 @@
       (missing ? ' '+missing+' unavailable or held for review. These are excluded from exports.' : '');
     $('actions').hidden = !saved.size;
     for (const id of ['print','csv','ris']) $(id).hidden = !rows.length;
+    compare(rows);
     $('briefEntries').replaceChildren(...rows.map(r=>card(r,true)));
   }
   function methods() {
@@ -355,6 +393,7 @@
     $('reset').onclick = ()=>{$('period').value='365';setTopic('all','all');};
     for (const id of Object.keys(pageNames)) $(id+'Tab').onclick = ()=>go(id);
     $('quality').onclick = ()=>go('method');
+    $('mobileBrain').onclick = ()=>setTopic('brain','trials');
     $('back').onclick = $('return').onclick = ()=>go('feed');
     $('print').onclick = ()=>window.print();
     $('csv').onclick = ()=>download('csv','text/csv;charset=utf-8','\ufeff'+Enclave.csv(picks()));
@@ -367,7 +406,10 @@
       $('clear').textContent='Confirm clear';
       resetTimer=setTimeout(()=>{resetTimer=null;$('clear').textContent='Clear briefing';},4000);
     };
-    const layout = ()=>{$('topics').open=!compact.matches; $('directory').open=window.innerWidth>1100;};
+    const layout = ()=>{
+      $('topics').open=!compact.matches; $('directory').open=window.innerWidth>1100;
+      $('query').placeholder = compact.matches ? 'Search records' : 'Search a diagnosis, drug, author or trial ID';
+    };
     compact.addEventListener('change',layout);
     matchMedia('(max-width: 1100px)').addEventListener('change',layout);
     layout();

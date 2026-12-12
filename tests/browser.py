@@ -34,8 +34,9 @@ async function run() {
     check([...doc.fonts].filter(f=>f.status==='loaded').length>=3,'Font load failed');
     check(item('facilityTotal').textContent.includes('countries'),'Missing directory');
     size();
-    item('topics').open=true;
-    first('.shortcut').click();
+    const jump=width<=780 ? item('mobileBrain') : first('#tree .shortcut');
+    check(jump.offsetWidth>0 && jump.offsetHeight>0,'Trial shortcut hidden');
+    jump.click();
     check(item('heading').textContent.includes('Neuro') && !item('trialOptions').hidden,'Trial view');
     size();
     item('status').value='RECRUITING';
@@ -54,6 +55,13 @@ async function run() {
       (await downloads[1].text()).includes('UR  - https://clinicaltrials.gov/study/'),'Export files');
     frame.contentWindow.URL.createObjectURL=original;
     size();
+    item('back').click();
+    doc.querySelectorAll('#entries .recordfoot button')[1].click();
+    item('briefTab').click();
+    check(!item('compare').hidden && doc.querySelectorAll('#comparison thead a').length===2,'Compare trials');
+    size();
+    first('#briefEntries .recordfoot button').click();
+    check(item('compare').hidden,'Clear comparison');
     first('#briefEntries .recordfoot button').click();
     check(item('briefEntries').childElementCount===0,'Remove failed');
     item('back').click();

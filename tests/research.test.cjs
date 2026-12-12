@@ -43,7 +43,8 @@ test('missing or inconsistent source suppresses its own records',()=>{
 });
 test('title, source, date, age and topic integrity',()=>{
   for (const edit of [{title:'Unmatched'}, {source:'Another source'}, {date:'2026-02-30'},
-                       {date:'2999-01-01'}, {topics:['missing']}, {kind:'generated'}]) {
+                       {date:'2999-01-01'}, {topics:['missing']}, {kind:'generated'},
+                       {channels:['papers','recruiting']}, {channels:['news']}]) {
     assert.equal(run(sample({...paper,...edit})).rows.length,0);
   }
   for (const edit of [{maxAge:'18 Years'},{status:'COMPLETED'},{enroll:-2},{events:[]}]) {

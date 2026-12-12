@@ -44,7 +44,7 @@ const Enclave = (() => {
   }
   const warning = /^(?:withdrawn|retracted|correction|corrigendum|erratum|retraction|(?:editorial )?expression of concern)(?:$|[\s:–—-])/i;
   function recordURL(key,s) {
-    if (key === 'pubs') return /^\d+$/.test(s.pmid) ? 'https://pubmed.ncbi.nlm.nih.gov/'+s.pmid+'/' : '';
+    if (key === 'pubs') return typeof s.pmid==='string' && /^\d+$/.test(s.pmid) ? 'https://pubmed.ncbi.nlm.nih.gov/'+s.pmid+'/' : '';
     if (key === 'trials') return /^NCT\d{8}$/.test(s.nct) ? 'https://clinicaltrials.gov/study/'+s.nct : '';
     if (key === 'grants' && (!/^\d+$/.test(s.appl) || s.url !== 'https://reporter.nih.gov/project-details/'+s.appl)) return '';
     if (key === 'preprints') {
@@ -75,14 +75,15 @@ const Enclave = (() => {
     if (!Array.isArray(entries)) throw Error('Missing review history');
     const last = new Map();
     for (const e of entries) {
-      const prev = last.get(e?.url);
+      const key = e?.url?.replace(/\/$/,'');
+      const prev = last.get(key);
       if (!safeURL(e?.url) || !day(e.date) || e.date > asOf || !text(e.reason) ||
           e.version !== (prev?.version || 0)+1 || (prev && prev.date > e.date) ||
           !['hold','corrected','reinstated'].includes(e.action) ||
           (e.action !== 'hold' && (prev?.action !== 'hold' || !safeURL(e.evidence)))) {
         throw Error('Invalid review history');
       }
-      last.set(e.url,e);
+      last.set(key,e);
     }
     return last;
   }
@@ -129,7 +130,14 @@ const Enclave = (() => {
           (key !== 'trials' && n.date !== (key === 'grants' ? s.notice : s.date)) ||
           n.source !== ({pubs:s.journal,trials:s.sponsor,grants:s.org,news:s.source,preprints:s.server})[key])
         return 'Missing or conflicting source record';
-      if (history.get(n.url)?.action === 'hold') return 'Open review';
+      if (history.get(n.url.replace(/\/$/,''))?.action === 'hold') return 'Open review';
+      if (key !== 'trials' && (n.channels.includes('recruiting') || n.channels.includes('results') || n.trial))
+        return 'Conflicting registry labels';
+      if (key === 'trials' && (!n.channels.includes('trials') || (s.events?.some(e=>e.kind==='results') ?? false)!==n.channels.includes('results')))
+        return 'Conflicting registry labels';
+      if ((key==='news')!==n.channels.includes('news') || (key==='pubs')!==n.channels.includes('papers') ||
+          (key==='preprints')!==n.channels.includes('preprints') || (key==='grants')!==n.channels.includes('funding'))
+        return 'Conflicting source labels';
       if (warning.test(n.title)) return 'Possible withdrawal or correction';
       if (ambiguous(n.title)) return 'Child-Pugh without pediatric wording in title';
       if (key === 'trials' && !checkTrial(s,n,asOf)) return 'Conflicting trial fields';
