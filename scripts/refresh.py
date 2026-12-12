@@ -23,6 +23,8 @@ def refresh():
             traceback.print_exc()
             print('::warning::Retaining last good snapshot for '+name,flush=True)
             errors.append(name)
+    import publish
+    publish.build()
     return errors
 if __name__=='__main__':
     errors=refresh()

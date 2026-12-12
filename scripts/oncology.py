@@ -34,7 +34,8 @@ def get(url, params=None, body=None, xml=False):
 
 # Nonexclusive subject tags, never evidence of study eligibility.
 TREE=[
- ('brain','Neuro-oncology / Brain & CNS',r'brain (?:cancer|tumou?r|neoplasm|malignan)|central nervous system (?:cancer|tumou?r|neoplasm|malignan)|\bCNS (?:cancer|tumou?r|neoplasm|malignan)|intracranial (?:tumou?r|neoplasm|germin)|neuro[- ]?oncolog|glioneuronal|meningioma|glioma|optic pathway tumou?r|choroid plexus (?:carcinoma|tumou?r)|cns embryonal',[
+ ('brain','Neuro-oncology / Brain & CNS',r'brain (?:cancer|tumou?r|neoplasm|malignan)|central nervous system (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|\bCNS (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|intracranial (?:tumou?r|neoplasm|germin)|neuro[- ]?oncolog|glioneuronal|meningioma|\bgliomas?\b|optic pathway tumou?r|choroid plexus (?:carcinoma|tumou?r)|cns embryonal',[
+ ('infant-glioma','Infant-type hemispheric glioma',r'infant[- ]type hemispheric glioma'),
  ('atrt','AT/RT',r'\bAT[ /-]?RTs?\b|atypical teratoid|CNS rhabdoid'),
  ('medulloblastoma','Medulloblastoma',r'medulloblastoma'),
  ('dmg','Diffuse midline glioma / DIPG',r'diffuse midline glioma|intrinsic pontine|\bDIPG\b|H3 K27[- ]altered'),
@@ -47,7 +48,7 @@ TREE=[
  ('spinal','Spinal cord tumors',r'spinal (?:cord )?(?:tumou?r|neoplasm|glioma|ependymoma|astrocytoma)'),
  ('cns-germ','CNS germ cell tumors',r'(?:brain|central nervous system|CNS|intracranial|pineal) germ|germinoma\b')]),
  ('leukemia','Leukemia & myeloid cancers',r'leuk[ae]+mia|leuk[ae]+mic|myeloproliferative',[
- ('all-leukemia','Acute lymphoblastic leukemia',r'lympho(?:blastic|cytic|id) leuk[ae]+mia|\b[BT][- ]ALL\b'),
+ ('all-leukemia','Acute lymphoblastic leukemia',r'\b(?:pa?ediatric|childhood|infant|refractory|relapsed) ALL\b|lympho(?:blastic|cytic|id) leuk[ae]+mia|\b[BT][- ]ALL\b'),
  ('aml','Acute myeloid leukemia',r'acute myelo(?:id|genous|blastic) leuk[ae]+mia|\bAML\b'),
  ('apl','Acute promyelocytic leukemia',r'promyelocytic leuk[ae]+mia'),
  ('cml','Chronic myeloid leukemia',r'chronic myelo(?:id|genous) leuk[ae]+mia|\bCML\b'),
@@ -92,10 +93,10 @@ TREE=[
  ('adrenal','Adrenocortical tumors',r'adrenocortical (?:carcinoma|cancer|tumou?r)'),
  ('skin','Melanoma & skin cancers',r'melanoma|skin cancer|basal cell carcinoma'),
  ('head-neck','Head & neck cancers',r'nasopharyngeal carcinoma|head and neck (?:cancer|tumou?r|carcinoma)|salivary gland (?:cancer|carcinoma|tumou?r)'),
- ('gut','Gastrointestinal cancers',r'colorectal cancer|gastric cancer|gastrointestinal stromal|hepatocellular carcinoma|pancreatic cancer'),
+ ('gut','Gastrointestinal cancers',r'colorectal cancer|gastric cancer|gastrointestinal stromal|pancreatic cancer'),
  ('lung','Lung & chest tumors',r'lung cancer|pleuropulmonary blastoma|thymoma|thymic carcinoma'),
  ('endocrine','Neuroendocrine tumors',r'neuroendocrine (?:cancer|tumou?r|neoplasm)|paraganglioma|pheochromocytoma')]),
- ('care','Supportive care & survivorship',r'supportive care|palliative|quality of life|psychosocial|pain management|symptom burden',[
+ ('care','Supportive care & survivorship',r'rehabilitation|physical activity|fatigue|fertility preservation|nursing|symptom management|supportive care|palliative|quality of life|psychosocial|pain management|symptom burden',[
  ('survivorship','Survivorship & late effects',r'survivor|late effects|long.term (?:effects|toxicity)|cardiotoxic|ototoxici'),
  ('family','Families & caregivers',r'caregiv|parental|parents|family support|families of'),
  ('predisposition','Cancer predisposition',r'predisposition|Li.Fraumeni|hereditary cancer'),
@@ -120,7 +121,7 @@ def in_scope(title,abstract=''):
     """Use explicit pediatric oncology context, never a diagnosis alone."""
     if not title or BAD.search(title) or ADULT.search(title): return False
     text=title+' '+abstract
-    if BAD.search(abstract[:420]): return False
+    if BAD.search(abstract[:420]) or re.search(r'cancer in (?:a )?parent|mothers? (?:with|diagnosed)|cancer during pregnancy|breast cancer in women|children of cancer patients|adult[- ]type|^adult|in middle age|fathers? with|breast cancer risk in women|cancer in later life',title,re.I): return False
     if not ONC.search(text) or not PED.search(text): return False
     if ADULT.search(abstract) and not re.search(r'(?:pa?ediatric|child) (?:subgroup|cohort|subset|stratum|arm).{0,80}(?:separat|specifically|stratif)|separately (?:for|in) (?:children|pa?ediatric)',abstract,re.I):
         return False

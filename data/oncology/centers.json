@@ -1,0 +1,2394 @@
+{
+ "reviewed": "2026-12-12",
+ "items": [
+  {
+   "name": "Ann & Robert H. Lurie Children’s Hospital of Chicago",
+   "city": "Chicago",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s Hospital Los Angeles",
+   "city": "Los Angeles",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s Cancer Hospital, Egypt – 57357",
+   "city": "Cairo",
+   "country": "Egypt",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s Healthcare of Atlanta",
+   "city": "Atlanta",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s Minnesota",
+   "city": "Minneapolis",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s National Hospital",
+   "city": "Washington, DC",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Dana-Farber/Boston Children’s Cancer and Blood Disorders Center",
+   "city": "Boston",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Duke University Medical Center",
+   "city": "Durham",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "GRAACC Children’s Hospital",
+   "city": "São Paulo",
+   "country": "Brazil",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "John Hunter Hospital",
+   "city": "Newcastle",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Johns Hopkins Hospital",
+   "city": "Baltimore",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Joseph M. Sanzari Children’s Hospital at Hackensack University Medical Center",
+   "city": "Hackensack",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Monash Health Clayton",
+   "city": "Clayton",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Nationwide Children’s Hospital",
+   "city": "Columbus",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "NYU Langone Health",
+   "city": "New York",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Perth Children’s Hospital",
+   "city": "Perth",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Princess Maxima Center",
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Queensland Children’s Hospital",
+   "city": "Brisbane",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Riley Hospital for Children at Indiana University Health",
+   "city": "Indianapolis",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Royal Children’s Hospital Melbourne",
+   "city": "Melbourne",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Royal Hobart Hospital",
+   "city": "Hobart",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "St. Jude Children’s Research Hospital",
+   "city": "Memphis",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "St. Louis Children’s Hospital",
+   "city": "St. Louis",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Seattle Children’s Hospital",
+   "city": "Seattle",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Shaare Zedek Medical Center",
+   "city": "Jerusalem",
+   "country": "Israel",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Sydney Children’s Hospital",
+   "city": "Sydney",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Sheba Medical Center",
+   "city": "Ramat Gan",
+   "country": "Israel",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Starship Children’s Hospital",
+   "city": "Auckland",
+   "country": "New Zealand",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Tata Memorial Centre, Mumbai",
+   "city": "Mumbai",
+   "country": "India",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "The Children’s Hospital of Philadelphia",
+   "city": "Philadelphia",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "The Children’s Hospital at Westmead",
+   "city": "Westmead",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "The University of Texas MD Anderson Cancer Center",
+   "city": "Houston",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University Children’s Hospital Zürich",
+   "city": "Zürich",
+   "country": "Switzerland",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University of Alabama at Birmingham, Children’s of Alabama",
+   "city": "Birmingham",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University of California, San Diego Rady Children’s Hospital",
+   "city": "San Diego",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "UCSF Benioff Children’s Hospitals",
+   "city": "San Francisco",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University of Michigan – C.S. Mott Children’s Hospital",
+   "city": "Ann Arbor",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University of Florida Shands Children’s Hospital",
+   "city": "Gainesville",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "University of Utah",
+   "city": "Salt Lake City",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Women’s and Children’s Hospital",
+   "city": "Adelaide",
+   "country": "Australia",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Children’s Hospital of Michigan",
+   "city": "Detroit",
+   "country": "United States",
+   "kind": "Care & research",
+   "source": "PNOC",
+   "url": "https://pnoc.us/participating-sites/",
+   "topics": [
+    "brain"
+   ],
+   "region": ""
+  },
+  {
+   "name": "Uniklinik RWTH Aachen",
+   "city": "Aachen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Augsburg",
+   "city": "Augsburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "HELIOS Klinikum Berlin-Buch",
+   "city": "Berlin",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Charité - Universitätsmedizin Berlin",
+   "city": "Berlin",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Evangelisches Klinikum Bethel",
+   "city": "Bielefeld",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Zentrum für Kinderheilkunde des Universitätsklinikums Bonn",
+   "city": "Bonn",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Städtisches Klinikum Braunschweig",
+   "city": "Braunschweig",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Bremen-Mitte",
+   "city": "Bremen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Chemnitz gGmbH",
+   "city": "Chemnitz",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Carl-Thiem-Klinikum",
+   "city": "Cottbus",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Vestische Kinderklinik der Uni Witten /Herdecke",
+   "city": "Datteln",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Dortmund gGmbH",
+   "city": "Dortmund",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Carl Gustav Carus",
+   "city": "Dresden",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Düsseldorf",
+   "city": "Düsseldorf",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Helios Klinikum Erfurt",
+   "city": "Erfurt",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Erlangen",
+   "city": "Erlangen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Essen",
+   "city": "Essen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Frankfurt/Main",
+   "city": "Frankfurt/Main",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Freiburg",
+   "city": "Freiburg i. Brsg.",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinika Gießen und Marburg",
+   "city": "Gießen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsmedizin Göttingen",
+   "city": "Göttingen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsmedizin Greifswald",
+   "city": "Greifswald",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Halle (Saale) Kinderonkologisches Zentrum",
+   "city": "Halle/Saale",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Hamburg-Eppendorf",
+   "city": "Hamburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Medizinische Hochschule Hannover",
+   "city": "Hannover",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Heidelberg",
+   "city": "Heidelberg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "SLK-Kliniken Heilbronn",
+   "city": "Heilbronn",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Gemeinschaftskrankenhaus Herdecke",
+   "city": "Herdecke",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum des Saarlandes",
+   "city": "Homburg/Saar",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinik für Kinder- und Jugendmedizin des Universitätsklinikums Jena",
+   "city": "Jena",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Städtisches Klinikum Karlsruhe",
+   "city": "Karlsruhe",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Kassel",
+   "city": "Kassel",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Schleswig-Holstein",
+   "city": "Kiel",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Kinderkrankenhaus Amsterdamer Straße",
+   "city": "Kliniken Köln",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Gemeinschaftsklinikum Mittelrhein",
+   "city": "Koblenz",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinik Köln",
+   "city": "Köln",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Helios Klinikum Krefeld",
+   "city": "Krefeld",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Leipzig",
+   "city": "Leipzig",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Schleswig-Holstein",
+   "city": "Lübeck",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Magdeburg",
+   "city": "Magdeburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsmedizin Mainz",
+   "city": "Mainz",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsmedizin Mannheim",
+   "city": "Mannheim",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Giessen und Marburg",
+   "city": "Marburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Johannes Wesling Klinikum Minden",
+   "city": "Minden",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "München Klinik Schwabing",
+   "city": "München",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Zentrum Pädiatrische Hämatologie und Onkologie im Dr. von Haunerschen Kinderspital",
+   "city": "München",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Münster",
+   "city": "Münster",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Cnopf'sche Kinderklinik",
+   "city": "Nürnberg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Oldenburg",
+   "city": "Oldenburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Regensburg (KUNO - KinderUNiklinik Ostbayern) Abteilung für Pädiatrische Hämatologie",
+   "city": "Regensburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsmedizin Rostock",
+   "city": "Rostock",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Asklepios Kinderklinik Sankt Augustin",
+   "city": "Sankt Augustin",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "HELIOS Kliniken Schwerin GmbH",
+   "city": "Schwerin",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Kinderklinik Siegen",
+   "city": "Siegen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Stuttgart",
+   "city": "Stuttgart",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Trier Mutterhaus der Borromäerinnen",
+   "city": "Trier",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Tübingen",
+   "city": "Tübingen",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Ulm",
+   "city": "Ulm",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Wolfsburg",
+   "city": "Wolfsburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätsklinikum Würzburg",
+   "city": "Würzburg",
+   "country": "Germany",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "LKH-Univ.Klinikum Graz",
+   "city": "Graz",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitätskliniken Innsbruck",
+   "city": "Innsbruck",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Klinikum Klagenfurt am Wörthersee",
+   "city": "Klagenfurt",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Kepler Universitäts-Klinikum",
+   "city": "Linz",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Uniklinikum Salzburg",
+   "city": "Salzburg",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "St. Anna Kinderspital",
+   "city": "Wien",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Medizinische Universität Wien",
+   "city": "Wien",
+   "country": "Austria",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Kantonsspital Aarau - Klinik für Kinder und Jugendliche",
+   "city": "Aarau",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitäts-Kinderspital Beider Basel",
+   "city": "Basel",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ente Ospedaliero Cantonale (EOC)",
+   "city": "Bellinzona",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Inselspital",
+   "city": "Bern",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hôpitaux Universitaire Genève",
+   "city": "Genf",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHUV (Centre hospitalier universitaire vaudois)",
+   "city": "Lausanne",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Luzerner Kantonsspital",
+   "city": "Luzern",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ostschweizer Kinderspital",
+   "city": "St. Gallen",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitäts-Kinderspital Zürich",
+   "city": "Zürich",
+   "country": "Switzerland",
+   "kind": "Treatment",
+   "source": "GPOH",
+   "url": "https://www.gpoh.de/kinderkrebsinfo/content/service/treatment_centres/index_eng.html",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "St Anna Children’s Hospital",
+   "city": "Vienna",
+   "country": "Austria",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Medical University of Vienna",
+   "city": "Vienna",
+   "country": "Austria",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ghent University",
+   "city": "Ghent",
+   "country": "Belgium",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Motol and Homolka University Hospital",
+   "city": "Prague",
+   "country": "Czech Republic",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Hospital Brno",
+   "city": "Brno",
+   "country": "Czech Republic",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Rigshospitalet",
+   "city": "Copenhagen",
+   "country": "Denmark",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Tampere University Hospital",
+   "city": "Tampere",
+   "country": "Finland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Helsinki University Hospital",
+   "city": "Helsinki",
+   "country": "Finland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU Bordeaux",
+   "city": "Bordeaux",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Centre Oscar Lambret",
+   "city": "Lille",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Centre Léon Bérard",
+   "city": "Lyon",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "La Timone",
+   "city": "Marseille",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU Nantes",
+   "city": "Nantes",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Trousseau",
+   "city": "Paris",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hopital Robert Debré",
+   "city": "Paris",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Institut Curie",
+   "city": "Paris",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU Toulouse",
+   "city": "Toulouse",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU Nancy",
+   "city": "Vandoeuvre",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Institut Gustave Roussy",
+   "city": "Villejuif",
+   "country": "France",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Charité OHC",
+   "city": "Berlin",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "UniversitätsKlinikum",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Pädiatrische Hämatologie und Onkologie Zentrum",
+   "city": "Freiburg",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Medical Center Schleswig-Holstein",
+   "city": "Kiel",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "UniversitätsKlinikum",
+   "city": "Münster",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Olgahospital Padiatrisches",
+   "city": "Stuttgart",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hopp Children‘s Cancer Center Heidelberg (KiTZ)",
+   "city": "Heidelberg",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Children's Hospital Essen",
+   "city": "Essen",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Medical Center Hamburg-Eppendorf",
+   "city": "Hamburg",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Medical Center Augsburg",
+   "city": "Augsburg",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Hospital of Cologne",
+   "city": "Cologne",
+   "country": "Germany",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Semmelweis University Pediatric Center",
+   "city": "Budapest",
+   "country": "Hungary",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Children's Health Ireland at Crumlin",
+   "city": "Dublin",
+   "country": "Ireland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Schneider Children's Medical Center of Israel",
+   "city": "Petah-Tikva",
+   "country": "Israel",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Rambam Medical Center",
+   "city": "Haifa",
+   "country": "Israel",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Gaslini Institute",
+   "city": "Genova",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Istituto Nazionale Tumori",
+   "city": "Milano",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ospedale San Gerardo",
+   "city": "Monza",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Azienda Ospedaliera",
+   "city": "Padova",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Università Cattolica del Sacro Cuore",
+   "city": "Roma",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ospedale Bambin Gesù",
+   "city": "Roma",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Università di Torino",
+   "city": "Torino",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "A.O.R.N. Santobono Pausilipon",
+   "city": "Naples",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "IRCCS Azienda Ospedaliero Universitaria di Bologna",
+   "city": "Bologna",
+   "country": "Italy",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Oslo University Hospital",
+   "city": "Oslo",
+   "country": "Norway",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "AKlinika Onkologii i Hematologii Dziecięcej",
+   "city": "Krakow",
+   "country": "Poland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "The Children’s Memorial Health Institute",
+   "city": "Warsaw",
+   "country": "Poland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital Universitari Vall d'Hebron",
+   "city": "Barcelona",
+   "country": "Spain",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital Universitario La Fe",
+   "city": "Valencia",
+   "country": "Spain",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital Niño Jesus",
+   "city": "Madrid",
+   "country": "Spain",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital Sant Joan de Deu",
+   "city": "Barcelona",
+   "country": "Spain",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital Universitario La Paz",
+   "city": "Madrid",
+   "country": "Spain",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Astrid Lindgren Children's Hosp, Karolinska",
+   "city": "Stockholm",
+   "country": "Sweden",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Queen Silvia Children's and Adolescents' Hospital",
+   "city": "Gothenburg",
+   "country": "Sweden",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University Children's Hospital",
+   "city": "Zurich",
+   "country": "Switzerland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHUV University Hospital Vaudois",
+   "city": "Lausanne",
+   "country": "Switzerland",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Princess Maxima Center",
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Birmingham Children's Hospital",
+   "city": "Birmingham",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Royal Hospital",
+   "city": "Bristol",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Addenbrookes Hospital",
+   "city": "Cambridge",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Yorkhill Hospital",
+   "city": "Glasgow",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "St James University Hospital",
+   "city": "Leeds",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Great Ormond Hospital",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Children's Hospital",
+   "city": "Manchester",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "The Great North Children’s Hospital",
+   "city": "Newcastle upon Tyne",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Royal Marsden",
+   "city": "Sutton",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Alder Hey Children's NHS Foundation Trust",
+   "city": "Liverpool",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "University College London Hospital",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "The Christie NHS Foundation Trust",
+   "city": "Manchester",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Children’s Hospital for Wales",
+   "city": "Cardiff",
+   "country": "United Kingdom",
+   "kind": "Trial network",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "St Anna Kinderkrebsforschung/CCRI",
+   "city": "Vienna",
+   "country": "Austria",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Medical University of Vienna",
+   "city": "Vienna",
+   "country": "Austria",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ghent University Hospital",
+   "city": "Ghent",
+   "country": "Belgium",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Rigshospitalet Copenhagen",
+   "city": "Copenhagen",
+   "country": "Denmark",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Tampere University Hospital",
+   "city": "Tampere",
+   "country": "Finland",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Gustave Roussy",
+   "city": "Villejuif",
+   "country": "France",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Institut Curie",
+   "city": "Paris",
+   "country": "France",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Robert Debré",
+   "city": "Paris",
+   "country": "France",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Charité University",
+   "city": "Berlin",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hopp Children‘s Cancer Center Heidelberg (KiTZ)",
+   "city": "Heidelberg",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Essen University Children’s Hospital",
+   "city": "Essen",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Goethe University Frankfurt",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hamburg University Medical Center",
+   "city": "Hamburg",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Ludwig Maximilian University Munich",
+   "city": "Munich",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitaetsklinikum Muenster",
+   "city": "Muenster",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Wuerzburg University",
+   "city": "Wuerzburg",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Universitaetsklinikum Halle",
+   "city": "Halle",
+   "country": "Germany",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Istituto Rizzoli Bologna",
+   "city": "Bologna",
+   "country": "Italy",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Prinses Maxima Centrum",
+   "city": "Utrecht",
+   "country": "Netherlands",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Zuerich University Children’s Hospital",
+   "city": "Zuerich",
+   "country": "Switzerland",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "GOSH",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Institute of Cancer Research",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "UCL",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Wellcome Trust",
+   "city": "London",
+   "country": "United Kingdom",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Newcastle University",
+   "city": "Newcastle upon Tyne",
+   "country": "United Kingdom",
+   "kind": "Research lab",
+   "source": "ITCC",
+   "url": "https://www.itcc-consortium.org/itcc-centers",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "British Columbia Children’s Hospital",
+   "city": "Vancouver",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Alberta Children's Hospital",
+   "city": "Calgary",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Jim Pattison Children's Hospital",
+   "city": "Saskatoon",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Hospital for Sick Children",
+   "city": "Toronto",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Children’s Hospital, London Health Sciences Centre",
+   "city": "London",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Kingston General Hospital",
+   "city": "Kingston",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Montreal Children’s Hospital",
+   "city": "Montreal",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU de Quebec-Universite Laval",
+   "city": "Quebec City",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Janeway Children's Health & Rehabilitation Centre",
+   "city": "St. John’s",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Stollery Children's Hospital",
+   "city": "Edmonton",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CancerCare Manitoba",
+   "city": "Winnipeg",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Children’s Hospital of Eastern Ontario",
+   "city": "Ottawa",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "McMaster University",
+   "city": "Hamilton",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU de Sherbrooke",
+   "city": "Sherbrooke",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "CHU Sainte-Justine",
+   "city": "Montreal",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "IWK Health Centre",
+   "city": "Halifax",
+   "country": "Canada",
+   "kind": "Pediatric program",
+   "source": "C17",
+   "url": "https://www.c17.ca/administration/council",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Memorial Sloan Kettering Cancer Center",
+   "city": "New York",
+   "country": "United States",
+   "kind": "Treatment",
+   "source": "ACCO",
+   "url": "https://www.acco.org/treatment-centers-for-childhood-cancers/",
+   "topics": [],
+   "region": ""
+  },
+  {
+   "name": "Queen Elizabeth Central Hospital",
+   "city": "Blantyre",
+   "country": "Malawi",
+   "kind": "Treatment",
+   "source": "World Child Cancer",
+   "url": "https://worldchildcancer.org/countries/malawi/?geo=us",
+   "topics": []
+  },
+  {
+   "name": "Yangon Children’s Hospital",
+   "city": "Yangon",
+   "country": "Myanmar",
+   "kind": "Treatment",
+   "source": "World Child Cancer",
+   "url": "https://worldchildcancer.org/countries/myanmar/?geo=us",
+   "topics": []
+  },
+  {
+   "name": "Mandalay Children’s Hospital",
+   "city": "Mandalay",
+   "country": "Myanmar",
+   "kind": "Treatment",
+   "source": "World Child Cancer",
+   "url": "https://worldchildcancer.org/countries/myanmar/?geo=us",
+   "topics": []
+  }
+ ]
+}

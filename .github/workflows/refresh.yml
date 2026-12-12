@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "irtc-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/oncology
+          git add data/oncology feeds
           git diff --cached --quiet || git commit -m "Update pediatric oncology sources $(date -u +%FT%RZ)"
           git pull --rebase origin main
           git push

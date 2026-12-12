@@ -1,0 +1,101 @@
+{
+  "items": [
+    {
+      "date": "2026-12-12",
+      "kind": "teams",
+      "topics": [
+        "brain",
+        "medulloblastoma"
+      ],
+      "source": "Society for Neuro-Oncology",
+      "url": "https://www.soc-neuro-onc.org/news/beat-brain-cancer-the-foundation-of-sno-announces-inaugural-early-career-catalyst-grant-recipients",
+      "title": "James Reinecke receives pediatric research award for work on medulloblastoma relapse",
+      "summary": "The $60,000 award supports a Nationwide Children’s Hospital project on how metastatic medulloblastoma cells survive chemotherapy. The team will study the role of signals that attach cells to surrounding tissue."
+    },
+    {
+      "date": "2026-12-03",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family",
+        "predisposition"
+      ],
+      "source": "St. Jude Children’s Research Hospital",
+      "url": "https://www.stjude.org/research/progress/2026/the-impact-on-caregivers-when-learning-cancer-predisposition-gen.html",
+      "title": "Caregivers reported more confidence over time, but distress persisted after genetic testing",
+      "summary": "In a study of 218 caregivers, families felt better able to understand and act on genetic results at follow-up. Distress did not decline over the same period. The study used self-reported survey responses."
+    },
+    {
+      "date": "2026-11-30",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "lgg",
+        "astrocytoma"
+      ],
+      "source": "Neuro-Oncology · PBTC-029C",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43108447/",
+      "title": "Phase 2 trial reports on restarting selumetinib in pediatric low-grade glioma",
+      "summary": "Among 35 evaluable patients previously treated with selumetinib, five had a partial response on re-treatment. Thirty had stable disease for at least 12 courses. The study selected patients who had benefited during initial treatment."
+    },
+    {
+      "date": "2026-11-27",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "atrt"
+      ],
+      "source": "Children’s Hospital Los Angeles",
+      "url": "https://www.chla.org/blog/experts/research-and-breakthroughs/team-finds-potential-new-treatment-target-atypical-teratoid",
+      "title": "AT/RT laboratory study identifies a potential target for treatment",
+      "summary": "Researchers studied XPO1 inhibition in tumor cells and mice. The results provide a rationale for further research. Whether this approach helps children remains unknown."
+    },
+    {
+      "date": "2026-11-23",
+      "kind": "advances",
+      "topics": [
+        "general"
+      ],
+      "source": "St. Jude Children’s Research Hospital",
+      "url": "https://www.stjude.org/media-resources/news-releases/2026-medicine-science-news/critical-pediatric-cancer-model-development-expands-through-childhood-solid-tumor-network.html",
+      "title": "Children’s solid tumor research network expands its collection of laboratory models",
+      "summary": "Researchers reported developing organoids from 135 pediatric tumors. The collection links laboratory models with data from the corresponding tumors for preclinical research."
+    },
+    {
+      "date": "2026-11-04",
+      "kind": "teams",
+      "topics": [
+        "general"
+      ],
+      "source": "Lurie Children’s Hospital",
+      "url": "https://www.luriechildrens.org/en/news-stories/dr.-amit-sabnis-joins-lurie-childrens-as-head-of-oncology",
+      "title": "Amit Sabnis joins Lurie Children’s as head of oncology",
+      "summary": "Sabnis previously led the pediatric solid tumor team at the University of California, San Francisco. His new appointment is in Chicago."
+    },
+    {
+      "date": "2026-11-03",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "ependymoma"
+      ],
+      "source": "Dana-Farber Cancer Institute",
+      "url": "https://www.dana-farber.org/newsroom/news-releases/2026/ai-may-help-tailor-treatment-for-childhood-brain-tumors",
+      "title": "Researchers evaluate a risk model for medulloblastoma and ependymoma",
+      "summary": "The MANTIS model uses tumor profiles to estimate outcomes. Its predictions about radiation dose in medulloblastoma require further validation before they can guide treatment."
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "St. Jude Children’s Research Hospital",
+      "url": "https://www.stjude.org/media-resources/news-releases/2026-medicine-science-news/subtype-specific-mutations-drive-relapse-risk-in-most-common-childhood-leukemia.html",
+      "title": "Markers of relapse risk differ across childhood B-ALL subtypes",
+      "summary": "Researchers linked genetic changes present at diagnosis to the risk of relapse in particular subtypes of B-cell acute lymphoblastic leukemia. The study examined associations and did not test a change in treatment."
+    }
+  ]
+}
