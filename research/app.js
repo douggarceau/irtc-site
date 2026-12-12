@@ -232,7 +232,16 @@
     fact('Scope',scopeNames[r.population]);
     fact('Limitations',r.limit);
     fact('Evidence fingerprint',r.evidence);
-    if (r.mesh?.length) fact('PubMed MeSH identifiers',r.mesh.join(', '));
+    if (r.mesh?.length) {
+      fact('PubMed MeSH identifiers',r.mesh.join(', '));
+      const {known}=Enclave.terminology(r.mesh);
+      if(known.length){
+        const terms=el('p');
+        terms.append(el('strong','Selected NLM headings '));
+        for (const [i,t] of known.entries()) terms.append(i?' · ':'',link(t.label,t.url));
+        body.append(terms);
+      }
+    }
     fact('Source snapshot',r.updated ? timestamp(r.updated) : 'No retrieval timestamp');
     fact('Topic matches',r.topics.map(name).join(' · '));
     if (r.nct) {
@@ -416,7 +425,16 @@
     }
     const score=report.benchmark;
     $('bench').textContent=score.exact+' of '+score.size+' exact classifications on authored screening cases. Inclusion precision '+(score.precision*100).toFixed(1)+'%, recall '+(score.recall*100).toFixed(1)+'%. Independent clinical accuracy has not been measured.';
-    $('claims').textContent=report.registry+' registry entries matched structured source fields. '+report.headings+' displayed papers have MeSH identifiers. Scientific claims approved by AI or physicians: 0.';
+    const s=report.sample;
+    const rate=(a,b)=>b?(a/b*100).toFixed(1)+'%':'unavailable';
+    $('sample').textContent='PubMed title check · '+s.size+' records selected by identifier hash. '+s.uncertain+
+      ' ambiguous titles and '+s.changed+' changed or missing records excluded. Compared with developer-assigned labels, the cohort screen included '+
+      s.tp+' in scope and '+s.fp+' out of scope. It excluded '+s.tn+' out of scope and '+s.fn+' in scope. Precision '+
+      rate(s.tp,s.tp+s.fp)+', recall '+rate(s.tp,s.tp+s.fn)+'. These examples informed rule changes. They cannot estimate accuracy on new research.';
+    $('claims').textContent=report.registry+' registry entries matched structured source fields. '+report.headings+' displayed papers have MeSH identifiers. '+
+      'A 12-term NLM reference list resolves '+count(report.mapped)+' of '+count(report.descriptors)+' descriptor assignments. '+
+      (report.fractions?'One predefined abstract calculation matched.':'The predefined abstract calculation was unavailable or did not match.')+
+      ' No clinical findings have been approved through this system.';
     for(const notice of report.corrections){
       const li=el('li','Held PMID '+notice.affected+' · ');
       li.append(link('Notice '+notice.notice,'https://pubmed.ncbi.nlm.nih.gov/'+notice.notice+'/'));
@@ -465,7 +483,12 @@
       $('facilities').replaceChildren(...rows.slice(0,limit).map(s=>{
         const li = el('li',null,'facility'), [[url,label],...extras] = s.links;
         li.append(link(s.name,url),el('small',[s.city,s.region,s.country].filter(Boolean).join(', ')),el('small',label));
-        for (const [href,title] of extras) li.append(link(title,href,'extra'));
+        if(extras.length){
+          const more=el('details',null,'note');
+          more.append(el('summary',extras.length+' additional '+(extras.length===1?'source':'sources')));
+          for (const [href,title] of extras) more.append(link(title,href,'extra'));
+          li.append(more);
+        }
         return li;
       }));
       if (!rows.length) $('facilities').append(el('li','No matching listings.','facility'));

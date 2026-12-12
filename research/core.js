@@ -1,6 +1,20 @@
 /* Shared offline and browser metadata checks. This module never fetches or publishes. */
 'use strict';
 const Enclave = (() => {
+  // A small, versioned subset of NLM's 2026 descriptors. An indexing term
+  // by itself cannot identify a participant population or validate a diagnosis.
+  const headings = new Map(Object.entries({
+    D002648:'Child',D002675:'Child, Preschool',D007223:'Infant',D000293:'Adolescent',
+    D055815:'Young Adult',D000328:'Adult',D006801:'Humans',D000818:'Animals',
+    D009369:'Neoplasms',D001932:'Brain Neoplasms',D008527:'Medulloblastoma',D005910:'Glioma'
+  }));
+  function terminology(ids){
+    if(!Array.isArray(ids)||ids.some(id=>typeof id!=='string'||!/^D\d{6,9}$/.test(id)))throw Error('Malformed MeSH identifier');
+    const known=[...new Set(ids)].filter(id=>headings.has(id)).map(id=>({
+      id,label:headings.get(id),url:'https://meshb.nlm.nih.gov/record/ui?ui='+id
+    }));
+    return {known,unmapped:new Set(ids).size-known.length};
+  }
   const sources = {
     pubs: 'PubMed', trials: 'ClinicalTrials.gov', preprints: 'Europe PMC',
     grants: 'NIH RePORTER', news: 'Selected announcements'
@@ -185,16 +199,29 @@ const Enclave = (() => {
     const asOf=index.updated.slice(0,10);
     const holds=ledger(data.history,asOf),topics=new Map();
     for(const t of data.topics) for(const v of [t,...t.children]) topics.set(v.id,{parent:t.id,label:v.label});
-    const seen=new Set();
+    const seen=new Set(),trialRows=new Map(),awardURLs=new Set();
     for(const row of index.items){
       const key=row.url?.replace(/\/$/,'');
       if(!safeURL(row.url) || seen.has(key) || holds.get(key)?.action==='hold' ||
          !/^[0-9a-f]{64}$/.test(row.evidence) || !text(row.level) || !text(row.limit) ||
          !text(row.title) || !Object.hasOwn(sources,row.key) || row.updated!==index.updated ||
+         (row.key==='news' ? row.population!=='announcement' :
+            !['pediatric','mixed','aya','survivorship','preclinical'].includes(row.population)) ||
          !day(row.date) || !row.topics.every(t=>topics.has(t)) || !strings(row.channels) || 'summary' in row)
         throw Error('Invalid or withheld public row');
+      if(row.key==='trials'){
+        if(recordURL('trials',row)!==row.url || !day(row.registryUpdated) || !trialStatuses.has(row.status))
+          throw Error('Invalid public trial');
+        trialRows.set(row.nct,row.registryUpdated);
+      }
+      if(row.key==='grants')awardURLs.add(row.url);
       seen.add(key);
     }
+    if(!Array.isArray(index.locations)||!Array.isArray(index.grants)||
+       index.locations.some(s=>!trialRows.has(s.trial)||trialRows.get(s.trial)!==s.date||
+         s.kind!=='Trial site'||!text(s.name)||!text(s.country)||s.url!==undefined)||
+       index.grants.some(g=>!awardURLs.has(g.url)||!text(g.org)||!text(g.country)))
+      throw Error('Unbound public directory');
     if(index.items.length+Object.values(index.held).reduce((a,b)=>a+b,0)!==index.checked)
       throw Error('Invalid public totals');
     const diagnostics=index.diagnostics.map(s=>({...s,state:now-Date.parse(s.updated)>86400000?'Over 24 hours old':s.state}));
@@ -216,6 +243,6 @@ const Enclave = (() => {
       ['AN',r.nct||r.pmid||r.preprint||r.award],['UR',r.url],['N1',[r.level,r.population,r.limit,r.updated,r.evidence].filter(Boolean).join(' | ')],['ER','']]
       .filter(([k,v])=>v || k==='ER').map(([k,v])=>k+'  - '+String(v).replace(/[\r\n]/g,' ')).join('\r\n')+'\r\n').join('\r\n');
   }
-  return {sources,labels,fold,safeURL,audit,release,csv,ris,childLimit,ambiguous,ledger};
+  return {sources,labels,fold,safeURL,audit,release,csv,ris,childLimit,ambiguous,ledger,terminology};
 })();
 if (typeof module !== 'undefined') module.exports = Enclave;

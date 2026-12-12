@@ -90,6 +90,7 @@ async function run() {
     check(item('period').value==='1','Daily filter');
     item('methodTab').click();
     check(item('sourceTable').childElementCount===5,'Source table');
+    check(item('sample').textContent.includes('PubMed title check') && item('claims').textContent.includes('MeSH'),'Benchmark report');
     size();
     frame.remove();
   }

@@ -94,7 +94,7 @@
             </select>
           </div>
           <div class="resultline"><span id="facilityTotal" role="status"></span><button id="clearSites">Reset</button></div>
-          <details class="note"><summary>What a listing means</summary><p>These are public network, grant and study records. Confirm current services and recruitment directly. Locations may use different names. Directory filters are independent of the feed.</p></details>
+          <details class="note"><summary>What a listing means</summary><p>Trial sites come from individual registry records. NIH awards identify grant recipients. Other listings come from public program and network directories. Confirm current services and recruitment directly. Some locations use several names. Directory filters work independently of the feed.</p></details>
           <p id="siteWarning" hidden>Some directory sources are unavailable.</p>
           <ul id="facilities"></ul>
           <button id="moreSites" class="wide">More facilities</button>
@@ -128,12 +128,12 @@
   </section>
   <section id="methods" class="subpage" hidden>
     <div class="heading"><h2>How Enclave works</h2><button id="return" class="outline">Back to feed</button></div>
-    <p>Enclave is an independent AI-assisted project. The release process retrieves original records and compares structured fields. This page runs no language model. Headlines are attributed to their sources. Clinical findings have not been independently verified.</p>
+    <p>Enclave is an independent AI-assisted research platform. It is neither physician-operated nor clinically validated for decision support. This preview uses rules to check original source records. Language model review is disabled. Headlines come from the named sources. Clinical findings have not been independently verified.</p>
     <div class="metrics" id="metrics"></div>
     <h3>Sources and dates</h3>
     <p id="methodDate"></p>
     <div class="table"><table><thead><tr><th>Source</th><th>Retrieved / requested</th><th>Check completed (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>
-    <h3>Screening benchmark</h3><p id="bench"></p><p id="claims"></p>
+    <h3>Screening benchmark</h3><p id="sample"></p><p id="bench"></p><p id="claims"></p>
     <h3>Withheld records</h3><ul id="reasons"></ul>
     <h3>Review and correction history</h3>
     <ul id="notices"></ul><div id="history"></div>
@@ -145,7 +145,7 @@
       <li>Original registry fields and publication notices are checked against the source. Full-text claims remain outside this release.</li>
       <li>Independent model review is offline.</li>
       <li>Adversarial scientific review is offline.</li>
-      <li>Numerical checks cover enrollment fields and one predefined published fraction. Statistical interpretation needs independent review.</li>
+      <li>Numerical checks cover enrollment fields and a predefined calculation from an abstract. Statistical interpretation needs independent review.</li>
       <li>Topic labels use local rules. Available MeSH identifiers come from PubMed. Clinical terminology review is incomplete.</li>
       <li>The index hides records that fail checks. Generated scientific analyses are disabled.</li>
       <li>Each audit inspects PubMed correction, concern and retraction links. Updates after the snapshot are not reflected here.</li>

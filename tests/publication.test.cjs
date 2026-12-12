@@ -36,3 +36,49 @@ test('site refuses unversioned, missing or unfiltered data',()=>{
     assert.throws(()=>release({latest:index,history:[],topics:data.topics}));
   }
 });
+test('directory cannot substitute a site or recipient from another source',()=>{
+  const observed=structuredClone(obs);
+  const r=latest.items.find(r=>r.nct && observed.sources.trials.rows[r.nct].facilities.length);
+  const source=observed.sources.trials.rows[r.nct];
+  assert.ok(latest.locations.some(s=>s.trial===r.nct && s.name===source.facilities[0][0]));
+  source.facilities[0][0]='Altered hospital';
+  assert.throws(()=>run(data,observed),/directory mismatch/);
+  const awards=structuredClone(obs);
+  const url=latest.grants[0].url;
+  awards.sources.grants.rows[url.split('/').at(-1)].recipient[0]='Altered recipient';
+  const changed=run(data,awards);
+  assert.ok(!changed.grants.some(r=>r.url===url));
+  assert.ok(!changed.items.some(r=>r.url===url));
+});
+test('title check skips changed content and cannot authorize a release',()=>{
+  const {titleAudit}=require('../scripts/publication.cjs');
+  const empty=titleAudit({});
+  assert.equal(empty.changed,empty.size);
+  assert.equal(empty.tp+empty.tn+empty.fp+empty.fn,0);
+  const s=latest.sample;
+  assert.equal(s.tp+s.tn+s.fp+s.fn+s.uncertain+s.changed,s.size);
+  const src=structuredClone(obs);
+  const row=src.sources.pubs.rows['43108447'];
+  if(row?.assertion){
+    row.assertion.denominator=0;
+    assert.equal(run(data,src).fractions,0);
+  }
+});
+test('browser rejects unbound directory links and missing population labels',()=>{
+  for(const change of [
+    {locations:[{...latest.locations[0],trial:'NCT00000000'}]},
+    {locations:[{...latest.locations[0],url:'https://example.org/'}]},
+    {grants:[{...latest.grants[0],url:'https://example.org/'}]},
+    {items:[{...latest.items[0],population:''},...latest.items.slice(1)]}
+  ]){
+    assert.throws(()=>release({latest:{...latest,...change},history:data.history,topics:data.topics}));
+  }
+});
+test('2026 NLM references resolve a limited set and never invent unknown descriptors',()=>{
+  const {terminology}=require('../research/core.js');
+  const result=terminology(['D008527','D008527','D999999999']);
+  assert.equal(result.unmapped,1);
+  assert.deepEqual(result.known,[{id:'D008527',label:'Medulloblastoma',url:'https://meshb.nlm.nih.gov/record/ui?ui=D008527'}]);
+  assert.throws(()=>terminology(['D001932&injected=yes']));
+  assert.ok(latest.mapped>0 && latest.mapped<=latest.descriptors);
+});

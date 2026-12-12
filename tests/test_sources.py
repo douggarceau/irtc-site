@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from benchmark import measure
 from cohorts import classify
-from observe import publication,endpoint,registry,retrieve
+from observe import publication,endpoint,registry,retrieve,facility_name
 from oncology import read, ROOT
 from preview import preview
 
@@ -21,6 +21,20 @@ class Evidence(unittest.TestCase):
         self.assertEqual(classify('Pediatric oncology patients','Patients aged 5-18 years'),'mixed')
         self.assertEqual(classify('Pediatric oncology resources','Patients aged 5-88 years'),'unresolved')
         self.assertEqual(classify('Children with testicular benign tumors'),'unresolved')
+
+    def test_facility_projection(self):
+        for field in ['TBD','Hospital contact','Children Hospital https://example.org','Hospital a@b.com','Research hospital 8001234567']:
+            self.assertIsNone(facility_name(dict(country='India',facility=field)))
+        self.assertEqual(facility_name(dict(country='India',facility='Example Hospital /ID#1234')),'Example Hospital')
+        study=dict(identificationModule=dict(nctId='NCT12345678',briefTitle='Pediatric trial'),
+            sponsorCollaboratorsModule=dict(leadSponsor=dict(name='Example')),
+            statusModule=dict(overallStatus='RECRUITING',lastUpdatePostDateStruct=dict(date='2026-11-01'),
+                              studyFirstPostDateStruct=dict(date='2026-10-02')),
+            contactsLocationsModule=dict(locations=[dict(facility='Example Hospital',country='India',
+                 contacts=[{'email':'example@example.org'}])]))
+        result=registry(study)[1]
+        self.assertEqual(result['facilities'],[('Example Hospital','','','India')])
+        self.assertNotIn('@',json.dumps(result))
 
     def test_numerical_binding(self):
         self.assertEqual(endpoint('ORR was 3/7 (42.9%)')['numerator'],3)
