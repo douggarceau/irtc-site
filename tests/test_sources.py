@@ -17,6 +17,10 @@ class Evidence(unittest.TestCase):
         self.assertGreaterEqual(report['size'],44)
         self.assertEqual(report['mismatches'],[])
         self.assertEqual(classify('Treatment of breast cancer','Other pediatric cancers may be relevant.'),'unresolved')
+        self.assertEqual(classify('Pediatric brain tumor research','Patients aged 0-18 years'),'mixed')
+        self.assertEqual(classify('Pediatric oncology patients','Patients aged 5-18 years'),'mixed')
+        self.assertEqual(classify('Pediatric oncology resources','Patients aged 5-88 years'),'unresolved')
+        self.assertEqual(classify('Children with testicular benign tumors'),'unresolved')
 
     def test_numerical_binding(self):
         self.assertEqual(endpoint('ORR was 3/7 (42.9%)')['numerator'],3)

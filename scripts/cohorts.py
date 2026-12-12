@@ -18,6 +18,9 @@ def classify(title, abstract=''):
     text = title+' '+abstract[:3500]
     if not title or ALERT.search(title.strip()) or EXCLUDE.search(title) or not ONC.search(text):
         return 'unresolved'
+    if re.search(r'\b(?:testicular benign|benign testicular) tumou?rs?\b',title,re.I) and not re.search(
+            r'\b(?:malignant|cancer|carcinoma)\b',title,re.I):
+        return 'unresolved'
     if re.search(r'child[\s‐-―-]+(?:turcotte[\s‐-―-]+)?pugh\b',title,re.I) and not PED.search(title):
         return 'unresolved'
     span = SPAN.search(text)
@@ -32,6 +35,10 @@ def classify(title, abstract=''):
     if AYA.search(title) or (AYA.search(abstract[:350]) and not PED.search(title)):
         return 'aya'
     if span and int(span[1]) < 18 <= int(span[2]):
+        # Explicit pediatric populations spanning the eighteenth birthday.
+        # Keep these separate from exclusively under-18 cohorts.
+        if int(span[2])==18 and PED.search(title):
+            return 'mixed'
         return 'mixed' if GROUP.search(text) else 'unresolved'
     if ADULT.search(text) or (span and int(span[1])>=18):
         return 'mixed' if GROUP.search(text) else 'unresolved'
