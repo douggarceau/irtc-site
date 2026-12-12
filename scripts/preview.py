@@ -27,7 +27,8 @@ def preview():
     licenses = '\n'.join(p.read_text(encoding='utf-8') for p in sorted((PAGE / 'fonts').glob('*-OFL.txt')))
     scripts = [(PAGE / name).read_text(encoding='utf-8') for name in ('core.js', 'app.js')]
     data = {n: json.loads((ROOT / 'data' / 'oncology' / (n+'.json')).read_text(encoding='utf-8')) for n in SNAPSHOTS}
-    data['history'] = json.loads((PAGE / 'history.json').read_text(encoding='utf-8'))
+    for key in ('history','references','catalogue','evaluation'):
+        data[key] = json.loads((PAGE / (key+'.json')).read_text(encoding='utf-8'))
     if data['latest'].get('schema')!=2 or data['latest']['history']!=data['history']:
         raise ValueError('No current gated release')
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')

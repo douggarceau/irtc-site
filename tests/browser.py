@@ -33,6 +33,16 @@ async function run() {
     check(item('entries').childElementCount>0,'Feed missing at '+width+' '+item('message').textContent);
     check([...doc.fonts].filter(f=>f.status==='loaded').length>=3,'Font load failed');
     check(item('facilityTotal').textContent.includes('countries'),'Missing directory');
+    item('guide').open=true;
+    item('refQuery').value='atrt';
+    item('refQuery').dispatchEvent(new Event('input'));
+    check(first('#refList a')?.href.includes('child-cns-atrt'),'Reference filter');
+    size();
+    item('guide').open=false;
+    item('category').value='direct';
+    item('category').dispatchEvent(new Event('input'));
+    check(item('facilities').children.length===4 && item('facilities').textContent.includes('Provider page'),'Provider references');
+    item('clearSites').click();
     size();
     const jump=width<=780 ? item('mobileBrain') : first('#tree .shortcut');
     check(jump.offsetWidth>0 && jump.offsetHeight>0,'Trial shortcut hidden');
@@ -90,6 +100,7 @@ async function run() {
     check(item('period').value==='1','Daily filter');
     item('methodTab').click();
     check(item('sourceTable').childElementCount===5,'Source table');
+    check(item('holdout').textContent.includes('216 PubMed records'),'Reference split');
     check(item('sample').textContent.includes('PubMed title check') && item('claims').textContent.includes('MeSH'),'Benchmark report');
     size();
     frame.remove();

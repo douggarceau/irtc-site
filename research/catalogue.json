@@ -1,0 +1,106 @@
+{
+  "checked": "2026-12-12T23:54:28+00:00",
+  "sources": [
+    {
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/pediatric-treatment",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.fda.gov/about-fda/oncology-center-excellence/pediatric-oncology-drug-approvals",
+      "status": "Unavailable 302"
+    },
+    {
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system-ctis",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://siope.eu/european-research-and-standards/clinical-research-council/siopecrc/european-clinical-study-groups/",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://gtr.ukri.org/find-research-and-innovation/data-updates",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.asco.org/annual-meeting/abstracts-presentations",
+      "status": "Unavailable 403"
+    },
+    {
+      "url": "https://med.stanford.edu/phosctrm/research.html",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.stjude.org/media-resources/news-releases.html",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.dana-farber.org/cancer-care/treatment/pediatric-outpatient-care",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.stjude.org/content/sites/www/en_US/home/treatment/disease/brain-tumor.html",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.chop.edu/centers-programs/cancer-center",
+      "status": "HTML returned"
+    },
+    {
+      "url": "https://www.gustaveroussy.fr/en/cancer-and-prevention/childhood-cancer",
+      "status": "HTML returned"
+    }
+  ],
+  "nci": [
+    "https://www.cancer.gov/types/adrenocortical/hp/child-adrenocortical-treatment-pdq",
+    "https://www.cancer.gov/types/bladder/hp/child-bladder-treatment-pdq",
+    "https://www.cancer.gov/types/bone/hp/child-chordoma-treatment-pdq",
+    "https://www.cancer.gov/types/bone/hp/ewing-treatment-pdq",
+    "https://www.cancer.gov/types/bone/hp/osteosarcoma-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-astrocytoma-glioma-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-brain-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-cns-atrt-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-cns-embryonal-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-cns-germ-cell-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-cranio-treatment-pdq",
+    "https://www.cancer.gov/types/brain/hp/child-ependymoma-treatment-pdq",
+    "https://www.cancer.gov/types/breast/hp/child-breast-treatment-pdq",
+    "https://www.cancer.gov/types/cervical/hp/child-cervical-vaginal-treatment-pdq",
+    "https://www.cancer.gov/types/childhood-cancers/hp/rare-childhood-cancers-pdq",
+    "https://www.cancer.gov/types/colorectal/hp/child-colorectal-treatment-pdq",
+    "https://www.cancer.gov/types/esophageal/hp/child-esophageal-treatment-pdq",
+    "https://www.cancer.gov/types/extracranial-germ-cell/hp/germ-cell-treatment-pdq",
+    "https://www.cancer.gov/types/eye/hp/child-intraocular-melanoma-treatment-pdq",
+    "https://www.cancer.gov/types/gi-neuroendocrine-tumors/hp/pediatric-gi-neuroendocrine-treatment-pdq",
+    "https://www.cancer.gov/types/kidney/hp/wilms-treatment-pdq",
+    "https://www.cancer.gov/types/langerhans/hp/langerhans-treatment-pdq",
+    "https://www.cancer.gov/types/leukemia/hp/child-all-treatment-pdq",
+    "https://www.cancer.gov/types/leukemia/hp/child-aml-treatment-pdq",
+    "https://www.cancer.gov/types/liver/hp/child-liver-treatment-pdq",
+    "https://www.cancer.gov/types/lung/hp/child-pleuropulmonary-blastoma-treatment-pdq",
+    "https://www.cancer.gov/types/lung/hp/child-pulmonary-inflammatory-myofibroblastic-tumor-treatment-pdq",
+    "https://www.cancer.gov/types/lung/hp/child-tracheobronchial-treatment-pdq",
+    "https://www.cancer.gov/types/lymphoma/hp/child-hodgkin-treatment-pdq",
+    "https://www.cancer.gov/types/lymphoma/hp/child-nhl-treatment-pdq",
+    "https://www.cancer.gov/types/mesothelioma/hp/child-mesothelioma-treatment-pdq",
+    "https://www.cancer.gov/types/neuroblastoma/hp/neuroblastoma-treatment-pdq",
+    "https://www.cancer.gov/types/ovarian/hp/child-ovarian-treatment-pdq",
+    "https://www.cancer.gov/types/pancreatic/hp/child-pancreatic-treatment-pdq",
+    "https://www.cancer.gov/types/pheochromocytoma/hp/child-pheochromocytoma-treatment-pdq",
+    "https://www.cancer.gov/types/retinoblastoma/hp/retinoblastoma-treatment-pdq",
+    "https://www.cancer.gov/types/skin/hp/child-melanoma-treatment-pdq",
+    "https://www.cancer.gov/types/skin/hp/child-skin-treatment-pdq",
+    "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/child-gist-treatment-pdq",
+    "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/child-soft-tissue-treatment-pdq",
+    "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/child-vascular-tumors-treatment-pdq",
+    "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/rhabdomyosarcoma-treatment-pdq",
+    "https://www.cancer.gov/types/stomach/hp/pediatric-gastric-treatment-pdq",
+    "https://www.cancer.gov/types/testicular/hp/child-testicular-treatment-pdq",
+    "https://www.cancer.gov/types/thymus-cancer/hp/child-thymoma-treatment-pdq",
+    "https://www.cancer.gov/types/thyroid/hp/child-thyroid-treatment-pdq",
+    "https://www.cancer.gov/types/unknown-primary/hp/child-unknown-primary-treatment-pdq"
+  ]
+}

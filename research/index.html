@@ -75,6 +75,16 @@
       <button id="more" class="wide" hidden>Show more records</button>
     </section>
     <aside id="locations">
+      <details class="panel" id="guide">
+        <summary>Reference library</summary>
+        <div class="inside">
+          <input id="refQuery" type="search" placeholder="Search NCI and other sources" aria-label="Search references">
+          <p class="small" id="refCount" role="status"></p>
+          <p class="small">Links to original resources. The availability check covers the NCI index, not each individual summary.</p>
+          <ul id="refList"></ul>
+          <button id="moreRefs" class="wide">More references</button>
+        </div>
+      </details>
       <details class="panel" id="people">
         <summary>Researchers</summary>
         <div class="inside"><input type="search" id="person" placeholder="Author or investigator" aria-label="Researcher name">
@@ -89,7 +99,8 @@
             <select id="region" aria-label="Facility country"><option value="">All countries</option></select>
             <select id="category" aria-label="Facility type">
               <option value="">All types</option><option value="brain">Neuro-oncology</option>
-              <option value="care">Treatment</option><option value="program">Programs</option>
+              <option value="direct">Care confirmed by provider page</option>
+              <option value="care">Treatment listings</option><option value="program">Programs</option>
               <option value="trials">Trial sites</option><option value="research">Research</option><option value="grant">Grant recipients</option>
             </select>
           </div>
@@ -133,7 +144,10 @@
     <h3>Sources and dates</h3>
     <p id="methodDate"></p>
     <div class="table"><table><thead><tr><th>Source</th><th>Retrieved / requested</th><th>Check completed (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>
-    <h3>Screening benchmark</h3><p id="sample"></p><p id="bench"></p><p id="claims"></p>
+    <h3>Screening benchmark</h3>
+    <p id="holdout"></p>
+    <details class="note"><summary>Earlier development checks</summary><p id="sample"></p><p id="bench"></p></details>
+    <p id="claims"></p>
     <h3>Withheld records</h3><ul id="reasons"></ul>
     <h3>Review and correction history</h3>
     <ul id="notices"></ul><div id="history"></div>

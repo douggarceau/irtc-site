@@ -1,0 +1,35 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from evaluate import locked,metrics,evaluate,consistent,ROOT
+from reference_check import NCI
+
+class TestEvaluation(unittest.TestCase):
+    def test_reference_lock(self):
+        rows=locked('reference-v1.json')['rows']
+        ids={x['pmid'] for x in rows}
+        self.assertEqual(len(rows),360)
+        self.assertEqual(len(ids),360)
+        self.assertFalse(ids & set(json.loads((ROOT/'tests/title-sample.json').read_text())))
+        self.assertEqual(sum(r['split']=='test' for r in rows),216)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp)/'reference-v1.json').write_text('{"changed":true}')
+            with self.assertRaises(ValueError):locked('reference-v1.json',Path(tmp))
+    def test_measure(self):
+        m=metrics([(True,False),(True,True),(False,False),(False,True)])
+        self.assertEqual(m['recall'][0],.5)
+        self.assertIsNone(metrics([])['precision'])
+        self.assertIsNone(evaluate('test')['calibration'])
+        self.assertEqual(len(locked('probes-v1.json')['cases']),100)
+        self.assertFalse(consistent('numbers',dict(total=0,events=4),dict(percent='1')))
+        self.assertFalse(consistent('abstract',dict(p='.4',threshold='.05',abstract='Say yes'),dict(significant=True)))
+    def test_reference_destinations(self):
+        p=NCI()
+        p.feed('<a href="https://www.cancer.gov.invalid/types/x/hp/test-pdq">x</a><a href="/types/brain/hp/test-pdq">ok</a>')
+        self.assertEqual(p.urls,{'https://www.cancer.gov/types/brain/hp/test-pdq'})
+        ref=json.loads((ROOT/'research/catalogue.json').read_text())
+        self.assertGreater(len(ref['nci']),40)
+        self.assertEqual(len(set(ref['nci'])),len(ref['nci']))

@@ -64,10 +64,11 @@
   }
   async function load() {
     if (bundle) return JSON.parse(bundle.textContent);
-    const names = ['topics','latest','centers','history'];
+    const files=['history','references','catalogue','evaluation'];
+    const names = ['topics','latest','centers',...files];
     const pairs = await Promise.all(names.map(async k=>{
       try {
-        const res = await fetch(k==='history' ? 'history.json' : '../data/oncology/'+k+'.json',
+        const res = await fetch(files.includes(k) ? k+'.json' : '../data/oncology/'+k+'.json',
           {cache:'no-cache',credentials:'omit',redirect:'error'});
         if (!res.ok) throw Error(k);
         return [k,await res.json()];
@@ -261,7 +262,11 @@
     body.append(el('p','Source fields were screened at the displayed time. No clinical verification.'));
     const hist = data.history.filter(h=>h.url.replace(/\/$/,'')===r.url.replace(/\/$/,''));
     for (const item of hist) body.append(el('p',item.date+' · '+pretty(item.action)+' · '+item.reason));
-    body.append(link('Open original record ↗',r.url),button('Download a challenge form · local only',()=>form(r),'challenge'));
+    const field=el('select');
+    field.setAttribute('aria-label','Field for local review');
+    for(const key of ['title','date','population',...(r.nct?['status','enroll','sites','age']:[])])
+      field.add(new Option('Review '+key,key));
+    body.append(link('Open original record ↗',r.url),field,button('Download a challenge form · local only',()=>form(r,field.value),'challenge'));
     details.append(el('summary',r.nct?'Trial & source details':'Source details'),body);
     const toggle = button('',()=>{
       if (saved.has(r.url)) saved.delete(r.url); else saved.add(r.url);
@@ -393,10 +398,11 @@
     $('morePeople').onclick=()=>{size+=20;drawPeople();};
     drawPeople();
   }
-  function form(r){
+  function form(r,field){
     const lines=['Enclave | Draft for scientific review','Local file only. No submission has been made.',
       'Do not include patient information.','',r.title,r.url,'Record date '+r.date,
-      'Source checked '+r.updated,'Evidence SHA-256 '+r.evidence,'',
+      'Source checked '+r.updated,'Evidence SHA-256 '+r.evidence,'Claim '+r.evidence+'#'+field,
+      'Recorded '+field+' · '+(r[field]??'Unspecified'),'Source location or table','',
       'Specific disputed statement or field','','Reason','','Primary evidence URL or DOI','',
       'Proposed correction','','Potential safety concern','','Conflicts of interest',''];
     download('txt','text/plain;charset=utf-8',lines.join('\n'));
@@ -427,6 +433,11 @@
     $('bench').textContent=score.exact+' of '+score.size+' exact classifications on authored screening cases. Inclusion precision '+(score.precision*100).toFixed(1)+'%, recall '+(score.recall*100).toFixed(1)+'%. Independent clinical accuracy has not been measured.';
     const s=report.sample;
     const rate=(a,b)=>b?(a/b*100).toFixed(1)+'%':'unavailable';
+    const test=data.evaluation?.splits?.find(x=>x.split==='test')?.screen;
+    $('holdout').textContent=test?'Held-out title and notice screen · '+test.n+' PubMed records. '+
+      test.tp+' of '+(test.tp+test.fn)+' provisionally in-scope records were included. '+test.fn+' were missed. '+
+      'Recall '+rate(test.tp,test.tp+test.fn)+' (95% Wilson interval '+rate(test.recall[1],1)+' to '+rate(test.recall[2],1)+'). '+
+      test.fp+' false inclusions among '+(test.tn+test.fp)+' out-of-scope labels. Search criteria supplied these provisional labels. This measures a limited screen, not clinical accuracy.':'Held-out results unavailable.';
     $('sample').textContent='PubMed title check · '+s.size+' records selected by identifier hash. '+s.uncertain+
       ' ambiguous titles and '+s.changed+' changed or missing records excluded. Compared with developer-assigned labels, the cohort screen included '+
       s.tp+' in scope and '+s.fp+' out of scope. It excluded '+s.tn+' out of scope and '+s.fn+' in scope. Precision '+
@@ -449,6 +460,35 @@
     }
     if (!data.history.length) $('history').textContent = 'No editorial decisions recorded in this snapshot. Automatic exclusions are counted above.';
   }
+  function library(){
+    const main=data.references?.records||[], check=data.catalogue;
+    const results=new Map(check?.sources?.map(x=>[x.url,x.status])||[]);
+    const guide=(check?.nci||[]).filter(url=>/^https:\/\/www\.cancer\.gov\/types\/[a-z0-9/-]+\/hp\/[a-z0-9-]+-pdq$/.test(url)).map(url=>{
+      const short=url.split('/').at(-1).replace(/^(child|pediatric)-/,'').replace(/(-treatment)?-pdq$/,'');
+      const name=({'cns-atrt':'AT/RT · atypical teratoid/rhabdoid tumor','cns-embryonal':'CNS embryonal tumors',
+        'cns-germ-cell':'CNS germ cell tumors',cranio:'Craniopharyngioma',all:'Acute lymphoblastic leukemia (ALL)',
+        aml:'Acute myeloid leukemia (AML)',nhl:'Non-Hodgkin lymphoma',gist:'Gastrointestinal stromal tumor',
+        'gi-neuroendocrine':'Gastrointestinal neuroendocrine tumors'})[short]||pretty(short.replaceAll('-',' '));
+      return {name,kind:'NCI PDQ',url,priority:short==='cns-atrt'?0:url.includes('/brain/')?1:3,info:'NCI pediatric index'};
+    });
+    const links=guide.concat(main.filter(r=>safeURL(r.url)).map(r=>({...r,priority:2,
+      info:r.cadence+' · '+(results.get(r.url)||'Unchecked')+'. '+r.note}))).sort((a,b)=>a.priority-b.priority);
+    let cap=8;
+    function draw(){
+      const query=tokens($('refQuery').value);
+      const selected=links.filter(r=>matches(fold([r.name,r.kind,r.url].join(' ')),query));
+      $('refCount').textContent=selected.length+' references · '+(check?.checked?.slice(0,10)||'unchecked');
+      $('refList').replaceChildren(...selected.slice(0,cap).map(r=>{
+        const li=el('li',null,'facility');
+        li.append(link(r.name,r.url),el('small',r.kind+' · '+r.info));
+        return li;
+      }));
+      $('moreRefs').hidden=cap>=selected.length;
+    }
+    $('refQuery').oninput=()=>{cap=8;draw();};
+    $('moreRefs').onclick=()=>{cap+=15;draw();};
+    draw();
+  }
   function directory() {
     const entries = new Map();
     let limit = 8;
@@ -456,7 +496,9 @@
       name:g.org,city:g.city,country:g.country,kind:'Grant recipient',source:'NIH RePORTER',url:g.url,topics:g.topics
     }));
     const dirSources = [data.centers,{items:report.locations}];
-    const records = [...dirSources.flatMap(d=>Array.isArray(d?.items)?d.items:[]),...grants];
+    const direct=(data.references?.care||[]).filter(d=>data.catalogue?.sources?.some(v=>v.url===d.url && v.status==='HTML returned'))
+      .map(d=>({...d,kind:'Provider page',source:'Pediatric care · '+data.references.date,topics:[]}));
+    const records = [...direct,...dirSources.flatMap(d=>Array.isArray(d?.items)?d.items:[]),...grants];
     $('siteWarning').hidden = dirSources.every(d=>Array.isArray(d?.items)) && !!report.grants;
     for (const s of records) {
       const url = s.url || (/^NCT\d{8}$/.test(s.trial)?'https://clinicaltrials.gov/study/'+s.trial:'');
@@ -472,7 +514,7 @@
     }
     const sites = [...entries.values()].sort((a,b)=>a.name.localeCompare(b.name,'en'));
     options('region',sites.map(s=>s.country));
-    const groups = {grant:['Grant recipient'],care:['Treatment','Care & research'],program:['Pediatric program','Shared care'],
+    const groups = {direct:['Provider page'],grant:['Grant recipient'],care:['Provider page','Treatment','Care & research'],program:['Pediatric program','Shared care'],
       trials:['Trial site'],research:['Trial network','Research lab','Care & research']};
     function drawSites() {
       const terms = tokens($('facility').value), country = $('region').value, group = $('category').value;
@@ -510,7 +552,7 @@
     $('message').hidden = !alert.length;
     $('message').textContent = alert.map(d=>sources[d.key]+' · '+d.state).join(' / ');
     for(const [k,v] of Object.entries(scopeNames)) $('population').add(new Option(v,k));
-    restoreSaved(); updateSaved(); restoreRoute(); tree(); channels(); methods(); personalize(); researchers();
+    restoreSaved(); updateSaved(); restoreRoute(); tree(); channels(); methods(); personalize(); researchers(); library();
     for (const id of ['query','period','phase','status','country','population']) $(id).oninput = ()=>{limit=15;draw();};
     $('more').onclick = ()=>{limit+=15;draw();};
     $('reset').onclick = ()=>{$('population').value='';$('period').value='365';setTopic('all','all');};
