@@ -33,8 +33,11 @@ def article(a):
 def fetch():
     out={}
     # Reserve independent retrieval depth for neuro-oncology and less frequent diagnoses.
-    for query,limit in [(Q,650),(Q+' AND (brain[ti] OR glioma*[ti] OR medulloblastoma*[ti] OR DIPG[ti] OR ependymoma*[ti] OR teratoid[ti] OR CNS[ti] OR astrocytoma*[ti])',160)]:
-        res=get(B+'esearch.fcgi',dict(db='pubmed',retmode='json',retmax=limit,datetype='edat',reldate=120,term=' '.join(query.split())))['esearchresult']
+    rare='''(child*[ti] OR infant*[ti] OR pediatric[ti] OR paediatric[ti] OR adolescent*[ti])
+    AND (synovial sarcoma[ti] OR desmoplastic small round cell[ti] OR renal cell carcinoma[ti] OR uveal melanoma[ti] OR hepatocellular carcinoma[ti] OR extragonadal[ti] OR testicular[ti] OR histiocytic sarcoma[ti] OR germ cell[ti] OR retinoblastoma[ti] OR pleuropulmonary[ti] OR chordoma[ti] OR teratoid[ti] OR rhabdoid[ti] OR ependymoma[ti] OR retinoblastoma[ti] OR Wilms[ti] OR craniopharyngioma[ti] OR sarcoma[ti] OR thyroid cancer[ti] OR adrenocortical[ti] OR liver tumor[ti] OR hepatoblastoma[ti] OR Langerhans cell histiocytosis[ti])
+    AND hasabstract NOT (case reports[pt] OR letter[pt] OR comment[pt] OR editorial[pt] OR news[pt] OR preprint[pt] OR retracted publication[pt] OR retraction of publication[pt] OR published erratum[pt])'''
+    for query,limit in [(Q,750),(rare,450),(Q+' AND (brain[ti] OR glioma*[ti] OR medulloblastoma*[ti] OR DIPG[ti] OR ependymoma*[ti] OR teratoid[ti] OR CNS[ti] OR astrocytoma*[ti])',160)]:
+        res=get(B+'esearch.fcgi',dict(db='pubmed',retmode='json',retmax=limit,datetype='edat',reldate=365 if query==rare else 120,term=' '.join(query.split())))['esearchresult']
         ids=[v for v in res['idlist'] if v not in out]
         for j in range(0,len(ids),100):
             raw=get(B+'efetch.fcgi',dict(db='pubmed',retmode='xml',id=','.join(ids[j:j+100])),xml=True)

@@ -14,14 +14,14 @@ def status(s):return s.replace('_',' ').lower().capitalize()
 def build():
     news=[]; seen=set(); titles=set(); dois=set()
     def add(v,kind,date,source,url,description='',channels=(),**kw):
-        if not date or not ago(365)<=date<=ago(0) or not url.startswith('https://'):return
+        if not date or not ago(364)<=date<=ago(0) or not url.startswith('https://'):return
         t=norm(v['title']); doi=v.get('doi','').lower()
-        if url.rstrip('/') in seen or t in titles or (doi and doi in dois):return
+        if url.rstrip('/') in seen or (not kw.get('trial') and t in titles) or (doi and doi in dois):return
         seen.add(url.rstrip('/')); titles.add(t)
         if doi:dois.add(doi)
         topics=v['topics']; keys=set(channels)
         if 'family' in topics:keys.add('caregivers')
-        if re.search('nursing|care team|p.u?diatric oncology nurses|workforce|burnout',v['title'],re.I):keys.add('teams')
+        if re.search('nursing|care team|pa?ediatric oncology nurses|workforce|burnout',v['title'],re.I):keys.add('teams')
         news.append(dict(date=date,label=LABELS[kind],title=v['title'],url=url,source=source,
             topics=topics,summary=description,channels=sorted(keys),kind=kind,**kw))
     for n in read('news').get('items',[]):

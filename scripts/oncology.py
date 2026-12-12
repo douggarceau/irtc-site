@@ -34,7 +34,7 @@ def get(url, params=None, body=None, xml=False):
 
 # Nonexclusive subject tags, never evidence of study eligibility.
 TREE=[
- ('brain','Neuro-oncology / Brain & CNS',r'brain (?:cancer|tumou?r|neoplasm|malignan)|central nervous system (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|\bCNS (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|intracranial (?:tumou?r|neoplasm|germin)|neuro[- ]?oncolog|glioneuronal|meningioma|\bgliomas?\b|optic pathway tumou?r|choroid plexus (?:carcinoma|tumou?r)|cns embryonal',[
+ ('brain','Neuro-oncology / Brain & CNS',r'posterior fossa tumou?r|brain (?:cancer|tumou?r|neoplasm|malignan)|central nervous system (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|\bCNS (?:cancer|tumou?r|neoplasm|malignan|carcinoma)|intracranial (?:tumou?r|neoplasm|germin)|neuro[- ]?oncolog|glioneuronal|meningioma|\bgliomas?\b|optic pathway tumou?r|choroid plexus (?:carcinoma|tumou?r)|cns embryonal',[
  ('infant-glioma','Infant-type hemispheric glioma',r'infant[- ]type hemispheric glioma'),
  ('atrt','AT/RT',r'\bAT[ /-]?RTs?\b|atypical teratoid|CNS rhabdoid'),
  ('medulloblastoma','Medulloblastoma',r'medulloblastoma'),
@@ -67,7 +67,7 @@ TREE=[
  ('osteosarcoma','Osteosarcoma',r'osteosarcoma|osteogenic sarcoma'),
  ('ewing','Ewing sarcoma',r'Ewing.?s? (?:family|sarcoma|tumou?r)'),
  ('chordoma','Chordoma & chondrosarcoma',r'chordoma|chondrosarcoma')]),
- ('soft-tissue','Soft tissue sarcomas',r'soft[- ]tissue (?:tumou?r|cancer|neoplasm|sarcoma)|fibrosarcoma|angiosarcoma|leiomyosarcoma|liposarcoma|epithelioid sarcoma|spindle cell sarcoma',[
+ ('soft-tissue','Soft tissue sarcomas',r'\bpa?ediatric sarcoma|soft[- ]tissue (?:tumou?r|cancer|neoplasm|sarcoma)|fibrosarcoma|angiosarcoma|leiomyosarcoma|liposarcoma|epithelioid sarcoma|spindle cell sarcoma',[
  ('rms','Rhabdomyosarcoma',r'rhabdomyosarcoma'),
  ('synovial','Synovial sarcoma',r'synovial sarcoma'),
  ('dsrct','Desmoplastic small round cell tumor',r'desmoplastic small round cell|\bDSRCT\b'),
@@ -114,7 +114,7 @@ def tags(text):
     return out
 
 PED=re.compile(r'\b(?:pa?ediatric\w*|children|child|childhood|infants?|adolescents?|neonat(?:e|al)s?|boys|girls|pa?ediatrician\w*)\b',re.I)
-ONC=re.compile(r'\b(?:cancer\w*|oncol\w*|neoplas\w*|malignan\w*|tumou?rs?|leuk[ae]+mi\w*|\w*lymphoma\w*|\w*blastomas?|\w*sarcomas?|\w*gliomas?|\w*carcinomas?|astrocytomas?|ependymomas?|craniopharyngiomas?|melanomas?|histiocytosis|DIPG|AT/RT|ATRT|JMML|AML)\b',re.I)
+ONC=re.compile(r'\b(?:cancer\w*|oncol\w*|neoplas\w*|malignan\w*|tumou?rs?|leuk[ae]+mi\w*|\w*lymphoma\w*|\w*blastomas?|\w*sarcomas?|\w*gliomas?|chordomas?|germinomas?|rhabdoid|germ cell (?:cancer|tumou?r)|pleuropulmonary blastoma|uveal melanoma|Wilms|DICER1|\w*carcinomas?|astrocytomas?|ependymomas?|craniopharyngiomas?|melanomas?|histiocytosis|DIPG|AT/RT|ATRT|JMML|AML)\b',re.I)
 ADULT=re.compile(r'\badults?\b|adult[- ]onset|\bAYA[s]?\b|grown.up|maternal cancer|pregnan(?:t|cy)|offspring of',re.I)
 BAD=re.compile(r'case reports?|case series|a case of|erratum|corrigendum|retract(?:ion|ed)|children of (?:mothers|parents|patients|women|adults)|parental cancer|parents? with cancer|cancer in parents|parent with (?:a )?cancer|survivors? of adult|adult survivors?|in adulthood|adulthood cancer|cancer in adulthood|pediatrician[s]? with|children.s hospital (?:employees|staff)|non[- ]?(?:malignant|neoplastic) (?:disease|disorder)|benign (?:skin|bone|soft tissue)|cancer risk in adulthood',re.I)
 def in_scope(title,abstract=''):
@@ -126,7 +126,13 @@ def in_scope(title,abstract=''):
     if ADULT.search(abstract) and not re.search(r'(?:pa?ediatric|child) (?:subgroup|cohort|subset|stratum|arm).{0,80}(?:separat|specifically|stratif)|separately (?:for|in) (?:children|pa?ediatric)',abstract,re.I):
         return False
     if re.search(r'\b(?:aged? |ages? |aged? from )?\d{1,2}\s*(?:to|[-–])\s*(?:19|[2-9]\d)\s*(?:years?|yrs?)\b',text,re.I): return False
+    if re.search(r'cervical cancer education|tobacco|ageing|pregnancy|cancer awareness among|breast cancer awareness|cancer screening awareness|boys and men|girls and women|mother.s cancer|risk of breast cancer|HPV vaccine|HPV vaccination|risk of cervical|HPV awareness|vaccine uptake',title,re.I):return False
     if PED.search(title) and ONC.search(title): return True
+    if not PED.search(title):
+        specific=any(k not in ('general','family','care','predisposition','transplant','survivorship') for k in tags(title))
+        study=re.search(r'(?:we |study |trial |methods|patients|includ|enroll|analys|cohort|reviewed|evaluate|diagnos|recruit|participants).{0,85}(?:\bchildren\b|pa?ediatric patients|pa?ediatric cohorts?|\binfants?\b)',abstract,re.I)
+        if not specific and not re.search(r'caregiv|palliat|parents?|families of', title,re.I):return False
+        if not (study or re.search(r'\b(?:pa?ediatric|childhood)\b',abstract[:250],re.I)):return False
     return any(PED.search(s) and ONC.search(s) and not ADULT.search(s) for s in re.split(r'[.!?]\s+',abstract[:1700]) if len(s)<720) and bool(ONC.search(title) or PED.search(title) or re.search('caregiv|palliat|survivor|anticancer',title,re.I))
 def categorize(title,abstract=''):
     out=tags(title)
