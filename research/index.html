@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Enclave | Pediatric Oncology</title>
+  <link rel="stylesheet" href="research.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to research</a>
+<header>
+  <div class="mast wrap">
+    <div class="identity">
+      <svg class="rose" viewBox="0 0 80 80" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="40" cy="40" r="32" stroke-width="1.4"/>
+        <circle cx="40" cy="40" r="29" stroke-dasharray="1 2.8"/>
+        <path d="M18 18 40 35 62 18 45 40 62 62 40 45 18 62 35 40Z" fill="#799bbb" stroke="none"/>
+        <path d="M40 2 46 34 78 40 46 46 40 78 34 46 2 40 34 34Z" fill="#112f51" stroke-width="1.3"/>
+        <path d="M40 2V40L34 34ZM78 40H40L46 34ZM40 78V40L46 46ZM2 40H40L34 46Z" fill="currentColor"/>
+        <circle cx="40" cy="40" r="4" fill="#13294a"/>
+      </svg>
+      <div><h1>Enclave</h1><span>Pediatric Oncology</span></div>
+    </div>
+    <nav aria-label="Research">
+      <button id="feedTab" aria-current="page">Research feed</button>
+      <button id="briefTab">My briefing <span id="nSaved">0</span></button>
+      <button id="methodTab">How Enclave works</button>
+    </nav>
+    <div class="stamp"><span>Research preview</span><time id="snapshot">Loading index…</time></div>
+  </div>
+</header>
+<div class="notice"><div class="wrap">
+  <span>Independent AI-assisted research index. No physician oversight or clinical validation. For research use only.</span>
+  <button id="quality">Source checks</button>
+</div></div>
+<main class="wrap" id="content" tabindex="-1">
+  <p id="message" role="status">Checking the public source records…</p>
+  <div id="workspace" hidden>
+    <aside id="navigation">
+      <details class="panel" id="topics" open>
+        <summary>Cancer types</summary>
+        <div id="tree"></div>
+      </details>
+    </aside>
+    <section class="center" aria-labelledby="heading">
+      <div class="heading"><h2 id="heading">All pediatric oncology</h2><a id="rss" class="small" href="../feeds/all.xml">Topic RSS</a></div>
+      <div class="filters">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" maxlength="180" aria-label="Search public research" placeholder="Search a diagnosis, drug, author or trial ID">
+        </div>
+        <select id="period" aria-label="Date range">
+          <option value="1">Index day</option><option value="7">7 days</option><option value="30">30 days</option>
+          <option value="90">90 days</option><option value="365" selected>Past year</option>
+        </select>
+      </div>
+      <div class="channels" role="group" aria-label="Record type" id="channels"></div>
+      <div id="trialOptions" class="filters" hidden>
+        <select id="status" aria-label="Registry status"><option value="">Any registry status</option></select>
+        <select id="phase" aria-label="Trial phase"><option value="">Any phase</option></select>
+        <select id="country" aria-label="Trial country"><option value="">All trial countries</option></select>
+      </div>
+      <div class="resultline">
+        <span id="total" role="status"></span>
+        <button id="reset">Reset filters</button>
+      </div>
+      <div id="entries"></div>
+      <button id="more" class="wide" hidden>Show more records</button>
+    </section>
+    <aside id="locations">
+      <details class="panel" id="directory" open>
+        <summary>Worldwide facilities</summary>
+        <div class="inside">
+          <input id="facility" type="search" aria-label="Find a facility" placeholder="Hospital, city or network">
+          <div class="filters">
+            <select id="region" aria-label="Facility country"><option value="">All countries</option></select>
+            <select id="category" aria-label="Facility type">
+              <option value="">All types</option><option value="brain">Neuro-oncology</option>
+              <option value="care">Treatment</option><option value="program">Programs</option>
+              <option value="trials">Trial sites</option><option value="research">Research</option>
+            </select>
+          </div>
+          <div class="resultline"><span id="facilityTotal" role="status"></span><button id="clearSites">Reset</button></div>
+          <details class="note"><summary>What a listing means</summary><p>These are public network, grant and study records. Confirm current services and recruitment directly. Locations may use different names. Directory filters are independent of the feed.</p></details>
+          <p id="siteWarning" hidden>Some directory sources are unavailable.</p>
+          <ul id="facilities"></ul>
+          <button id="moreSites" class="wide">More facilities</button>
+        </div>
+      </details>
+    </aside>
+  </div>
+  <section id="briefing" class="subpage" hidden>
+    <div class="heading"><h2>My briefing</h2><button id="back" class="outline">Back to feed</button></div>
+    <p id="briefMeta"></p>
+    <div id="actions" class="actions">
+      <button id="print">Print / Save PDF</button>
+      <button id="csv">Download CSV</button>
+      <button id="ris">Export citations (RIS)</button>
+      <button id="clear">Clear briefing</button>
+    </div>
+    <p class="small" id="printNote">Public records only. Citations contain available metadata. Follow the original links for complete author lists, trial status and study limitations.</p>
+    <div id="briefEntries"></div>
+  </section>
+  <section id="methods" class="subpage" hidden>
+    <div class="heading"><h2>How Enclave works</h2><button id="return" class="outline">Back to feed</button></div>
+    <p>Enclave is an independent AI-assisted project. This preview uses deterministic software to compare the index with saved source records. No language model runs in this page. Headlines may be automated or edited. Clinical findings have not been independently verified.</p>
+    <div class="metrics" id="metrics"></div>
+    <h3>Sources and dates</h3>
+    <p id="methodDate"></p>
+    <div class="table"><table><thead><tr><th>Source</th><th>Source snapshot (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>
+    <h3>Withheld records</h3><ul id="reasons"></ul>
+    <h3>Review and correction history</h3>
+    <div id="history"></div>
+    <h3>What the checks cover</h3>
+    <p>The index uses titles, dates, source names, topics, identifiers and registry fields. It checks for duplicates, missing data and possible correction notices. A source match only means that the stored fields agree. The software does not read the full paper or establish a treatment benefit.</p>
+    <p>The feed covers up to 365 days ending on the index date. Coverage depends on search limits and pediatric keywords. One record can have several topics. The registry filter requires a child-only age group and an upper age below 18. This omits some studies open to older participants. Registry updates may be administrative. Preprints can change, grants describe funded projects and announcements may reflect the source’s perspective.</p>
+    <h3>Scientific review</h3>
+    <ol id="layers">
+      <li>Source comparison covers saved metadata. Claim-level verification is pending.</li>
+      <li>Independent model review is offline.</li>
+      <li>Adversarial scientific review is offline.</li>
+      <li>Numerical checks cover registry fields. Statistical claims need separate review.</li>
+      <li>Topic checks use the local taxonomy. Medical terminology review is pending.</li>
+      <li>The index hides records that fail checks. Generated scientific analyses are disabled.</li>
+      <li>Checks repeat on load. Continuous retraction surveillance is pending.</li>
+      <li>Professional challenges and public discussions are disabled pending independent review.</li>
+    </ol>
+    <h3>Privacy and limitations</h3>
+    <p>Enter only public research terms. Never enter patient information. Searches run locally. Your briefing saves public record links in this browser when storage is available. No user accounts, messaging or clinical advice are provided.</p>
+  </section>
+</main>
+<footer class="wrap"><span>Enclave &nbsp; / &nbsp; Pediatric Oncology</span><span>Public research records · Development preview</span></footer>
+<noscript>Enable JavaScript to check and display the source records.</noscript>
+</body>
+</html>

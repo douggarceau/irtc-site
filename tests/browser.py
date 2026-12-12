@@ -1,0 +1,106 @@
+"""Headless layout and interaction tests. Only local, static resources are served."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+import subprocess
+import sys
+import tempfile
+import threading
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from preview import preview
+
+HARNESS = b"""<!doctype html><meta charset=utf-8><body><output>waiting</output>
+<script>
+const out = document.querySelector('output');
+function check(ok,why){ if(!ok) throw Error(why); }
+async function run() {
+  for (const [width,path] of [[1440,'/research/'],[1024,'/research/'],[390,'/copy.html'],[320,'/research/']]) {
+    const frame=document.createElement('iframe');
+    frame.width=width; frame.height=900;
+    const loaded=new Promise(done=>frame.onload=done);
+    frame.src=path;
+    document.body.append(frame);
+    await loaded;
+    const doc=frame.contentDocument;
+    const item=id=>doc.getElementById(id);
+    const first=sel=>doc.querySelector(sel);
+    const size=()=>check(doc.documentElement.scrollWidth<=width+1,'Overflow at '+width+' on '+path);
+    for (let i=0;i<100 && !first('#entries article');i++) await new Promise(done=>setTimeout(done,30));
+    await doc.fonts.ready;
+    check(item('entries').childElementCount>0,'Feed missing at '+width+' '+item('message').textContent);
+    check([...doc.fonts].filter(f=>f.status==='loaded').length>=3,'Font load failed');
+    check(item('facilityTotal').textContent.includes('countries'),'Missing directory');
+    size();
+    item('topics').open=true;
+    first('.shortcut').click();
+    check(item('heading').textContent.includes('Neuro') && !item('trialOptions').hidden,'Trial view');
+    size();
+    item('status').value='RECRUITING';
+    item('status').dispatchEvent(new Event('input'));
+    check(first('#entries .registry')?.textContent.startsWith('Recruiting'),'Status filter');
+    first('#entries .recordfoot button').click();
+    item('briefTab').click();
+    check(item('briefEntries').childElementCount===1 && !item('actions').hidden,'Save failed');
+    size();
+    first('#briefEntries .recordfoot button').click();
+    check(item('briefEntries').childElementCount===0,'Remove failed');
+    item('back').click();
+    item('reset').click();
+    item('query').value='medulloblastoma';
+    item('query').dispatchEvent(new Event('input'));
+    check(first('#entries article'),'Search failed');
+    item('directory').open=true;
+    item('facility').value='Boston';
+    item('facility').dispatchEvent(new Event('input'));
+    check(item('facilities').textContent.includes('Boston'),'Directory filter');
+    size();
+    item('methodTab').click();
+    check(item('sourceTable').childElementCount===5,'Source table');
+    size();
+    frame.remove();
+  }
+  out.textContent='passed';
+}
+run().catch(e=>out.textContent='failed '+e.message);
+</script></body>"""
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path not in ('/checks', '/copy.html'):
+            return super().do_GET()
+        body = HARNESS if self.path == '/checks' else self.server.copy
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *args):
+        pass
+
+
+def run():
+    browser = which('google-chrome') or which('chromium')
+    if not browser:
+        raise RuntimeError('Chrome or Chromium is required')
+    with ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=ROOT)) as server:
+        server.copy = preview().encode()
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as profile:
+                result = subprocess.run([browser, '--headless', '--disable-gpu', '--disable-background-networking',
+                    '--no-first-run', '--user-data-dir='+profile, '--dump-dom', '--virtual-time-budget=20000',
+                    f'http://127.0.0.1:{server.server_port}/checks'], capture_output=True, text=True, timeout=80)
+            if result.returncode or '<output>passed</output>' not in result.stdout:
+                raise RuntimeError(result.stdout[:350] + '\n' + result.stderr[-450:])
+            print('Browser passed at widths 1440, 1024, 390 and 320, including bundled preview')
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    run()

@@ -113,7 +113,8 @@ def tags(text):
     if not out or out[0]=='care': out.append('general')
     return out
 
-PED=re.compile(r'\b(?:pa?ediatric\w*|children|child|childhood|infants?|adolescents?|neonat(?:e|al)s?|boys|girls|pa?ediatrician\w*)\b',re.I)
+# Child–Pugh is a classification. Require a separate pediatric signal.
+PED=re.compile(r'\b(?:pa?ediatric\w*|children|child(?![\s\u2010-\u2015-]+(?:turcotte[\s\u2010-\u2015-]+)?pugh\b)|childhood|infants?|adolescents?|neonat(?:e|al)s?|boys|girls|pa?ediatrician\w*)\b',re.I)
 ONC=re.compile(r'\b(?:cancer\w*|oncol\w*|neoplas\w*|malignan\w*|tumou?rs?|leuk[ae]+mi\w*|\w*lymphoma\w*|\w*blastomas?|\w*sarcomas?|\w*gliomas?|chordomas?|germinomas?|rhabdoid|germ cell (?:cancer|tumou?r)|pleuropulmonary blastoma|uveal melanoma|Wilms|DICER1|\w*carcinomas?|astrocytomas?|ependymomas?|craniopharyngiomas?|melanomas?|histiocytosis|DIPG|AT/RT|ATRT|JMML|AML)\b',re.I)
 ADULT=re.compile(r'\badults?\b|adult[- ]onset|\bAYA[s]?\b|grown.up|maternal cancer|pregnan(?:t|cy)|offspring of',re.I)
 BAD=re.compile(r'case reports?|case series|a case of|erratum|corrigendum|retract(?:ion|ed)|children of (?:mothers|parents|patients|women|adults)|parental cancer|parents? with cancer|cancer in parents|parent with (?:a )?cancer|survivors? of adult|adult survivors?|in adulthood|adulthood cancer|cancer in adulthood|pediatrician[s]? with|children.s hospital (?:employees|staff)|non[- ]?(?:malignant|neoplastic) (?:disease|disorder)|benign (?:skin|bone|soft tissue)|cancer risk in adulthood',re.I)
