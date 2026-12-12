@@ -25,7 +25,7 @@ def build():
         news.append(dict(date=date,label=LABELS[kind],title=v['title'],url=url,source=source,
             topics=topics,summary=description,channels=sorted(keys),kind=kind,**kw))
     for n in read('news').get('items',[]):
-        add(n,n['kind'],n['date'],n['source'],n['url'],n['summary'],[n['kind'],'news']+(['trials'] if n['kind']=='clinical' else []))
+        add(n,n['kind'],n['date'],n['source'],n['url'],n['summary'],[n['kind'],'news']+({'clinical':['trials'],'regulatory':['industry']}.get(n['kind'],[])))
     for t in read('trials').get('items',[]):
         if not t['events']:continue
         e=t['events'][0]; dates={x['kind']:x['date'] for x in t['events']}

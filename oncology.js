@@ -82,7 +82,16 @@ function draw(){
   $('oMore').hidden=list.length<=limit;
   if(!list.length){
     const empty=make('div',null,'o-empty');
-    empty.append(make('p','No matching updates in this period.'),button('Show all pediatric oncology',()=>change('all','all'),'o-clear'));
+    empty.append(make('p','No matching updates in this period.'));
+    if(view!=='all'||q||period!==365)empty.append(button('All updates for this topic',()=>{period=365;$('oDays').value='365';change(topic,'all')},'o-clear'));
+    if(topic!=='all'){
+      const term=labels[topic].replaceAll(' / ',' OR ').replaceAll(' & ',' OR ');
+      const pubmed='https://pubmed.ncbi.nlm.nih.gov/?sort=date&term='+encodeURIComponent('('+term+') AND (pediatric OR paediatric OR childhood OR children)');
+      const ct='https://clinicaltrials.gov/search?aggFilters=ages:child&cond='+encodeURIComponent(term);
+      const refs=make('p','Search the original databases for this topic. Age criteria may vary. ');
+      refs.append(link('PubMed',pubmed),' · ',link('ClinicalTrials.gov',ct));empty.append(refs)
+    }
+    empty.append(button('Show all pediatric oncology',()=>change('all','all'),'o-clear'));
     $('oEntries').append(empty)
   }
 }
@@ -106,12 +115,21 @@ function render(){
 function directory(){
   const tokens=fold($('dQuery').value).split(' ').filter(Boolean);
   const co=$('dCountry').value;
-  const filtered=sites.filter(s=>(!co||s.country===co)&&(!kind||(kind==='treatment'?['Treatment','Care & research'].includes(s.kind):kind==='research'?['Trial site','Research lab','Trial network','Care & research','Grant recipient'].includes(s.kind):s.topics.includes('brain')))&&tokens.every(t=>s.search.includes(t)));
+  const allowed={treatment:['Treatment','Care & research'],program:['Pediatric program','Shared care'],research:['Trial site','Research lab','Trial network','Care & research','Grant recipient']};
+  const filtered=sites.filter(s=>(!co||s.country===co)&&(!kind||(kind==='neuro'?s.topics.includes('brain'):allowed[kind].some(v=>s.types.has(v))))&&tokens.every(t=>s.search.includes(t)));
   $('dTotal').textContent=filtered.length.toLocaleString()+' listing'+(filtered.length===1?'':'s')+' · '+new Set(filtered.map(s=>s.country)).size+' '+(new Set(filtered.map(s=>s.country)).size===1?'country':'countries');
   const list=$('dList');
   list.replaceChildren(...filtered.slice(0,directorySize).map(s=>{
     const row=make('li'),url=s.url||'https://clinicaltrials.gov/study/'+s.trial;
-    row.append(link(s.name,url),make('span',[s.city,s.region,s.country].filter(Boolean).join(', ')),make('small',s.kind+' · '+(s.source||s.trial)));return row
+    row.append(link(s.name,url),make('span',[s.city,s.region,s.country].filter(Boolean).join(', ')),make('small',s.kind+' · '+(s.source||s.trial)));
+    const sources=new Set([url]);
+    for(const x of s.extra){
+      const href=x.url||'https://clinicaltrials.gov/study/'+x.trial;
+      if(sources.has(href))continue;
+      sources.add(href);
+      const info=make('small');info.append(link(x.kind+' · '+(x.source||x.trial),href));row.append(info)
+    }
+    return row
   }));
   $('dMore').hidden=directorySize>=filtered.length;
   if(!filtered.length)list.append(make('li','No listings match. Try a country or another spelling.'))
@@ -122,17 +140,17 @@ async function setupDirectory(){
   const seen=new Map();
   for(const s of [...curated,...trial,...grants.filter(g=>g.org&&g.country).map(g=>({name:g.org,city:g.city,country:g.country==='Usa'||g.country==='United States Of America'?'United States':g.country,kind:'Grant recipient',source:'NIH RePORTER',url:g.url,topics:g.topics}))]){
     const place=fold(s.city).replace(/^muenster$/,'munster').replace(/^zurich$/,'zuerich');
-    const alias=fold(s.name).replace(/\bchildren s\b/g,'childrens').replace(/^the /,'').replace(/\bsaint\b/g,'st').replace(/(^|\s)hospital of philadelphia$/,' hospital of philadelphia').replace(/.*\bgarrahan\b.*/,'garrahan').replace(/.*\b57357\b.*/,'cairo 57357');
+    const alias=fold(s.name).replace(/^(?:the )?(?:childrens hospital boston|boston childrens hospital)$/, 'boston childrens hospital').replace(/\bchildren s\b/g,'childrens').replace(/^the /,'').replace(/\bsaint\b/g,'st').replace(/(^|\s)hospital of philadelphia$/,' hospital of philadelphia').replace(/.*\bgarrahan\b.*/,'garrahan').replace(/.*\b57357\b.*/,'cairo 57357');
     const key=alias+' '+place+' '+s.country;
     if(seen.has(key)){
       const old=seen.get(key);
       old.topics=[...new Set([...old.topics,...s.topics])];
       if(!old.region&&s.region)old.region=s.region;
       old.search+=' '+fold([s.region,s.source,s.trial,...s.topics.map(t=>labels[t])].join(' '));
-      if(s.kind==='Treatment'&&old.kind==='Pediatric program')old.kind='Treatment';
+      old.types.add(s.kind);old.extra.push(s);
       continue;
     }
-    seen.set(key,s);s.search=fold([s.name,s.city,s.region,s.country,s.trial,s.source,...s.topics.map(t=>labels[t])].join(' '));sites.push(s)
+    seen.set(key,s);s.types=new Set([s.kind]);s.extra=[];s.search=fold([s.name,s.city,s.region,s.country,s.trial,s.source,...s.topics.map(t=>labels[t])].join(' '));sites.push(s)
   }
   sites.sort((a,b)=>fold(a.name).localeCompare(fold(b.name),'en',{ignorePunctuation:true}));
   $('dCountry').append(...[...new Set(sites.map(s=>s.country))].sort().map(c=>new Option(c,c)));

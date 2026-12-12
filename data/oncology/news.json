@@ -96,6 +96,18 @@
       "url": "https://www.stjude.org/media-resources/news-releases/2026-medicine-science-news/subtype-specific-mutations-drive-relapse-risk-in-most-common-childhood-leukemia.html",
       "title": "Markers of relapse risk differ across childhood B-ALL subtypes",
       "summary": "Researchers linked genetic changes present at diagnosis to the risk of relapse in particular subtypes of B-cell acute lymphoblastic leukemia. The study examined associations and did not test a change in treatment."
+    },
+    {
+      "date": "2026-04-20",
+      "kind": "regulatory",
+      "topics": [
+        "brain",
+        "lgg"
+      ],
+      "source": "European Medicines Agency",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ojemda",
+      "title": "EU grants conditional authorization for tovorafenib in pediatric low-grade glioma",
+      "summary": "The decision covers patients aged six months and older whose tumors progressed after systemic therapy and carry a BRAF fusion, rearrangement or V600 mutation. The regulator requires further evidence, including a comparison with chemotherapy."
     }
   ]
 }

@@ -1160,12 +1160,12 @@ b.ulink:hover,.nm.ulink:hover{text-decoration:underline}
         <input id="dQuery" type="search" aria-label="Find a facility, city or region" placeholder="Facility, city or region">
         <select id="dCountry" aria-label="Country"><option value="">All countries</option></select>
         <select id="dKind" aria-label="Facility type">
-          <option value="">All facility types</option><option value="treatment">Treatment centers</option>
+          <option value="">All facility types</option><option value="treatment">Treatment centers</option><option value="program">Pediatric programs &amp; shared care</option>
           <option value="research">Research &amp; trials</option><option value="neuro">Neuro-oncology</option>
         </select>
         <div class="o-baseline"><span id="dTotal" role="status">Checking listings…</span><button type="button" id="dReset">Reset</button></div>
         <details class="o-info"><summary>Directory sources and limits</summary>
-          <p>Each name links to a source. Trial sites reflect registrations updated in the past four years. A trial listing or grant alone does not establish treatment services or open enrollment. A center may be listed under different names. Coverage is incomplete.</p>
+          <p>Each name links to a source. Pediatric programs include network partners and specialist services. Shared care sites provide some services locally. Contact the facility to confirm the care available. Trial sites reflect registrations updated in the past four years. A trial listing or grant alone does not establish treatment services or open enrollment. A center may be listed under different names. Coverage is incomplete.</p>
           <a href="https://childrensoncologygroup.org/patients-families/member-institutions/" target="_blank" rel="noopener">Children’s Oncology Group map</a>
           <a href="https://global.stjude.org/en-us/global-alliance/members.html" target="_blank" rel="noopener">St. Jude Global Alliance</a>
           <a href="https://siop-online.org/globalmapping/" target="_blank" rel="noopener">SIOP global mapping</a>
@@ -1262,6 +1262,7 @@ b.ulink:hover,.nm.ulink:hover{text-decoration:underline}
 (function(){
 let TRIALDOC = JSON.parse(document.getElementById('trial-data').textContent);
 let TRIALS = TRIALDOC.items;
+let diagnoses=[];
 const KNOW = JSON.parse(document.getElementById('knowledge-data').textContent);
 let PUBS = JSON.parse(document.getElementById('pub-data').textContent);
 const GROUPS = [
@@ -1517,16 +1518,16 @@ function renderPipeline(box){
 }
 
 function renderTrialsTab(box){
-  const tf=ui.tf||(ui.tf={status:'',phase:'',country:'',sponsor:'',cls:'',scope:'spec'});
+  const tf=ui.tf||(ui.tf={status:'',phase:'',country:'',sponsor:'',cls:'',scope:''});
   const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
   const classOf=t=>TOPICS.filter(([,,re])=>re.test(t.therapies.join(' ')+' '+t.title)).map(([k])=>k);
   const sel=(id,label,key,opts)=>el('label',{class:'dd'}, el('span',{text:label}),
     el('select',{class:'input',id,onchange:e=>{tf[key]=e.target.value;draw();}}, el('option',{value:''},'All'), ...opts.map(([v,l])=>el('option',{value:v,selected:tf[key]===v},l))));
-  const q=el('input',{class:'input',type:'search',id:'tq',placeholder:'Search drug, sponsor, NCT number',value:ui.tq,'aria-label':'Search trials',style:'flex:1 1 240px'});
+  const q=el('input',{class:'input',type:'search',id:'tq',placeholder:'Search condition, drug, sponsor or NCT number',value:ui.tq,'aria-label':'Search trials',style:'flex:1 1 240px'});
   const clsOpts=[]; TOPIC_TREE.forEach(([cat,kids])=>kids.forEach(([k,l])=>{ if(TRIALS.some(t=>classOf(t).includes(k))) clsOpts.push([k,cat+' › '+l]); }));
   const bar=el('div',{class:'ddbar'},
     sel('tf-status','Status','status',[['open','Open or upcoming'],['RECRUITING','Recruiting'],['NOT_YET_RECRUITING','Not yet recruiting'],['ACTIVE_NOT_RECRUITING','Active, not recruiting']]),
-    sel('tf-scope','Scope','scope',[['spec','AT/RT'],['broad','Other pediatric studies']]),
+    sel('tf-scope','Cancer type','scope',diagnoses.flatMap(t=>[[t.id,t.label], ...t.children.map(c=>[c.id,'↳ '+c.label])]).filter(([id])=>TRIALS.some(t=>t.topics?.includes(id)))),
     sel('tf-phase','Phase','phase',uniq(TRIALS.flatMap(t=>t.phase)).map(p=>[p,p])),
     sel('tf-cls','Drug class / target','cls',clsOpts),
     sel('tf-country','Country','country',uniq(TRIALS.flatMap(t=>t.countries)).map(c=>[c,c])),
@@ -1534,10 +1535,10 @@ function renderTrialsTab(box){
   const wrap=el('div',{class:'tblwrap'}); const cnt=el('div',{class:'rcount'});
   function draw(){
     const qq=ui.tq.trim().toLowerCase();
-    const rows=TRIALS.filter(t=>(!tf.status||(tf.status==='open'?BUCKET(t.status)==='open':t.status===tf.status))&&(!tf.scope||(tf.scope==='spec')===t.specific)&&
+    const rows=TRIALS.filter(t=>(!tf.status||(tf.status==='open'?BUCKET(t.status)==='open':t.status===tf.status))&&(!tf.scope||t.topics?.includes(tf.scope))&&
       (!tf.phase||t.phase.includes(tf.phase))&&(!tf.country||t.countries.includes(tf.country))&&(!tf.sponsor||t.sponsor===tf.sponsor)&&(!tf.cls||classOf(t).includes(tf.cls))&&
       (!qq||(t.title+' '+t.sponsor+' '+t.nct+' '+(t.conditions||[]).join(' ')+' '+t.therapies.join(' ')+' '+t.countries.join(' ')).toLowerCase().includes(qq)))
-      .sort((a,b)=>(STATUS[a.status]?.[2]??9)-(STATUS[b.status]?.[2]??9)||(b.specific-a.specific)||(b.lastUpdate||'').localeCompare(a.lastUpdate||''));
+      .sort((a,b)=>(STATUS[a.status]?.[2]??9)-(STATUS[b.status]?.[2]??9)||Number(b.topics?.includes('brain')||0)-Number(a.topics?.includes('brain')||0)||(b.lastUpdate||'').localeCompare(a.lastUpdate||''));
     cnt.textContent=`${rows.length} of ${TRIALS.length} active trials`;
     wrap.replaceChildren(el('table',{class:'ttbl'},
       el('thead',null,el('tr',null,...['Status','Trial','Agents','Phase','Lead sponsor','Sites','Updated'].map(h=>el('th',{text:h})))),
@@ -1552,7 +1553,7 @@ function renderTrialsTab(box){
         el('td',{class:'tdate'+(isRecent(t.lastUpdate,30)?' hot':''),text:fmtDate(t.lastUpdate)}))))));
   }
   q.addEventListener('input',()=>{ui.tq=q.value;draw();});
-  box.replaceChildren(el('div',{class:'toolbar',style:'padding-top:0'},q, el('button',{class:'btn small',type:'button',onclick:()=>{ui.tf=null;ui.tq='';renderForward();}},'Reset'), infoTip('Only trials that are enrolling, about to open, or still running. Dates in red were updated in the last 30 days. Click a title to open it on ClinicalTrials.gov.')), bar, cnt, wrap); draw();
+  box.replaceChildren(el('div',{class:'toolbar',style:'padding-top:0'},q, el('button',{class:'btn small',type:'button',onclick:()=>{ui.tf=null;ui.tq='';renderForward();}},'Reset'), infoTip('Active studies with a registry maximum age under 18. Some pediatric studies also enroll young adults and are excluded. Dates in red were updated in the last 30 days. Click a title to open it on ClinicalTrials.gov.')), bar, cnt, wrap); draw();
 }
 
 function renderGrants(box){
@@ -3368,7 +3369,8 @@ document.getElementById('helpLink').addEventListener('click',e=>{e.preventDefaul
 
 async function loadStaticData(){
   const get=async f=>{ try{ const r=await fetch('data/'+f,{cache:'no-cache'}); return r.ok?await r.json():null; }catch(e){ return null; } };
-  const [p,tr,pr,gr]=await Promise.all(['pubs','trials','preprints','grants'].map(k=>get('oncology/'+k+'.json')));
+  const [p,tr,pr,gr,tree]=await Promise.all(['pubs','trials','preprints','grants','topics'].map(k=>get('oncology/'+k+'.json')));
+  if(Array.isArray(tree))diagnoses=tree;
   if(p?.items?.length) PUBS=p;
   if(tr?.items?.length){ TRIALDOC=tr; TRIALS=tr.items.filter(t=>BUCKET(t.status)!=='closed'); }
   SLEUTH={updated:[pr?.updated,gr?.updated].filter(Boolean).sort().pop(),preprints:pr?.items||[],grants:gr?.items||[]};
@@ -3402,6 +3404,6 @@ async function loadStaticData(){
 })();
 </script>
 
-<script src="oncology.js?v=1"></script>
+<script src="oncology.js?v=2"></script>
 </body>
 </html>
