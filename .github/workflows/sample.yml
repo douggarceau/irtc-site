@@ -1,0 +1,22 @@
+name: Public evaluation sample
+on:
+  push:
+    branches: [enclave-next]
+    paths: ["scripts/freeze.py", ".github/workflows/sample.yml"]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/freeze.py "$RUNNER_TEMP/sampled.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: provisional-public-sample
+          path: ${{ runner.temp }}/sampled.json
+          retention-days: 3
+          if-no-files-found: error
