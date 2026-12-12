@@ -33,3 +33,12 @@ class TestEvaluation(unittest.TestCase):
         ref=json.loads((ROOT/'research/catalogue.json').read_text())
         self.assertGreater(len(ref['nci']),40)
         self.assertEqual(len(set(ref['nci'])),len(ref['nci']))
+
+    def test_proposal_does_not_touch_final_test_or_change_policy(self):
+        from proposal import draft,compare_predictions
+        result=draft()
+        self.assertEqual(set(result['scores']),{'development','validation'})
+        self.assertEqual(result['changesToPublication'],0)
+        self.assertEqual(result['state'],'independent-review-required')
+        with self.assertRaises(ValueError):compare_predictions({'one':True},{})
+        with self.assertRaises(ValueError):compare_predictions({'one':True},{'one':'true'})

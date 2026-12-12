@@ -18,9 +18,9 @@ function config(env){
   return models;
 }
 
-function prepare(provider,model,key,role,payload){
+function prepare(provider,model,key,role,payload,task=null){
   const headers={'content-type':'application/json'};
-  const system=intent[role]+' Compare only the supplied structured fields. Enrollment is a registry count with a separate basis, sites is a count of listed locations. Never infer treatment effect or clinical eligibility. If insufficient, use uncertain. Return only JSON with exactly two keys: assertion (copy the digest) and verdict (agree, dispute or uncertain).';
+  const system=task || intent[role]+' Compare only the supplied structured fields. Enrollment is a registry count with a separate basis, sites is a count of listed locations. Never infer treatment effect or clinical eligibility. If insufficient, use uncertain. Return only JSON with exactly two keys: assertion (copy the digest) and verdict (agree, dispute or uncertain).';
   const input=JSON.stringify(payload);
   if(provider==='openai')return {
     url:'https://api.openai.com/v1/responses',headers:{...headers,authorization:'Bearer '+key},
@@ -35,8 +35,9 @@ function prepare(provider,model,key,role,payload){
     url:'https://api.anthropic.com/v1/messages',headers:{...headers,'x-api-key':key,'anthropic-version':'2023-06-01'},
     body:{model,system,messages:[{role:'user',content:input}],max_tokens:384},
     extract:r=>{
-      if(r.stop_reason!=='end_turn'||r.content?.length!==1||r.content[0].type!=='text')throw Error('Incomplete response');
-      return r.content[0].text;
+      const parts=r.content?.filter(p=>p.type==='text');
+      if(r.stop_reason!=='end_turn'||parts?.length!==1||r.content.some(p=>!['text','thinking','redacted_thinking'].includes(p.type)))throw Error('Incomplete response');
+      return parts[0].text;
     }};
   if(provider==='gemini')return {
     url:'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
@@ -98,4 +99,22 @@ function team(env,row,obs,http=fetch){
     }
   }]));
 }
-module.exports={team,config,bind,roles,providers};
+async function structured(env,i,task,payload,signal,http){
+  const models=config(env);
+  const req=prepare(providers[i],models[i],env[keys[i]],null,payload,task);
+  if(i===0)req.body.max_output_tokens=1024;
+  if(i===1)req.body.max_tokens=1024;
+  if(i===2)req.body.generationConfig.maxOutputTokens=1024;
+  const body=JSON.stringify(req.body);
+  if(Buffer.byteLength(body)>8000)throw Error('Oversized task');
+  const response=await http(req.url,{method:'POST',headers:req.headers,body,signal,redirect:'error',credentials:'omit'});
+  const reply=await decode(response);
+  const text=req.extract(reply);
+  if(typeof text!=='string'||text.length>2500)throw Error('Invalid reply');
+  const usage=reply.usage||reply.usageMetadata||{};
+  const input=usage.input_tokens??usage.promptTokenCount;
+  const output=usage.output_tokens??(usage.totalTokenCount-input);
+  const measured=Number.isSafeInteger(input)&&input>=0&&Number.isSafeInteger(output)&&output>=0;
+  return {answer:JSON.parse(text),usage:measured?{input,output}:null};
+}
+module.exports={team,config,bind,roles,providers,structured};

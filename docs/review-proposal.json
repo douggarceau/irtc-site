@@ -1,0 +1,172 @@
+{
+  "state": "independent-review-required",
+  "purpose": "Route selected missed titles to manual review",
+  "revision": "61001e56475760b305c7595bf922ba10b0c2e0a84d198bff45eb28095458a36d",
+  "developmentMisses": 9,
+  "patterns": [
+    "pediatric and adult"
+  ],
+  "source": "def flag(title, notices):\n    return not notices and any(token in title.casefold() for token in ('pediatric and adult',))\n",
+  "tests": "assert flag('pediatric and adult evidence review', [])\nassert not flag('pediatric and adult evidence review', [\"source notice\"])\nassert not flag(\"adult study\", [])\n",
+  "changesToPublication": 0,
+  "scores": {
+    "development": {
+      "baseline": {
+        "n": 72,
+        "tp": 23,
+        "fp": 0,
+        "tn": 40,
+        "fn": 9,
+        "accuracy": [
+          0.875,
+          0.779189,
+          0.932822
+        ],
+        "precision": [
+          1.0,
+          0.856883,
+          1
+        ],
+        "recall": [
+          0.71875,
+          0.546255,
+          0.844354
+        ],
+        "specificity": [
+          1.0,
+          0.912378,
+          1
+        ],
+        "fpr": [
+          0.0,
+          0,
+          0.087622
+        ],
+        "fnr": [
+          0.28125,
+          0.155646,
+          0.453745
+        ],
+        "f1": 0.836364
+      },
+      "includingReviewQueue": {
+        "n": 72,
+        "tp": 29,
+        "fp": 0,
+        "tn": 40,
+        "fn": 3,
+        "accuracy": [
+          0.958333,
+          0.884507,
+          0.985729
+        ],
+        "precision": [
+          1.0,
+          0.88303,
+          1
+        ],
+        "recall": [
+          0.90625,
+          0.757818,
+          0.967598
+        ],
+        "specificity": [
+          1.0,
+          0.912378,
+          1
+        ],
+        "fpr": [
+          0.0,
+          0,
+          0.087622
+        ],
+        "fnr": [
+          0.09375,
+          0.032402,
+          0.242182
+        ],
+        "f1": 0.95082
+      },
+      "extraReview": 6
+    },
+    "validation": {
+      "baseline": {
+        "n": 72,
+        "tp": 28,
+        "fp": 0,
+        "tn": 40,
+        "fn": 4,
+        "accuracy": [
+          0.944444,
+          0.86568,
+          0.978186
+        ],
+        "precision": [
+          1.0,
+          0.879357,
+          1.0
+        ],
+        "recall": [
+          0.875,
+          0.719317,
+          0.950299
+        ],
+        "specificity": [
+          1.0,
+          0.912378,
+          1
+        ],
+        "fpr": [
+          0.0,
+          0,
+          0.087622
+        ],
+        "fnr": [
+          0.125,
+          0.049701,
+          0.280683
+        ],
+        "f1": 0.933333
+      },
+      "includingReviewQueue": {
+        "n": 72,
+        "tp": 30,
+        "fp": 0,
+        "tn": 40,
+        "fn": 2,
+        "accuracy": [
+          0.972222,
+          0.904258,
+          0.992349
+        ],
+        "precision": [
+          1.0,
+          0.886487,
+          1.0
+        ],
+        "recall": [
+          0.9375,
+          0.798529,
+          0.982689
+        ],
+        "specificity": [
+          1.0,
+          0.912378,
+          1
+        ],
+        "fpr": [
+          0.0,
+          0,
+          0.087622
+        ],
+        "fnr": [
+          0.0625,
+          0.017311,
+          0.201471
+        ],
+        "f1": 0.967742
+      },
+      "extraReview": 2
+    }
+  }
+}
