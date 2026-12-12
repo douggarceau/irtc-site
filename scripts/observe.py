@@ -163,12 +163,14 @@ def fetch(key,ids):
             yield url,dict(title=title,group=classify(title),alerts=['title alert'] if ALERT.search(title) else [],hash=digest([url,title]))
 
 
-def observe(extra=None):
+def observe(extra=None,previous=None):
     out={'schema':1,'started':datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),'sources':{}}
     for key,field,rule,size in [('pubs','pmid',r'\d+',80),('trials','nct',r'NCT\d{8}',25),
             ('grants','appl',r'\d+',80),('preprints','id',r'PPR\d+',30),('news','url',r'https://.+',1)]:
         records=read(key)['items']+(extra or {}).get(key,[])
-        ids=sorted(set(str(v[field]) for v in records if re.fullmatch(rule,str(v[field]))))
+        prior=previous['sources'][key]['rows'] if previous else {}
+        ids=sorted({str(v[field]) for v in records if re.fullmatch(rule,str(v[field]))} |
+                   {ident for ident in prior if re.fullmatch(rule,ident)})
         if key=='news':ids=[i for i in ids if urllib.parse.urlsplit(i).netloc in HOSTS]
         if len(ids)>4000:raise ValueError('Retrieval budget exceeded')
         found={};errors=Counter()
@@ -190,4 +192,4 @@ def observe(extra=None):
 
 if __name__=='__main__':
     extra=json.loads(Path(sys.argv[2]).read_text()) if len(sys.argv)>2 else read('extension')
-    Path(sys.argv[1]).write_text(json.dumps(observe(extra),separators=(',',':'),ensure_ascii=False)+'\n')
+    Path(sys.argv[1]).write_text(json.dumps(observe(extra,read('observed')),separators=(',',':'),ensure_ascii=False)+'\n')

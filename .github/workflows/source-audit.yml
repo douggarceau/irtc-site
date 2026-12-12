@@ -2,7 +2,7 @@ name: Public source recheck
 on:
   push:
     branches: [enclave-next]
-    paths: ["scripts/observe.py", "scripts/cohorts.py", "scripts/expand.py", ".github/workflows/source-audit.yml", "research/recheck.json"]
+    paths: ["scripts/observe.py", "scripts/cohorts.py", "scripts/expand.py", "scripts/retrospective.py", ".github/workflows/source-audit.yml", "research/recheck.json"]
 permissions:
   contents: read
 concurrency:
@@ -18,11 +18,31 @@ jobs:
           persist-credentials: false
       - run: python3 scripts/expand.py "$RUNNER_TEMP/extension.json"
       - run: python3 scripts/observe.py "$RUNNER_TEMP/observed.json" "$RUNNER_TEMP/extension.json"
+      - run: python3 scripts/retrospective.py "$RUNNER_TEMP/observed.json" "$RUNNER_TEMP/report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: retrospective
+          path: ${{ runner.temp }}/report.json
+          retention-days: 30
+          if-no-files-found: error
+      - name: Test a candidate in the disposable checkout
+        run: |
+          cp "$RUNNER_TEMP"/{observed,extension}.json data/oncology/
+          python3 scripts/publish.py
+          python3 scripts/publish.py --check
+          python3 -m unittest discover -s tests
+          node --test tests/*.test.cjs
+          python3 tests/browser.py
+          cp data/oncology/latest.json "$RUNNER_TEMP/"
+          cp -R feeds "$RUNNER_TEMP/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: public-source-observations
           path: |
             ${{ runner.temp }}/observed.json
             ${{ runner.temp }}/extension.json
+            ${{ runner.temp }}/latest.json
+            ${{ runner.temp }}/feeds/*.xml
           retention-days: 5
           if-no-files-found: error
