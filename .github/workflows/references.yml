@@ -1,0 +1,22 @@
+name: Public reference catalogue
+on:
+  push:
+    branches: [enclave-next]
+    paths: ["scripts/reference_check.py", "research/references.json", ".github/workflows/references.yml", "research/recheck.json"]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/reference_check.py "$RUNNER_TEMP/catalogue.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reference-availability
+          path: ${{ runner.temp }}/catalogue.json
+          retention-days: 7
+          if-no-files-found: error

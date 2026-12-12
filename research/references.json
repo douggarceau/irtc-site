@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-12",
+  "records": [
+    {
+      "name": "NCI pediatric PDQ",
+      "kind": "National cancer institute",
+      "url": "https://www.cancer.gov/publications/pdq/information-summaries/pediatric-treatment",
+      "cadence": "Editorial revisions",
+      "note": "Original summaries remain on NCI. Selected pediatric treatment topics."
+    },
+    {
+      "name": "FDA pediatric oncology approvals",
+      "kind": "Regulatory agency",
+      "url": "https://www.fda.gov/about-fda/oncology-center-excellence/pediatric-oncology-drug-approvals",
+      "cadence": "Event driven",
+      "note": "US decisions only. Confirm status on the original FDA page."
+    },
+    {
+      "name": "WHO ICTRP",
+      "kind": "International trial registry",
+      "url": "https://www.who.int/tools/clinical-trials-registry-platform/network/who-data-set/downloading-records-from-the-ictrp-database",
+      "cadence": "Portal dependent",
+      "note": "Use the portal and its export terms. Marketing, promotional and commercial use are restricted."
+    },
+    {
+      "name": "EMA clinical trial system",
+      "kind": "European trial registry",
+      "url": "https://www.ema.europa.eu/en/human-regulatory-overview/research-development/clinical-trials-human-medicines/clinical-trials-information-system-ctis",
+      "cadence": "Sponsor and regulator updates",
+      "note": "Portal search and trial map. Public disclosure can be delayed."
+    },
+    {
+      "name": "SIOP Europe",
+      "kind": "Research network",
+      "url": "https://siope.eu/european-research-and-standards/clinical-research-council/siopecrc/european-clinical-study-groups/",
+      "cadence": "No fixed schedule confirmed",
+      "note": "European trial groups. Membership does not establish treatment capacity."
+    },
+    {
+      "name": "UKRI Gateway to Research",
+      "kind": "Research funding",
+      "url": "https://gtr.ukri.org/find-research-and-innovation/data-updates",
+      "cadence": "Monthly and annual updates",
+      "note": "Selected UK funding programmes. Award records do not establish outcomes."
+    },
+    {
+      "name": "ASCO annual meeting",
+      "kind": "Scientific society and meetings",
+      "url": "https://www.asco.org/annual-meeting/abstracts-presentations",
+      "cadence": "Meeting cycle",
+      "note": "Access and embargoes vary. Abstracts are preliminary."
+    },
+    {
+      "name": "Stanford pediatric research",
+      "kind": "University department",
+      "url": "https://med.stanford.edu/phosctrm/research.html",
+      "cadence": "No fixed schedule confirmed",
+      "note": "Department research overview. Selected programmes only."
+    },
+    {
+      "name": "St. Jude releases",
+      "kind": "Institutional announcements",
+      "url": "https://www.stjude.org/media-resources/news-releases.html",
+      "cadence": "Event driven",
+      "note": "Institutional statements need independent assessment."
+    }
+  ],
+  "care": [
+    {
+      "name": "Dana-Farber/Boston Children’s Cancer and Blood Disorders Center",
+      "city": "Boston",
+      "country": "United States",
+      "url": "https://www.dana-farber.org/cancer-care/treatment/pediatric-outpatient-care"
+    },
+    {
+      "name": "St. Jude Children’s Research Hospital",
+      "city": "Memphis",
+      "country": "United States",
+      "url": "https://www.stjude.org/content/sites/www/en_US/home/treatment/disease/brain-tumor.html"
+    },
+    {
+      "name": "The Children’s Hospital of Philadelphia",
+      "city": "Philadelphia",
+      "country": "United States",
+      "url": "https://www.chop.edu/centers-programs/cancer-center"
+    },
+    {
+      "name": "Gustave Roussy",
+      "city": "Villejuif",
+      "country": "France",
+      "url": "https://www.gustaveroussy.fr/en/cancer-and-prevention/childhood-cancer"
+    }
+  ]
+}
