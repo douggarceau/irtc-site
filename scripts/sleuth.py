@@ -1,50 +1,45 @@
-# Fresh-signal feeds: preprints (Europe PMC) and NIH grants (RePORTER). Usage: python3 sleuth.py out.json
-import sys as _s, os as _o
-_s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
-from neuro import is_neuro, is_neuro_strict
-import json,re,sys,urllib.request,urllib.parse,datetime
-today=datetime.date.today()
-RT=re.compile(r'rhabdoid|teratoid|\bAT/?RT\b|SMARCB1|INI1',re.I)
-RTSTRICT=re.compile(r'rhabdoid|teratoid|\bAT/?RT\b',re.I)
-BAD=re.compile(r'case report|case series|\ba case\b|year-old|month-old|\bin an? (girl|boy|child|infant|adolescent|patient|adult)\b|syndrome|mimick|HIV|schwannom|dendrite|neurodevelop|rhabdoid (morpholog|differentiat|feature)',re.I)
-OTHER=re.compile(r'carcinoma|sarcoma|meningioma|chordoma|lymphoma|schwannom|glioma|melanoma|leukemia|myeloma|neuroepithelial|pineal|HCC|breast|prostate|lung',re.I)
-keep=lambda title,ab='': not BAD.search(title) and ((RTSTRICT.search(title)) or (RT.search(title) and not OTHER.search(title)) or (RTSTRICT.search(ab) and not OTHER.search(title)))
-# preprints
-start=(today-datetime.timedelta(days=365)).isoformat()
-q='(TITLE:"rhabdoid" OR TITLE:"teratoid" OR TITLE:"SMARCB1" OR TITLE:"INI1" OR ABSTRACT:"rhabdoid") AND SRC:PPR AND FIRST_PDATE:[%s TO %s]'%(start,(today+datetime.timedelta(days=2)).isoformat())
-u='https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=100&sort=FIRST_PDATE_D%20desc&resultType=core&query='+urllib.parse.quote(q)
-d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'irtc'}),timeout=60))
-pre=[]
-for r in d['resultList']['result']:
-  title=re.sub(r'<[^>]+>','',r.get('title','')).strip()
-  if not keep(title,r.get('abstractText','')) or not is_neuro_strict(title,re.sub(r'<[^>]+>','',r.get('abstractText',''))): continue
-  au=r.get('authorString','').split(', ')
-  pub=(r.get('bookOrReportDetails') or {}).get('publisher') or r.get('journalInfo',{}).get('journal',{}).get('title','') or 'Preprint server'
-  doi=r.get('doi','')
-  pre.append(dict(id=r['id'],title=title,date=r.get('firstPublicationDate',''),server=pub,doi=doi,
-    first=au[0] if au and au[0] else '',nauth=len([a for a in au if a]),url=('https://doi.org/'+doi) if doi else 'https://europepmc.org/article/PPR/'+r['id'],
-    abstract=re.sub(r'<[^>]+>','',r.get('abstractText',''))[:600]))
-# NIH grants
-body={"criteria":{"advanced_text_search":{"operator":"or","search_field":"projecttitle,abstracttext","search_text":"rhabdoid OR \"atypical teratoid\""},"fiscal_years":[today.year-1,today.year,today.year+1]},
- "include_fields":["ApplId","ProjectNum","ProjectTitle","PrincipalInvestigators","Organization","AwardAmount","FiscalYear","ProjectStartDate","ProjectEndDate","AwardNoticeDate","AgencyIcAdmin","ProjectDetailUrl","AbstractText"],
- "offset":0,"limit":100,"sort_field":"award_notice_date","sort_order":"desc"}
-req=urllib.request.Request('https://api.reporter.nih.gov/v2/projects/search',data=json.dumps(body).encode(),headers={'Content-Type':'application/json','User-Agent':'irtc'})
-r=json.load(urllib.request.urlopen(req,timeout=90))
-gr=[];seen=set()
-for x in r['results']:
-  title=x.get('project_title','') or ''; ab=x.get('abstract_text','') or ''
-  if re.search(r'HIV|schwannom',title,re.I): continue
-  if not (RTSTRICT.search(title) or len(RTSTRICT.findall(ab))>=3): continue
-  if not is_neuro_strict(title,ab) or not x.get('award_notice_date'): continue
-  core=(x.get('project_num') or '')[1:12]
-  if core in seen: continue
-  seen.add(core)
-  pis=[p.get('full_name','').title().replace('  ',' ') for p in (x.get('principal_investigators') or [])]
-  org=(x.get('organization') or {})
-  gr.append(dict(appl=x.get('appl_id'),num=x.get('project_num',''),title=title.strip(),pis=pis[:3],org=(org.get('org_name') or '').title(),
-    city=(org.get('org_city') or '').title(),amount=x.get('award_amount'),fy=x.get('fiscal_year'),notice=(x.get('award_notice_date') or '')[:10],
-    start=(x.get('project_start_date') or '')[:10],end=(x.get('project_end_date') or '')[:10],ic=(x.get('agency_ic_admin') or {}).get('abbreviation',''),
-    url='https://reporter.nih.gov/project-details/%s'%x.get('appl_id')))
-res={'updated':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'preprints':pre[:40],'grants':gr[:40],'grantsTotal':len(gr)}
-json.dump(res,open(sys.argv[1],'w'),separators=(',',':'))
-print(len(pre),'preprints',len(gr),'grants')
+"""Europe PMC preprints and NIH RePORTER awards, refreshed independently."""
+from oncology import *
+
+def preprints():
+    q='(TITLE_ABS:pediatric OR TITLE_ABS:paediatric OR TITLE_ABS:childhood OR TITLE_ABS:children) AND (TITLE:cancer* OR TITLE:tumor* OR TITLE:tumour* OR TITLE:leukemia* OR TITLE:lymphoma* OR TITLE:glioma* OR TITLE:neuroblastoma* OR TITLE:medulloblastoma* OR TITLE:sarcoma* OR TITLE:oncology OR TITLE:leukaemia* OR TITLE:osteosarcoma* OR TITLE:retinoblastoma* OR TITLE:ependymoma*) AND SRC:PPR AND FIRST_PDATE:[%s TO %s]'%(ago(180),ago(0))
+    args=dict(format='json',pageSize=200,sort='FIRST_PDATE_D desc',resultType='core',query=q,cursorMark='*')
+    items={}
+    for _ in range(4):
+        d=get('https://www.ebi.ac.uk/europepmc/webservices/rest/search',args)
+        rows=d['resultList']['result']
+        for r in rows:
+            title=clean(r.get('title')); abstract=clean(r.get('abstractText'))
+            if not in_scope(title,abstract) or not r.get('firstPublicationDate') or re.search(r'withdrawn|retracted', title,re.I):continue
+            au=(r.get('authorString') or '').split(', ')
+            doi=r.get('doi','')
+            server=(r.get('bookOrReportDetails') or {}).get('publisher') or 'Europe PMC'
+            key=doi.lower() if doi else r['id']
+            items.setdefault(key,dict(id=r['id'],title=title,date=r['firstPublicationDate'],server=server,doi=doi,
+                first=au[0],nauth=len(au),url=('https://doi.org/'+doi) if doi else 'https://europepmc.org/article/PPR/'+r['id'],topics=categorize(title,abstract)))
+        if len(rows)<args['pageSize'] or not d.get('nextCursorMark'):break
+        args['cursorMark']=d['nextCursorMark']
+    return list(items.values())
+
+def grants():
+    criteria=dict(advanced_text_search=dict(operator='or',search_field='projecttitle,abstracttext',
+        search_text='"pediatric cancer" OR "childhood cancer" OR "pediatric oncology" OR "pediatric brain" OR "childhood leukemia" OR "pediatric leukemia" OR "pediatric glioma" OR "pediatric sarcoma" OR "neuroblastoma" OR "medulloblastoma" OR "retinoblastoma" OR "Wilms tumor" OR "rhabdomyosarcoma" OR "hepatoblastoma"'),
+        fiscal_years=[TODAY.year-1,TODAY.year,TODAY.year+1])
+    fields='ApplId ProjectNum CoreProjectNum ProjectTitle PrincipalInvestigators Organization AwardAmount FiscalYear ProjectStartDate ProjectEndDate AwardNoticeDate AgencyIcAdmin AbstractText'.split()
+    out={}
+    for offset in range(0,1500,500):
+        body=dict(criteria=criteria,include_fields=fields,offset=offset,limit=500,sort_field='award_notice_date',sort_order='desc')
+        rows=get('https://api.reporter.nih.gov/v2/projects/search',body=body)['results']
+        for x in rows:
+            title=clean(x.get('project_title')); abstract=clean(x.get('abstract_text'))
+            notice=(x.get('award_notice_date') or '')[:10]
+            if not ago(365)<=notice<=ago(0) or not x.get('appl_id') or not in_scope(title,abstract):continue
+            org=x.get('organization') or {}
+            core=x.get('core_project_num') or x.get('project_num') or x['appl_id']
+            pis=[clean(p.get('full_name')).title() for p in (x.get('principal_investigators') or [])]
+            out.setdefault(core,dict(appl=x['appl_id'],num=x.get('project_num',''),title=title,pis=pis[:3],org=clean(org.get('org_name')).title(),
+                city=clean(org.get('org_city')).title(),country=clean(org.get('org_country')).title(),amount=x.get('award_amount'),fy=x.get('fiscal_year'),notice=notice,
+                end=(x.get('project_end_date') or '')[:10],ic=(x.get('agency_ic_admin') or {}).get('abbreviation',''),topics=categorize(title,abstract),
+                url='https://reporter.nih.gov/project-details/%s'%x['appl_id']))
+        if len(rows)<500:break
+    return list(out.values())

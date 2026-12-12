@@ -1,50 +1,90 @@
-# Fetch active rhabdoid-tumor trials from ClinicalTrials.gov and assign working groups. Usage: python3 trials.py out.json
-import sys as _s, os as _o
-_s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__)))
-from neuro import is_neuro, CNS
-import json,re,sys,urllib.request,datetime
-ACTIVE='RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING,ENROLLING_BY_INVITATION,AVAILABLE'
-u='https://clinicaltrials.gov/api/v2/studies?query.cond=rhabdoid&pageSize=200&filter.overallStatus='+ACTIVE
-d=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'irtc'}),timeout=60))
+"""Child-only trial records, dated changes, and publicly listed research locations."""
+from oncology import *
 NOVEL=r'tazemetostat|ribociclib|lee011|palbociclib|abemaciclib|alisertib|vorinostat|panobinostat|selinexor|olaparib|samotolisib|tipifarnib|ulixertinib|erdafitinib|ensartinib|larotrectinib|selpercatinib|vemurafenib|idasanutlin|ivosidenib|cabozantinib|cediranib|sirolimus|bortezomib|talabostat|everolimus|paxalisib|nivolumab|ipilimumab|pembrolizumab|atezolizumab|tiragolumab|durvalumab|ono-4538|car[ -]?t|\bcar\b|t cell|t-cell|lymphocyte|virus|g207|pvsripo|dnx|vaccine|8h9|moab|omburtamab|antibody|inhibitor|gallium|celecoxib|onivyde|talazoparib|nk cell|dendritic|chimeric|dfmo|eflornithine|amxt|onc206|becotatug|clr 131|zoledronic|fhd-609'
 CARE=r'cyclophosphamide|etoposide|carboplatin|cisplatin|methotrexate|vincristine|thiotepa|melphalan|busulfan|topotecan|irinotecan|temozolomide|doxorubicin|ifosfamide|dactinomycin|gemcitabine|docetaxel|transplant|stem cell|chemotherapy|radiation|irradiation|radiotherapy|proton|surgery|surgical|backbone|quality|psychosocial|counseling|neurocog'
 LB=r'liquid biopsy|cell-free|cfdna|ctdna|circulating tumor|cerebrospinal fluid'
-out=[]
-OVERRIDE={'NCT06942039':['care'],'NCT07589361':['care'],'NCT00602667':['care']}
-EXCLUDE={'NCT01238250','NCT03959800'}
-for st in d['studies']:
-  p=st['protocolSection']; idm=p['identificationModule']
-  if idm['nctId'] in EXCLUDE: continue
+
+ACTIVE={'RECRUITING','NOT_YET_RECRUITING','ACTIVE_NOT_RECRUITING','ENROLLING_BY_INVITATION','AVAILABLE'}
+COND='cancer OR neoplasm OR leukemia OR lymphoma OR sarcoma OR brain tumor OR neuroblastoma OR retinoblastoma OR glioma OR medulloblastoma OR solid tumor OR hepatoblastoma OR Wilms tumor OR histiocytosis OR ependymoma OR germ cell tumor OR rhabdoid'
+URL='https://clinicaltrials.gov/api/v2/studies'
+def child_only(p):
+  e=p.get('eligibilityModule',{})
+  if set(e.get('stdAges',[]))!={'CHILD'}: return False
+  m=re.fullmatch(r'(\d+(?:\.\d+)?) (year|month|week|day|hour|minute)s?',e.get('maximumAge',''),re.I)
+  return bool(m and float(m[1])<18*{'year':1,'month':12,'week':52,'day':365,'hour':8760,'minute':525600}[m[2].lower()])
+def pages():
+  args={'query.cond':COND, 'filter.advanced':'AREA[StdAge]CHILD AND NOT AREA[StdAge]ADULT',
+     'sort':'LastUpdatePostDate:desc','pageSize':150, 'format':'json'}
+  for page in range(45):
+    d=get(URL,args)
+    stop=False
+    for st in d['studies']:
+      p=st['protocolSection']
+      if p['statusModule'].get('lastUpdatePostDateStruct',{}).get('date','')<ago(365*4):
+        stop=True
+        continue
+      if child_only(p):yield p
+    if stop or not d.get('nextPageToken'):break
+    args['pageToken']=d['nextPageToken']
+def convert(p):
+  idm=p['identificationModule']
   sm=p['statusModule']; dm=p.get('designModule',{})
   ivs=p.get('armsInterventionsModule',{}).get('interventions',[])
   locs=p.get('contactsLocationsModule',{}).get('locations',[])
-  title=idm['briefTitle']; summ=re.sub(r'\s+',' ',p.get('descriptionModule',{}).get('briefSummary',''))
+  title=idm['briefTitle']; summ=clean(p.get('descriptionModule',{}).get('briefSummary',''))
   ivtxt=' '.join(i['name'] for i in ivs).lower(); full=(title+' '+summ+' '+ivtxt).lower()
-  conds=' '.join(p.get('conditionsModule',{}).get('conditions',[]))
-  specific=bool(re.search(r'rhabdoid|at/?rt|smarcb1|ini1|teratoid',title.lower())) and is_neuro(title)
-  if not specific and not CNS.search(title+' '+conds+' '+summ): continue
-  if specific is False and re.search(r'rhabdoid|teratoid',title,re.I): continue
+  conditions=p.get('conditionsModule',{}).get('conditions',[])
+  info=title+' '+' '.join(conditions)
+  if not ONC.search(info) or re.search(r'(?i)\b(?:benign|non[- ]?malignant|non[- ]?cancer|non[- ]?oncolog|sickle cell|cerebral palsy|autism|healthy volunteers|ha?emangioma)\b',info): return
+  topics=tags(info)
+  specific='atrt' in topics
   g=[]
   if re.search(NOVEL,ivtxt): g.append('novel')
   elif re.search(CARE,ivtxt) or any(i['type'] in('RADIATION','BEHAVIORAL') for i in ivs): g.append('care')
   if re.search(LB,full) and dm.get('studyType')=='OBSERVATIONAL' or re.search(r'liquid biopsy|cfdna|ctdna|cell-free',full): g.append('liquid')
   if dm.get('studyType')=='OBSERVATIONAL' and 'liquid' not in g: g.append('data')
   if not g: g.append('novel' if ivs else 'data')
-  g=OVERRIDE.get(idm['nctId'],g)
   ther=[]
   for i in ivs:
     n=i['name']
     if i['type'] in('OTHER','PROCEDURE','GENETIC','DIAGNOSTIC_TEST','DEVICE') and not re.search(r'surg|transplant|car|t cell',n.lower()): continue
     if re.search(r'filgrastim|mesna|leucovorin|laboratory|pharmacolog|imaging|questionnaire|echocardiograph',n.lower()): continue
     if n.lower() not in [x.lower() for x in ther]: ther.append(n)
-  out.append(dict(nct=idm['nctId'],title=title,status=sm['overallStatus'],
+  return dict(nct=idm['nctId'],title=title,status=sm['overallStatus'],
     phase=[x.replace('PHASE','Phase ').replace('EARLY_Phase 1','Early Phase 1').replace('NA','N/A') for x in dm.get('phases',[])],
     type=dm.get('studyType'),start=sm.get('startDateStruct',{}).get('date',''),
     firstPosted=sm.get('studyFirstPostDateStruct',{}).get('date',''),lastUpdate=sm.get('lastUpdatePostDateStruct',{}).get('date',''),
     enroll=dm.get('enrollmentInfo',{}).get('count'),sponsor=p['sponsorCollaboratorsModule']['leadSponsor']['name'],
     countries=sorted({l.get('country') for l in locs if l.get('country')}),nsites=len(locs),specific=specific,
     minAge=p.get('eligibilityModule',{}).get('minimumAge',''),maxAge=p.get('eligibilityModule',{}).get('maximumAge',''),
-    summary=(summ[:400].rsplit(' ',1)[0]+'…') if len(summ)>400 else summ,groups=g,therapies=ther[:8]))
-res={'updated':datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'),'items':out}
-json.dump(res,open(sys.argv[1],'w'),separators=(',',':'))
-print(len(out),'active trials')
+    summary=(summ[:400].rsplit(' ',1)[0]+'…') if len(summ)>400 else summ,groups=g,therapies=ther[:8],topics=topics,conditions=conditions[:10],results=sm.get('resultsFirstPostDateStruct',{}).get('date',''))
+
+def events(t,prev):
+  # First observation is not a status change. Only infer a change between two dated snapshots.
+  out={x['date']:x for x in prev.get('events',[]) if x['date']>=ago(365) and x['kind']!='update'}
+  first,latest,results=t['firstPosted'],t['lastUpdate'],t['results']
+  def add(date,kind,**meta):
+    if date and ago(365)<=date<=ago(0):out[date]=dict(date=date,kind=kind,**meta)
+  if latest not in out: add(latest,'update')
+  add(first,'posted')
+  if prev.get('status') and prev['status']!=t['status'] and latest>prev.get('lastUpdate',''):
+    add(latest,'status',before=prev['status'],after=t['status'])
+  add(results,'results')
+  return sorted(out.values(),key=lambda x:x['date'],reverse=True)
+def fetch():
+  prev={v['nct']:v for v in read('trials').get('items',[])}
+  trials={}; sites={}
+  for p in pages():
+    t=convert(p)
+    if t is None:continue
+    nct=t['nct']; t['events']=events(t,prev.get(nct,{}))
+    if t['status'] in ACTIVE or t['events']:trials[nct]=t
+    for l in p.get('contactsLocationsModule',{}).get('locations',[]):
+      name=clean(l.get('facility'))
+      if len(name)<3 or not l.get('country') or re.search(r'(?i)site (?:\d|#)|investigat(?:ive|or) (?:site|location)|for (?:more |additional )?information|study (?:site|center) \d|research site$|^site$|@|https?:|local institution|^location \d|^hospital$|^TBD$|^research center$|^trial site',name):continue
+      key=(re.sub(r'\W+','',name.casefold()),l.get('city','').casefold(),l['country'])
+      if key not in sites:
+        sites[key]=dict(name=name,country=l['country'],city=l.get('city',''),region=l.get('state',''),trial=nct,date=t['lastUpdate'],topics=[],kind='Trial site')
+      site=sites[key]
+      site['topics']=sorted(set(site['topics']+t['topics']))
+  return list(trials.values()),sorted(sites.values(),key=lambda s:(s['country'],s['city'],s['name']))
