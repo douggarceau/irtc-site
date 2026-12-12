@@ -13,6 +13,14 @@ input,select,textarea{background:#0A1428;color:#F4F6F9}
 [data-tip]:hover::after{background:#1B3460!important;border:1px solid rgba(212,236,245,.35)}
 ::placeholder{color:#AEB7C2}
 </style>
+<style>
+.enclave-box{background:linear-gradient(135deg,#1B3460,#0F1F36);border:1px solid rgba(243,233,210,.35);border-left:3px solid #B5123A;border-radius:10px;padding:5px 12px 6px;gap:2px;max-width:228px;flex:none;box-shadow:0 6px 16px -8px rgba(0,0,0,.8)}
+@media (min-width:1400px){.fbleft .gsearch{min-width:150px}}
+@media (max-width:1399px){.fbleft .gsearch{display:none}}
+.enclave-box b{font-family:"Playfair Display",Georgia,serif!important;font-weight:900!important;font-size:21px!important;letter-spacing:.02em;color:#F3E9D2!important}
+.enclave-box span{font:600 10.5px/1.25 "Libre Franklin",system-ui,sans-serif!important;letter-spacing:.03em;color:#D2D6DB!important;white-space:normal!important;overflow:visible!important;max-width:none!important}
+@media (max-width:760px){.enclave-box{max-width:150px;padding:4px 8px}.enclave-box b{font-size:16px!important}.enclave-box span{font-size:9px!important}}
+</style>
 </head>
 <body>
 <title>International Rhabdoid Tumor Consortium</title>
@@ -1045,7 +1053,7 @@ b.ulink:hover,.nm.ulink:hover{text-decoration:underline}
   <div class="fbin">
     <div class="fbleft">
       <button class="fblogo" type="button" id="homeBtn" aria-label="Home" data-tip="Home"><svg class="fbseal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="none" stroke="#F3E9D2" stroke-opacity=".9" stroke-width="2"/><circle cx="40" cy="40" r="31" fill="none" stroke="#F3E9D2" stroke-opacity=".45" stroke-width="1"/><text x="40" y="47" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="19" font-weight="700" fill="#F3E9D2" letter-spacing="1">IRTC</text><path d="M18 57 Q40 66 62 57" fill="none" stroke="#C8102E" stroke-width="2"/><circle cx="40" cy="20" r="2.4" fill="#C8102E"/></svg></button>
-      <div class="fbname"><b>IRTC</b><span>International Rhabdoid Tumor Consortium</span></div>
+      <div class="fbname enclave-box"><b>Enclave</b><span>System features shown with a pediatric neuro-oncology application</span></div>
       <div class="gsearch"><span aria-hidden="true">🔍</span><input id="gsearch" type="search" placeholder="Search IRTC" aria-label="Search people, posts, papers, trials"><div class="gsres" id="gsres" hidden></div></div>
     </div>
     <nav class="fbtabs" aria-label="Main">
