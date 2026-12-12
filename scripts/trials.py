@@ -79,6 +79,13 @@ def events(t,prev):
     add(latest,'status',before=prev['status'],after=t['status'])
   add(results,'results')
   return sorted(out.values(),key=lambda x:x['date'],reverse=True)
+def facility_name(l):
+  name=re.sub(r'\s*(?:/ID#|[- ]Site Number:).*$', '', clean(l.get('facility')),flags=re.I)
+  if not re.search(r'hospital|cent[er]|zentrum|clin[ií]|cancer|câncer|oncol|klinik|ch[u r]\b|univ|institu|istituto|children|spital|kranken|sickkids|skejby|health|medic|h[oô]pit|policlinico|infirmary|NHS|CHU|NCI|sjukhus|sanit|faculty|hastanesi|school of|fondation|Kanton|osped|IRCCS|fundac|fondaz|Fakult|CHRU|AP-HP|\bUZ |\bUMC\b|Kaiser|Sloan Kettering|Anderson|Gustave Roussy|CCOP|pediatr|nemocnice|UCSF|Rigshosp|^A\.?O\.?\b|SOLCA |St. Jude|Hautepierre|St Jude|ASST |LKH |oncolog|medizin|Permanente|GRAACC',name,re.I):return None
+  if len(name)<3 or not l.get('country') or re.search(r'(?i)site (?:\d|#)|investigat(?:ive|or) (?:site|location)|for (?:more |additional )?information|study (?:site|center) \d|research site$|^site$|@|https?:|local institution|^location \d|^hospital$|^TBD$|^research center$|^trial site',name):return None
+  if len(name)>240 or re.search(r'\b(?:contact|principal investigator|tel|fax|e-mail)\b|\d{7,}',name,re.I):return None
+  return name
+
 def fetch():
   prev={v['nct']:v for v in read('trials').get('items',[])}
   trials={}; sites={}
@@ -88,9 +95,8 @@ def fetch():
     nct=t['nct']; t['events']=events(t,prev.get(nct,{}))
     if t['status'] in ACTIVE or t['events']:trials[nct]=t
     for l in p.get('contactsLocationsModule',{}).get('locations',[]):
-      name=re.sub(r'\s*(?:/ID#|[- ]Site Number:).*$', '', clean(l.get('facility')),flags=re.I)
-      if not re.search(r'hospital|cent[er]|zentrum|clin[ií]|cancer|câncer|oncol|klinik|ch[u r]\b|univ|institu|istituto|children|spital|kranken|sickkids|skejby|health|medic|h[oô]pit|policlinico|infirmary|NHS|CHU|NCI|sjukhus|sanit|faculty|hastanesi|school of|fondation|Kanton|osped|IRCCS|fundac|fondaz|Fakult|CHRU|AP-HP|\bUZ |\bUMC\b|Kaiser|Sloan Kettering|Anderson|Gustave Roussy|CCOP|pediatr|nemocnice|UCSF|Rigshosp|^A\.?O\.?\b|SOLCA |St. Jude|Hautepierre|St Jude|ASST |LKH |oncolog|medizin|Permanente|GRAACC',name,re.I):continue
-      if len(name)<3 or not l.get('country') or re.search(r'(?i)site (?:\d|#)|investigat(?:ive|or) (?:site|location)|for (?:more |additional )?information|study (?:site|center) \d|research site$|^site$|@|https?:|local institution|^location \d|^hospital$|^TBD$|^research center$|^trial site',name):continue
+      name=facility_name(l)
+      if not name:continue
       def norm(s):
         s=unicodedata.normalize('NFKD',s.casefold()).encode('ascii','ignore').decode() or s
         return re.sub(r'\W+','',re.sub(r'^(?:the )|\bsaint\b',lambda m:'st' if m[0]=='saint' else '',s))

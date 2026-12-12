@@ -15,6 +15,7 @@ from pathlib import Path
 from cohorts import classify, trial_group, ALERT
 from oncology import clean, read
 from pubmed import value
+from trials import facility_name
 
 PUB='https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
 CT='https://clinicaltrials.gov/api/v2/studies'
@@ -108,7 +109,15 @@ def registry(p):
         enrollment=info.get('count'),basis=info.get('type',''),phase=design.get('phases',[]),
         sponsor=p['sponsorCollaboratorsModule']['leadSponsor']['name'],
         locations=len(p.get('contactsLocationsModule',{}).get('locations',[])))
-    return ident,dict(fields,hash=digest(fields),alerts=[])
+    places=set()
+    for loc in p.get('contactsLocationsModule',{}).get('locations',[]):
+        name=facility_name(loc)
+        if not name:continue
+        place=(name,clean(loc.get('city')),clean(loc.get('state')),clean(loc.get('country')))
+        if all(len(x)<=240 and not re.search(r'@|https?:|\d{7,}',x,re.I) for x in place):
+            places.add(place)
+    sites=sorted(places)
+    return ident,dict(fields,hash=digest(fields),alerts=[],facilities=sites,directoryHash=digest(sites))
 
 
 class Headline(HTMLParser):
@@ -140,11 +149,14 @@ def fetch(key,ids):
             yield registry(study['protocolSection'])
     elif key=='grants':
         result=json.loads(retrieve(NIH,body={'criteria':{'appl_ids':[int(i) for i in ids]},
-            'include_fields':['ApplId','ProjectTitle','AwardNoticeDate','ProjectNum','AbstractText'],'limit':len(ids)}))
+            'include_fields':['ApplId','ProjectTitle','AwardNoticeDate','ProjectNum','AbstractText','Organization'],'limit':len(ids)}))
         for v in result['results']:
             title=clean(v['project_title'])
+            org=v.pop('organization',None) or {}
+            recipient=[clean(org.get(k)).title() for k in ('org_name','org_city','org_country')]
             yield str(v['appl_id']),dict(title=title,group=classify(title,clean(v.get('abstract_text'))),
-                    hash=digest(v),alerts=[],number=v.get('project_num'),notice=(v.get('award_notice_date') or '')[:10])
+                    hash=digest(v),alerts=[],number=v.get('project_num'),notice=(v.get('award_notice_date') or '')[:10],
+                    recipient=recipient,directoryHash=digest(recipient))
     elif key=='preprints':
         result=json.loads(retrieve(PMC,{'query':'SRC:PPR AND ('+' OR '.join('EXT_ID:'+i for i in ids)+')',
                       'resultType':'core','pageSize':len(ids),'format':'json'}))

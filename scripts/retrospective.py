@@ -31,6 +31,8 @@ def compare(before,after):
                     flags.append('review-previous-notice')
                 if was and was['hash']!=row['hash']:
                     flags.append('source-revised')
+                if was and was.get('directoryHash') and was['directoryHash']!=row.get('directoryHash'):
+                    flags.append('directory-change')
                 if key=='trials' and was and was['status']!=row['status']:
                     flags.append('status-change')
             if flags:
@@ -46,7 +48,7 @@ if __name__=='__main__':
     report=compare(read('observed'),json.loads(Path(sys.argv[1]).read_text()))
     Path(sys.argv[2]).write_text(json.dumps(report,indent=2)+'\n')
     counts={k:sum(k in e['flags'] for e in report['events']) for k in
-            ('new-notice','notice','status-change','unavailable','source-revised','review-previous-notice')}
+            ('new-notice','notice','status-change','unavailable','source-revised','directory-change','review-previous-notice')}
     print('Retrospective',json.dumps(counts))
     for event in report['events']:
         if set(event['flags']) & {'new-notice','status-change','review-previous-notice'}:
