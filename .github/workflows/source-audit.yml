@@ -1,0 +1,25 @@
+name: Public source recheck
+on:
+  push:
+    branches: [enclave-next]
+    paths: ["scripts/observe.py", "scripts/cohorts.py", ".github/workflows/source-audit.yml", "research/recheck.json"]
+permissions:
+  contents: read
+concurrency:
+  group: public-source-recheck
+  cancel-in-progress: false
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 scripts/observe.py "$RUNNER_TEMP/observed.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-source-observations
+          path: ${{ runner.temp }}/observed.json
+          retention-days: 5
+          if-no-files-found: error
