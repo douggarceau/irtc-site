@@ -1,0 +1,31 @@
+name: Journal sample validation
+on:
+  push:
+    branches: [enclave-next]
+    paths: [".github/workflows/population.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: journal-sample
+  cancel-in-progress: false
+jobs:
+  index:
+    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Lock journal sample and evaluate
+        run: |
+          /usr/bin/python3 -c "import cryptography"
+          mkdir -m 700 "$RUNNER_TEMP/public-index"
+          /usr/bin/python3 scripts/population.py "$RUNNER_TEMP/public-index"
+          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index" "$RUNNER_TEMP/catalogue.bin"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue
+          path: ${{ runner.temp }}/catalogue.bin
+          retention-days: 1
+          if-no-files-found: error
