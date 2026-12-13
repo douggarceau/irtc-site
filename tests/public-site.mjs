@@ -127,6 +127,7 @@ async function checkApp(platform) {
   check(id('downloadApp').offsetWidth>120 && id('installLabel').textContent==='Download the App','Install action');
   check(id('snapshot').dateTime && id('connection').textContent==='Offline ready','Release timestamp');
   check(id('copyright').parentNode.lastElementChild===id('copyright') && id('copyrightYear').textContent.startsWith('2026'),'Copyright');
+  check(id('copyright').querySelector('a').href==='mailto:doug@islandnewsmedia.com','Contact link');
   check(id('privacy').parentNode.tagName==='FOOTER' && getComputedStyle(id('privacy')).fontStyle==='italic','Footer');
   id('appSettings').click();
   check(id('appDialog').open && id('device').value===platform,'device detection '+platform+' got '+id('device').value);
@@ -190,6 +191,8 @@ async function desktopInstall() {
   // Use the page's installable manifest rather than creating a URL shortcut.
   await c('PWA.install',app);
   try {
+    // Choose Chrome's "Open as window" setting in this disposable profile.
+    await send('PWA.changeAppUserSettings',{...app,displayMode:'standalone'});
     const before=(await send('Target.getTargets')).targetInfos.map(t=>t.targetId);
     await send('PWA.launch',app);
     // Chrome can return a tab target. Runtime commands belong to the page inside it.
@@ -249,6 +252,8 @@ try{
     await run('document.querySelector("#appSettings").click()');
     writeFileSync(join(dir,'app-'+width+'.png'),Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await run('document.querySelector("#closeApp").click()');
+    await run('document.querySelector("#copyright").scrollIntoView({block:"end"})');
+    if(width===390 || width===1440) writeFileSync(join(dir,'footer-'+width+'.png'),Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
     const pdf=await c('Page.printToPDF',{printBackground:true});
     assert(Buffer.from(pdf.data,'base64').length>12000);
     await c('Network.enable');
