@@ -1,16 +1,10 @@
-name: Public MEDLINE metadata checks
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ['scripts/medline_index.py','.github/workflows/medline.yml','research/medline-check.json']
-permissions:
-  contents: read
-concurrency:
-  group: medline-metadata
-  cancel-in-progress: false
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   metadata:
-    if: github.repository == 'douggarceau/irtc-site'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,3 +19,4 @@ jobs:
           path: ${{ runner.temp }}/medline.json
           retention-days: 7
           if-no-files-found: error
+

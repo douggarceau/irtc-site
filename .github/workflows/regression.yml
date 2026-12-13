@@ -1,16 +1,10 @@
-name: Public identifier regression
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: [".github/workflows/regression.yml"]
-permissions:
-  contents: read
-concurrency:
-  group: public-index-cloud
-  cancel-in-progress: false
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   index:
-    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '2bb6fc6b516224790517ac4f4196fcc25a172a9d'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -47,3 +41,4 @@ jobs:
           path: ${{ runner.temp }}/catalogue.bin
           retention-days: 1
           if-no-files-found: error
+

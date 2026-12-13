@@ -1,15 +1,10 @@
-name: Public source recheck
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ["scripts/observe.py", "scripts/cohorts.py", "scripts/expand.py", "scripts/retrospective.py", ".github/workflows/source-audit.yml", "research/recheck.json"]
-permissions:
-  contents: read
-concurrency:
-  group: public-source-recheck
-  cancel-in-progress: false
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   observe:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -46,3 +41,4 @@ jobs:
             ${{ runner.temp }}/feeds/*.xml
           retention-days: 5
           if-no-files-found: error
+

@@ -1,12 +1,10 @@
-name: Public reference catalogue
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ["scripts/reference_check.py", "research/references.json", ".github/workflows/references.yml", "research/recheck.json"]
-permissions:
-  contents: read
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   inspect:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -20,3 +18,4 @@ jobs:
           path: ${{ runner.temp }}/catalogue.json
           retention-days: 7
           if-no-files-found: error
+

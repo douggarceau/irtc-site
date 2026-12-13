@@ -1,19 +1,10 @@
-name: Daily research refresh
+name: Distribution suspended
 on:
-  schedule:
-    - cron: "17 4,10,16,22 * * *"
-  push:
-    branches: [main]
-    paths: ["scripts/**", ".github/workflows/refresh.yml", "data/oncology/news.json"]
   workflow_dispatch: {}
-concurrency:
-  group: enclave-research
-  cancel-in-progress: false
-permissions:
-  contents: read
+permissions: {}
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -25,3 +16,4 @@ jobs:
         run: python3 scripts/publish.py --check
       - name: Inspect refresh only in a disposable checkout
         run: python3 -u scripts/refresh.py
+

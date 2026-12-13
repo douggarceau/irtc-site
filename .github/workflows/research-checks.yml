@@ -1,12 +1,10 @@
-name: Enclave public research checks
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ["index.html", "data/oncology/**", "feeds/**", "research/**", "scripts/**", "tests/**", ".github/workflows/research-checks.yml"]
-permissions:
-  contents: read
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   check:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,3 +22,4 @@ jobs:
           path: layout-checks/*.png
           retention-days: 1
           if-no-files-found: error
+

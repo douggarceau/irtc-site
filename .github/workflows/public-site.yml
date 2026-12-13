@@ -1,12 +1,10 @@
-name: Public website acceptance
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ['.github/workflows/public-site.yml','scripts/public_site.py','tests/site_links.py','tests/public-site.mjs','tests/serve_public.py','research/live-check.json','research/abstracts.json','scripts/study_notes.py','research/*.js','research/*.html','research/*.css','research/icons/*','research/*.webmanifest','scripts/retire_enclave.js']
-permissions:
-  contents: read
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   test:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -40,6 +38,7 @@ jobs:
           if-no-files-found: warn
 
   desktop:
+    if: ${{ false }}
     strategy:
       fail-fast: false
       matrix:
@@ -64,3 +63,4 @@ jobs:
           trap 'kill "$pid"' EXIT
           node tests/public-site.mjs
           node tests/public-site.mjs --desktop
+

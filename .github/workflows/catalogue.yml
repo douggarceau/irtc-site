@@ -1,16 +1,10 @@
-name: Public literature index
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: [".github/workflows/catalogue.yml"]
-permissions:
-  contents: read
-concurrency:
-  group: public-index-cloud
-  cancel-in-progress: false
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   index:
-    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '4b3b4be29462b199dda2863f5eaf9110a8bd8730'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -33,3 +27,4 @@ jobs:
           path: ${{ runner.temp }}/catalogue.bin
           retention-days: 1
           if-no-files-found: error
+

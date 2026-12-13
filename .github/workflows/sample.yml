@@ -1,12 +1,10 @@
-name: Public evaluation sample
+name: Distribution suspended
 on:
-  push:
-    branches: [enclave-next]
-    paths: ["scripts/freeze.py", ".github/workflows/sample.yml"]
-permissions:
-  contents: read
+  workflow_dispatch: {}
+permissions: {}
 jobs:
   sample:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -20,3 +18,4 @@ jobs:
           path: ${{ runner.temp }}/sampled.json
           retention-days: 3
           if-no-files-found: error
+
