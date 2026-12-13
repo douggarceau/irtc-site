@@ -1,0 +1,122 @@
+"""Constrained bibliographic parser repair. All proposed source remains in a disposable worktree."""
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import traceback
+from xml.etree import ElementTree as ET
+
+BASE = '''def identifier(node):
+    if node.tag == "PubmedArticle":
+        return node.findtext("MedlineCitation/PMID")
+    return None
+'''
+IDENTIFIERS = ['30571036','33737307','31883020','32105509','41008919']
+PATHS = ['MedlineCitation/PMID','BookDocument/PMID','PubmedBookData/PMID']
+TAGS = ['PubmedArticle','PubmedBookArticle','BookDocument']
+PURPOSE = 'Keep book metadata distinct from primary journal evidence.'
+
+
+def prepare(folder, revision, run):
+    from catalogue import get, NCBI, RECORDS
+    raw = get(NCBI+'efetch.fcgi',db='pubmed',id=','.join(IDENTIFIERS),retmode='xml')
+    root=ET.fromstring(raw)
+    sample=ET.Element('PubmedArticleSet')
+    for n in root:
+        if n.tag not in TAGS[:2]:continue
+        clone=ET.SubElement(sample,n.tag)
+        for path in PATHS:
+            value=n.findtext(path)
+            if value and value in IDENTIFIERS:
+                ET.SubElement(ET.SubElement(clone,path.split('/')[0]),'PMID').text=value
+    if len(sample)!=5 or sample.find('PubmedBookArticle') is None:raise ValueError('Unexpected sample')
+    ET.ElementTree(sample).write(folder/'nodes.xml')
+    data=dict(revision=revision, run=run, ids=IDENTIFIERS, requests=RECORDS, purpose=PURPOSE,
+              study='Identifier retention only. Enrichment and triage are unchanged.')
+    (folder/'case.json').write_text(json.dumps(data))
+    (folder/'route.py').write_text(BASE)
+
+
+def trial(folder):
+    from abstract_review import ledger, event, infer, now, serialize, hashkey
+    case=json.loads((folder/'case.json').read_text())
+    nodes=(folder/'nodes.xml').read_text()
+    db=ledger(folder/'engineering.sqlite')
+    with db:
+        db.execute('insert into work values(?,?,?,?)',(case['run'],case['revision'],hashkey(nodes),PURPOSE))
+    event(db,'director','public identifier regression experiment')
+    originals=ET.fromstring(nodes)
+    before={x.findtext(PATHS[0]) for x in originals if x.tag==TAGS[0]}
+    if len(before)!=4 or '30571036' in before: raise ValueError('Failure not reproduced')
+    # The model chooses the lines and test input. No free text is interpreted as code.
+    options = {
+        'fault':['unhandled record type','repeated journal item','unavailable source'],
+        'repair':['add separate branch','replace original branch','drop all new records'],
+        'condition':['if node.tag == "'+t+'":' for t in TAGS],
+        'expression':['return node.findtext("'+s+'")' for s in PATHS],
+        'test_tag': TAGS,
+        'test_path':PATHS
+    }
+    failure=ET.tostring(originals.find('PubmedBookArticle'),encoding='unicode')
+    engineer=infer(db,'analysis',[
+        dict(role='system',content='Python maintainer. Generate a regression fix. Select the exact condition and expression needed for the missing XML record and its test.'),
+        dict(role='user',content=BASE+'\nInput with a missing PMID: '+failure+
+             '\nActual result None, expected 30571036. Preserve the journal branch. '+PURPOSE)],options)
+    event(db,'engineer','received constrained source lines and regression test fields')
+    if engineer['repair']!='add separate branch':
+        proposed=BASE
+    else:
+        proposed=BASE.replace('    return None','    '+engineer['condition']+'\n        '+engineer['expression']+'\n    return None')
+    tag=engineer['test_tag']
+    path=engineer['test_path'].split('/')[0]
+    tests=f'''from xml.etree import ElementTree as ET
+from route import identifier
+def regression():
+    entry=ET.fromstring("<{tag}><{path}><PMID>30571036</PMID></{path}></{tag}>")
+    assert identifier(entry)=="30571036"
+    assert identifier(ET.fromstring("<PubmedArticle><MedlineCitation><PMID>33737307</PMID></MedlineCitation></PubmedArticle>"))=="33737307"
+    assert identifier(ET.fromstring("<Unrecognized/>")) is None
+    assert identifier(ET.fromstring("<PubmedBookArticle/>")) is None
+regression()
+'''
+    # Only finite enumerated strings can reach the two generated files.
+    (folder/'test_route.py').write_text(tests)
+    def run_tests():
+        check = subprocess.run([sys.executable,'-E','-s','-B','test_route.py'],cwd=folder,
+                                capture_output=True,timeout=5)
+        return check.returncode
+    base_tests=run_tests()
+    (folder/'route.py').write_text(proposed)
+    new_tests=run_tests()
+    # Independently evaluate exact source ID recovery in the two real XML record types.
+    def measure(code):
+        allowed={'__builtins__':{}}
+        exec(compile(code,'route.py','exec'),allowed)
+        ids=[allowed['identifier'](n) for n in originals]
+        return dict(matched=len(set(ids)&set(IDENTIFIERS)),missing=sorted(set(IDENTIFIERS)-set(ids)),
+                    incorrect=sum(k is not None and k not in IDENTIFIERS for k in ids))
+    metrics=dict(before=measure(BASE),after=measure(proposed),baseTestExit=base_tests,newTestExit=new_tests)
+    reviewer=infer(db,'check',[
+        dict(role='system',content='Independent code reviewer. Check the candidate against input, results, scope and regression. No release authority.'),
+        dict(role='user',content=PURPOSE+' Repair applies only to PMID extraction. '+failure+
+             '\nCandidate\n'+proposed+'\nTests\n'+tests+'\nResults\n'+serialize(metrics))],
+        dict(identifierFix=['correct','incorrect','uncertain'],journalBranch=['preserved','changed'],
+             concern=['sample-size','overfit','test-mismatch','unsafe-scope','none'],
+             disposition=['accept-for-further-testing','revise','reject']))
+    result=dict(proposal=engineer,review=reviewer,measurement=metrics,automaticPromotion=False,
+                evidence=case,sourceSHA256=hashkey(proposed),testSHA256=hashkey(tests))
+    report=serialize(result)
+    with db:db.execute('INSERT INTO decisions VALUES(?,?,?,?)',(now(),hashkey(report),'hold for review',report))
+    (folder/'decision.json').write_text(report)
+    event(db,'director','experiment held, no deployment')
+    db.close()
+
+
+if __name__=='__main__':
+    if sys.argv[1]=='prepare':prepare(Path(sys.argv[2]),*sys.argv[3:5])
+    else:
+        try:trial(Path('/records'))
+        except Exception as exc:
+            Path('/records/errors.log').write_text(type(exc).__name__+' '+str([s.lineno for s in traceback.extract_tb(exc.__traceback__)]))
+            sys.exit(1)

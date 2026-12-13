@@ -1,0 +1,49 @@
+name: Public identifier regression
+on:
+  push:
+    branches: [enclave-next]
+    paths: [".github/workflows/regression.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: public-index-cloud
+  cancel-in-progress: false
+jobs:
+  index:
+    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '512675d41385368c149d992b3eea1e5d1b5cef73'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reproduce missing chapter on fresh public records
+        run: |
+          set -eu
+          dir="$RUNNER_TEMP/regression"
+          git init -q -b baseline "$dir"
+          mkdir -m 700 "$dir/public-index"
+          /usr/bin/python3 scripts/catalogue_experiment.py prepare "$dir/public-index" "$GITHUB_SHA" "$GITHUB_RUN_ID"
+          git -C "$dir" add public-index/route.py
+          git -C "$dir" -c user.name=Experiment -c user.email=local@invalid.local commit -qm 'Original article-only identifier'
+          git -C "$dir" switch -qc candidate
+      - name: Generate and review constrained code away from the checkout
+        run: |
+          set -eu
+          bash scripts/cpu-index.sh bibliography
+          cd "$RUNNER_TEMP/regression"
+          git add public-index/route.py public-index/test_route.py
+          git -c user.name=Experiment -c user.email=local@invalid.local commit -qm 'Constrained parser trial'
+          git diff baseline candidate > public-index/candidate.patch
+          git log --oneline --decorate > public-index/branches.txt
+          git bundle create public-index/candidate.bundle --branches
+      - name: Seal index and checkpoint
+        if: ${{ !cancelled() }}
+        run: /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/regression/public-index" "$RUNNER_TEMP/catalogue.bin"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue
+          path: ${{ runner.temp }}/catalogue.bin
+          retention-days: 1
+          if-no-files-found: error
