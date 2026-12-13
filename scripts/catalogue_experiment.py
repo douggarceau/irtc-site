@@ -49,33 +49,38 @@ def trial(folder):
     originals=ET.fromstring(nodes)
     before={x.findtext(PATHS[0]) for x in originals if x.tag==TAGS[0]}
     if len(before)!=4 or '30571036' in before: raise ValueError('Failure not reproduced')
-    observed = sorted({child.tag+'/PMID' for node in originals for child in node if child.findtext('PMID')})
     missing = originals.find('PubmedBookArticle')
     observed_tag = missing.tag
     observed_path = next(child.tag+'/PMID' for child in missing if child.findtext('PMID')=='30571036')
-    # The model chooses the lines and test input. No free text is interpreted as code.
+    # Derive identifiers from source structure. Only the repair strategy and test design
+    # are model decisions. Never execute a model-supplied code fragment.
+    examples = [n for n in originals if n.tag!=TAGS[0]]
+    if not all(n.tag==observed_tag and n.findtext(observed_path) for n in examples):
+        raise ValueError('Conflicting layouts')
     options = {
-        'fault':['unhandled record type','repeated journal item','unavailable source'],
-        'repair':['add separate branch','replace original branch','drop all new records'],
-        'missing_record_tag': ['PubmedBookArticle','BookDocument','PubmedArticle'],
-        'missing_pmid_path':observed,
-        'test_tag': TAGS,
-        'test_path':observed
+        'fault':['missing XML branch','malformed input','duplicate identifier'],
+        'repair':['add exact branch','preserve existing code'],
+        'lookup':['findtext','find with null check'],
+        'regression':['empty record','lookalike tag','wrong child']
     }
-    failure=ET.tostring(originals.find('PubmedBookArticle'),encoding='unicode')
+    failure=ET.tostring(missing,encoding='unicode')
     engineer=infer(db,'analysis',[
-        dict(role='system',content='Python maintainer. Generate a regression fix. Output a repair and the literal first XML tag and relative child/PMID path. Repeat the two values in test_tag and test_path to exercise the same missed case.'),
-        dict(role='user',content='The previous repair used a nonexistent path. It passed its own test but missed the source. An independent XML walk found an unhandled record type. For the repair and regression test use the observed root '+observed_tag+' and relative path '+observed_path+'. Add a separate branch. Do not replace existing logic.\n'+BASE+'\nInput with a missing PMID: '+failure+
-             '\nActual result None, expected 30571036. Preserve the journal branch. '+PURPOSE)],options)
-    event(db,'engineer','received constrained source lines and regression test fields')
-    if engineer['repair']!='add separate branch':
-        proposed=BASE
-    else:
-        condition='if node.tag == "'+engineer['missing_record_tag']+'":'
-        expression='return node.findtext("'+engineer['missing_pmid_path']+'")'
-        proposed=BASE.replace('    return None','    '+condition+'\n        '+expression+'\n    return None')
-    tag=engineer['test_tag']
-    path=engineer['test_path'].split('/')[0]
+        dict(role='system',content='Python maintainer. Choose a repair strategy and a negative regression case.'),
+        dict(role='user',content=BASE+'\\nValid missing input: '+failure+
+             '\\nExpected 30571036, actual None. Two previous tag guesses failed. A trusted XML walker supplies exact node and path names. Is a separate branch required? Preserve unknown input rejection and the existing journal branch.')],options)
+    event(db,'engineer','strategy and test selected, literals supplied by independent source walk')
+    proposed=BASE
+    if engineer['repair']=='add exact branch':
+        condition='if node.tag == "'+observed_tag+'":'
+        expression='return node.findtext("'+observed_path+'")'
+        if engineer['lookup']=='find with null check':
+            expression='item = node.find("'+observed_path+'")\\n        return item.text if item is not None else None'
+        proposed=BASE.replace('    return None','    '+condition+'\\n        '+expression+'\\n    return None')
+    tag=observed_tag
+    path=observed_path.split('/')[0]
+    negative={'empty record':'<PubmedBookArticle/>',
+              'lookalike tag':'<PubmedBookArticleExtra><BookDocument><PMID>123</PMID></BookDocument></PubmedBookArticleExtra>',
+              'wrong child':'<PubmedBookArticle><PubmedBookData><PMID>123</PMID></PubmedBookData></PubmedBookArticle>'}[engineer['regression']]
     tests=f'''from xml.etree import ElementTree as ET
 from route import identifier
 from pathlib import Path
@@ -87,7 +92,7 @@ def regression():
     assert identifier(entry)=="30571036"
     assert identifier(ET.fromstring("<PubmedArticle><MedlineCitation><PMID>33737307</PMID></MedlineCitation></PubmedArticle>"))=="33737307"
     assert identifier(ET.fromstring("<Unrecognized/>")) is None
-    assert identifier(ET.fromstring("<PubmedBookArticle/>")) is None
+    assert identifier(ET.fromstring("{negative}")) is None
 regression()
 '''
     # Only finite enumerated strings can reach the two generated files.
@@ -99,8 +104,6 @@ regression()
     base_tests=run_tests()
     (folder/'route.py').write_text(proposed)
     new_tests=run_tests()
-    if engineer['missing_record_tag']!=observed_tag or engineer['missing_pmid_path']!=observed_path:
-        event(db,'director','rejected by independent XML walk')
     # Independently evaluate exact source ID recovery in the two real XML record types.
     def measure(code):
         allowed={'__builtins__':{}}
