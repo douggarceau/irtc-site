@@ -33,6 +33,19 @@ def read(p):
 
 
 def build(dest):
+    import publication_gate as gate
+    from tempfile import TemporaryDirectory
+    gate.source()
+    require(not dest.exists(),'Use a new output directory')
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with TemporaryDirectory(dir=dest.parent) as folder:
+        stage=Path(folder)/'candidate'
+        _stage(stage)
+        gate.check('site',gate.files_in(stage))
+        require(not dest.exists(),'Destination changed')
+        stage.rename(dest)
+
+def _stage(dest):
     subprocess.run([sys.executable,'scripts/publish.py','--check'],cwd=ROOT,check=True)
     data=read(DATA/'latest.json')
     topics=read(DATA/'topics.json')
@@ -95,7 +108,7 @@ def build(dest):
     require('../' not in js,'Unexpected parent path')
     write('app.js',js)
     write('abstracts.json',json.dumps(public_notes(data),ensure_ascii=False,sort_keys=True))
-    for f in ('core.js','evidence.js','research.css','history.json'):
+    for f in ('screen.js','core.js','evidence.js','research.css','history.json'):
         write(f,(PAGE/f).read_bytes())
     # Keep intermittent or inaccessible portals in the source audit only.
     catalogue=read(PAGE/'catalogue.json')
@@ -119,7 +132,7 @@ def build(dest):
     for f in assets:
         write(f,(PAGE/f).read_bytes())
     # An explicit offline allowlist. No directory scanning or runtime URL additions.
-    offline=assets+['abstracts.json','evidence.js','index.html','app.js','core.js','research.css','history.json','catalogue.json',
+    offline=assets+['screen.js','abstracts.json','evidence.js','index.html','app.js','core.js','research.css','history.json','catalogue.json',
                     'references.json','evaluation.json','data/oncology/latest.json',
                     'data/oncology/topics.json','data/oncology/centers.json']
     offline+=['fonts/'+f for f in FONTS if f.endswith('.ttf')]

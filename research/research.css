@@ -314,3 +314,9 @@ footer{padding-block:25px;border-top:1px solid var(--line);flex-wrap:wrap}
   #workspace .panel>summary{font-size:14px;padding-inline:8px}
 }
 @media print{.comparisonTools{display:none}}
+#publicationStop:not([hidden]){position:sticky;top:0;z-index:9999;background:#96091b;color:white;padding:1rem;font-weight:bold}
+@media print{
+  html:not(.printChecked) body>*{display:none!important}
+  html:not(.printChecked) body::before{content:"Printing suspended pending content verification.";color:#96091b}
+  input,textarea{display:none!important}
+}

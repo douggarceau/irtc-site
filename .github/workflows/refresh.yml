@@ -10,7 +10,7 @@ concurrency:
   group: enclave-research
   cancel-in-progress: false
 permissions:
-  contents: write
+  contents: read
 jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
@@ -21,18 +21,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Refresh pediatric sources
-        id: research
-        continue-on-error: true
-        run: python -u scripts/refresh.py
-      - name: Commit valid updates
-        run: |
-          git config user.name "irtc-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/oncology feeds
-          git diff --cached --quiet || git commit -m "Update pediatric oncology sources $(date -u +%FT%RZ)"
-          git pull --rebase origin main
-          git push
-      - name: Report unavailable sources
-        if: steps.research.outcome == 'failure'
-        run: exit 1
+      - name: Verify frozen distribution
+        run: python3 scripts/publish.py --check
+      - name: Inspect refresh only in a disposable checkout
+        run: python3 -u scripts/refresh.py

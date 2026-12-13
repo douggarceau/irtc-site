@@ -509,7 +509,28 @@
     a.append(foot,el('p',r.url,'printurl'));
     return a;
   }
+  let verified=false;
+  function suspend(){
+    verified=false;
+    $('publicationStop').hidden=false;
+    document.documentElement.classList.remove('printChecked');
+    return false;
+  }
+  function permitted(text){
+    try{
+      if(verified && checkPublicText(text))return true;
+    }catch{/* No alternate output when screening fails. */}
+    return suspend();
+  }
+  function printCheck(){
+    if(!permitted(document.body.innerText))return false;
+    document.documentElement.classList.add('printChecked');
+    return true;
+  }
+  addEventListener('beforeprint',printCheck);
+  addEventListener('afterprint',()=>document.documentElement.classList.remove('printChecked'));
   function download(ext,type,content) {
+    if(!permitted(content))return;
     const blob = URL.createObjectURL(new Blob([content],{type}));
     const a = el('a');
     a.href = blob; a.download = 'Enclave-'+report.asOf+'.'+ext;
@@ -769,7 +790,14 @@
   }
   async function start() {
     data = await load();
+    const payload=JSON.stringify(data);
+    const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload));
+    const fingerprint=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('');
+    if(!['b695e800686ba3d6c7521de2fd680e08b0967ab598c7498b343b6d5a245b3fb9',
+         '901d0b89e0de6e6b426b031b1fe0c383986166dbbb38ebcd893e522007a38ce6'].includes(fingerprint)
+         || !PublicationScreen.ready())throw Error('Unverified index');
     report = release(data);
+    verified=true;
     for(const r of report.rows){
       r.note=Evidence.note(r,data.abstracts,report.corrections);
       r.studyGroup=Evidence.classify(r,r.note);
@@ -795,7 +823,7 @@
     $('quality').onclick = ()=>go('method');
     $('mobileBrain').onclick = ()=>setTopic('brain','trials');
     $('back').onclick = $('return').onclick = ()=>go('feed');
-    $('print').onclick = ()=>window.print();
+    $('print').onclick = ()=>{if(printCheck())window.print();};
     $('csv').onclick = ()=>download('csv','text/csv;charset=utf-8','\ufeff'+Enclave.csv(picks()));
     $('ris').onclick = ()=>download('ris','application/x-research-info-systems',Enclave.ris(picks()));
     $('clear').onclick = ()=>{
@@ -821,6 +849,7 @@
     catch { $('siteWarning').hidden=false; $('facilityTotal').textContent='Directory unavailable'; $('moreSites').hidden=true; }
   }
   start().catch(()=>{
+    suspend();
     $('message').hidden=false;
     $('message').textContent='Unable to check the source index. Verify the snapshot, review history and device clock, then reload.';
     for (const p of Object.values(pageNames)) $(p).hidden=true;

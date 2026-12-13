@@ -82,6 +82,8 @@ def rss(news,folder):
         (folder/(key+'.xml')).write_bytes(ET.tostring(rss,encoding='utf-8',xml_declaration=True))
     print(len(news),'unique items,',len(sections)+2,'RSS feeds;',Counter(v['kind'] for v in news))
 def build():
+    import publication_gate as gate
+    gate.source()
     import subprocess
     import tempfile
     import sys
@@ -92,6 +94,7 @@ def build():
     with tempfile.TemporaryDirectory(dir=ROOT) as folder:
         directory=Path(folder)
         rss(release['items'],directory)
+        gate.feeds(release,directory)
         if '--check' in sys.argv:
             if release!=read('latest'):raise ValueError('Stale or inconsistent release')
             for f in directory.glob('*.xml'):

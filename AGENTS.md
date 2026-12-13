@@ -1,0 +1,9 @@
+# Standing publication policy
+
+Apply this policy to every development cycle and all channels, including owner copy, dictation, generated articles, findings, feeds, email drafts, notifications, downloads and social posts. Do not use a public branch, CI logs, screenshots, issues or artifacts to screen a draft. Review privately before any transfer. Never store private records or case material in this tree.
+
+Run the private intake for each proposed revision and every channel. A red alert suspends distribution. Preserve exact language, evidence, lineage and decisions privately, withholding identifiers and secrets. No patient information, personal attacks on professionals or institutions, unsupported affiliations, confidential investigations, experimental conclusions or unresolved discrepancies may enter a public release. A scientific difference is not evidence of wrongdoing. Keep legitimate methodological inquiry private. Require verified evidence and qualified independent legal review for serious concerns. Owner approval cannot override a hold. Do not distribute proposed replacements automatically.
+
+The only eligible content is the previously public snapshot with fixed templates and reviewed code. Changed hashes are a stop, never a reason to regenerate pins automatically. No new content release path is enabled. Future changes require independent editorial and rights clearance, verified counsel review when indicated, exact revision and channel controls, passing tests and separate deployment authority. A missing, failing or malformed review, register or verification must block distribution. Keep unsupported channels disabled. Do not bypass with direct uploads, alternative builders or links.
+
+Run python3 -m unittest discover -s tests, node --test tests/*.test.cjs, python3 scripts/publish.py --check, the isolated website build and browser acceptance. Keep the production branch and external site unchanged unless separately authorized.

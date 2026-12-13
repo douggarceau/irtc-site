@@ -206,7 +206,7 @@ async function checkApp(platform) {
   const keys=(await caches.keys()).filter(k=>k.startsWith('enclave-public-v1-'));
   check(keys.length===1,'Only one public release');
   const urls=(await (await caches.open(keys[0])).keys()).map(request=>request.url);
-  check(urls.length===24 && urls.some(u=>u.endsWith('/abstracts.json')) && urls.some(u=>u.endsWith('/evidence.js')) && urls.every(u=>u.startsWith(location.origin+'/enclave/') && !u.includes('?')),'Offline files');
+  check(urls.length===25 && urls.some(u=>u.endsWith('/screen.js')) && urls.some(u=>u.endsWith('/abstracts.json')) && urls.some(u=>u.endsWith('/evidence.js')) && urls.every(u=>u.startsWith(location.origin+'/enclave/') && !u.includes('?')),'Offline files');
   check(urls.some(u=>u.endsWith('/data/oncology/latest.json')),'Public index missing');
   return keys[0];
 }
@@ -341,6 +341,18 @@ try{
     if(width===390 || width===1440) writeFileSync(join(dir,'footer-'+width+'.png'),Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
     const pdf=await c('Page.printToPDF',{printBackground:true});
     assert(Buffer.from(pdf.data,'base64').length>12000);
+    if(!live){
+      const denied=await run(`(()=>{
+        let blobs=0,prints=0;
+        URL.createObjectURL=()=>{blobs++;throw Error('unverified export')};
+        window.print=()=>prints++;
+        window.checkPublicText=()=>{throw Error('screen unavailable')};
+        for(const id of ['csv','ris','email','print'])document.getElementById(id).click();
+        return !blobs && !prints && !document.getElementById('publicationStop').hidden &&
+          !document.documentElement.classList.contains('printChecked');
+      })()`);
+      assert(denied,'Failed screen must suppress all exports');
+    }
     await c('Network.enable');
     const network=offline=>c('Network.emulateNetworkConditions',{offline,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     await network(true);

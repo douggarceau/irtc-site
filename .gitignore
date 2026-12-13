@@ -1,2 +1,10 @@
 .DS_Store
 __pycache__/
+
+# No local review material belongs in the public project.
+*.sqlite*
+*.vault
+*.private
+*.key
+*.eml
+.env*
