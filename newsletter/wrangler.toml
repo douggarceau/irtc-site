@@ -1,0 +1,28 @@
+# Enclave newsletter service. Deploy from this folder: npx wrangler deploy
+name = "enclave-newsletter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Delivery window: every 10 minutes from 11:00 to 13:50 UTC (about 6 a.m. in New York).
+# The research index refreshes at 10:17 UTC, so each issue uses that morning's digest.
+[triggers]
+crons = ["*/10 11-13 * * *"]
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "SET_TO_THE_KV_NAMESPACE_ID"
+
+[vars]
+SITE_URL = "https://douggarceau.github.io/irtc-site/"
+ALLOWED_ORIGINS = "https://douggarceau.github.io"
+API_URL = ""        # this Worker's public address, e.g. https://enclave-newsletter.<account>.workers.dev
+MAIL_PROVIDER = ""  # cloudflare | resend | brevo
+MAIL_FROM = ""      # e.g. Enclave <newsletter@your-domain>
+WEEKLY_DAY = "1"    # weekly issues on Mondays (0 = Sunday)
+BATCH = "40"        # issues per run; 18 runs a day
+
+# Secrets (npx wrangler secret put NAME): HASH_SECRET, plus RESEND_API_KEY or BREVO_API_KEY.
+# For MAIL_PROVIDER = "cloudflare", add the Email Service binding:
+# [[send_email]]
+# name = "EMAIL"

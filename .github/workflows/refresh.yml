@@ -4,7 +4,7 @@ on:
     - cron: "17 4,10,16,22 * * *"
   push:
     branches: [main]
-    paths: ["scripts/**", ".github/workflows/refresh.yml", "data/oncology/news.json"]
+    paths: ["scripts/**", ".github/workflows/refresh.yml", "data/oncology/news.json", "tests/test_newsletter.py"]
   workflow_dispatch: {}
 concurrency:
   group: enclave-research
@@ -24,14 +24,26 @@ jobs:
         id: research
         continue-on-error: true
         run: python -u scripts/refresh.py
+      - name: Build newsletter digest
+        id: newsletter
+        continue-on-error: true
+        run: python -u scripts/newsletter.py
+      - name: Check newsletter digest
+        id: newsletter_check
+        continue-on-error: true
+        run: python -m unittest tests.test_newsletter -v
       - name: Commit valid updates
         run: |
           git config user.name "irtc-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/oncology feeds
+          if [ "${{ steps.newsletter.outcome }}" = success ] && [ "${{ steps.newsletter_check.outcome }}" = success ]; then git add data/newsletter; else git checkout -- data/newsletter 2>/dev/null || true; fi
           git diff --cached --quiet || git commit -m "Update pediatric oncology sources $(date -u +%FT%RZ)"
           git pull --rebase origin main
           git push
       - name: Report unavailable sources
         if: steps.research.outcome == 'failure'
         run: exit 1
+      - name: Report newsletter digest failure
+        if: steps.newsletter.outcome == 'failure' || steps.newsletter_check.outcome == 'failure'
+        run: echo "::error::Newsletter digest was not updated; the last checked digest stays published." && exit 1

@@ -20,3 +20,7 @@ The GitHub Actions workflow runs at 04:17, 10:17, 16:17 and 22:17 UTC, on releva
 * The dated news index covers up to 365 days. Retrieval windows and limits vary by source. If a source fails, the workflow preserves its last valid snapshot and reports the failure. Check individual timestamps under **Sources and dates**.
 * Add verified announcements to `data/oncology/news.json` with date, kind, title, source, URL, summary and topic IDs including parent topics. Add documented centers to `data/oncology/centers.json`. Preserve existing records. Every listing needs a public source. Taxonomy and screening rules live in `scripts/oncology.py`.
 * Run `python -m unittest discover -s tests` for offline validation of source rules and RSS. Run after refreshing if the data are more than a year old.
+
+## Newsletter
+
+Subscribers choose cancer types, kinds of research and daily or weekly delivery. Each issue lists only newly indexed matching records with their original links, plus one featured study selected by level of evidence. `scripts/newsletter.py` builds the public digest in the refresh workflow. The subscription and delivery service is in `newsletter/`. See [newsletter/README.md](newsletter/README.md).
