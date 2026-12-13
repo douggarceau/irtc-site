@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   index:
-    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == 'cdcabe57bcd8a03d7138fec7ea59e47d425a219b'
+    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '2bb6fc6b516224790517ac4f4196fcc25a172a9d'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

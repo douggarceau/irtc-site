@@ -64,18 +64,21 @@ def trial(folder):
         'regression':['empty record','lookalike tag','wrong child']
     }
     failure=ET.tostring(missing,encoding='unicode')
-    engineer=infer(db,'analysis',[
-        dict(role='system',content='Python maintainer. Choose a repair strategy and a negative regression case.'),
-        dict(role='user',content=BASE+'\\nValid missing input: '+failure+
-             '\\nExpected 30571036, actual None. Two previous tag guesses failed. A trusted XML walker supplies exact node and path names. Is a separate branch required? Preserve unknown input rejection and the existing journal branch.')],options)
-    event(db,'engineer','strategy and test selected, literals supplied by independent source walk')
+    # Restore the public parser strategy after a template error. Do not call
+    # the generator again. The original provider receipt stays with the operator.
+    previous_run = '49051042699'
+    previous_digest = '2b609a6f824a0f4dbfd44616a78e604705107ca5c5c304b1b0454267dfa62a18'
+    engineer = {'fault': 'missing XML branch', 'lookup': 'findtext', 'regression': 'wrong child', 'repair': 'add exact branch'}
+    if set(engineer)!=set(options) or any(engineer[k] not in options[k] for k in engineer):
+        raise ValueError('Unsupported parser strategy')
+    event(db,'engineer','reuse existing parser proposal '+previous_run+' '+previous_digest)
     proposed=BASE
     if engineer['repair']=='add exact branch':
         condition='if node.tag == "'+observed_tag+'":'
         expression='return node.findtext("'+observed_path+'")'
         if engineer['lookup']=='find with null check':
-            expression='item = node.find("'+observed_path+'")\\n        return item.text if item is not None else None'
-        proposed=BASE.replace('    return None','    '+condition+'\\n        '+expression+'\\n    return None')
+            expression='item = node.find("'+observed_path+'")\n        return item.text if item is not None else None'
+        proposed=BASE.replace('    return None','    '+condition+'\n        '+expression+'\n    return None')
     tag=observed_tag
     path=observed_path.split('/')[0]
     negative={'empty record':'<PubmedBookArticle/>',
@@ -96,6 +99,8 @@ def regression():
 regression()
 '''
     # Only finite enumerated strings can reach the two generated files.
+    compile(proposed,'route.py','exec')
+    compile(tests,'test_route.py','exec')
     (folder/'test_route.py').write_text(tests)
     def run_tests():
         check = subprocess.run([sys.executable,'-E','-s','-B','test_route.py'],cwd=folder,
@@ -119,7 +124,7 @@ regression()
         dict(identifierFix=['correct','incorrect','uncertain'],journalBranch=['preserved','changed'],
              concern=['sample-size','overfit','test-mismatch','unsafe-scope','none'],
              disposition=['accept-for-further-testing','revise','reject']))
-    result=dict(proposal=engineer,review=reviewer,measurement=metrics,automaticPromotion=False,
+    result=dict(proposal=engineer,originRun=previous_run,originResponseHash=previous_digest,review=reviewer,measurement=metrics,automaticPromotion=False,
                 evidence=case,sourceSHA256=hashkey(proposed),testSHA256=hashkey(tests))
     report=serialize(result)
     with db:db.execute('INSERT INTO decisions VALUES(?,?,?,?)',(now(),hashkey(report),'hold for review',report))
