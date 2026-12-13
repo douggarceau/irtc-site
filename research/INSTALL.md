@@ -4,7 +4,7 @@ The installable build is the contents of a new directory produced by `python3 sc
 
 ## Updating the app
 
-Rebuild and publish the entire directory together with every screened release. The script pins 22 public files by SHA-256, including the index, executable assets, icons and fonts. New hashes or worker logic cause a new version of `sw.js`. The browser verifies every response before replacing the current release. An interrupted download leaves the prior copy active. The timestamp in the header is the screening snapshot time, independent of when the page was opened.
+Rebuild and publish the entire directory together with every screened release. The script pins 24 public files by SHA-256, including the index, screened study notes, executable assets, icons and fonts. New hashes or worker logic cause a new version of `sw.js`. The browser verifies every response before replacing the current release. An interrupted download leaves the prior copy active. The timestamp in the header is the screening snapshot time, independent of when the page was opened.
 
 The app checks for a new deployment on returning to a visible page, reconnecting and each hour while visible. A successful upgrade reloads the current route. Saved record URLs and category identifiers remain in local storage. A record that leaves the current release is excluded from the briefing and exports. Clearing site data can remove local preferences and offline copies. An installed app and the browser can have separate storage.
 
