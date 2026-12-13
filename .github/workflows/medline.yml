@@ -1,0 +1,27 @@
+name: Public MEDLINE metadata checks
+on:
+  push:
+    branches: [enclave-next]
+    paths: ['scripts/medline_index.py','.github/workflows/medline.yml','research/medline-check.json']
+permissions:
+  contents: read
+concurrency:
+  group: medline-metadata
+  cancel-in-progress: false
+jobs:
+  metadata:
+    if: github.repository == 'douggarceau/irtc-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_medline_index.py
+      - run: python3 scripts/medline_index.py "$RUNNER_TEMP/medline.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-medline
+          path: ${{ runner.temp }}/medline.json
+          retention-days: 7
+          if-no-files-found: error
