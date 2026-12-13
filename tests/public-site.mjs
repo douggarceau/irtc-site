@@ -245,13 +245,23 @@ try{
       throw Error('Load failed '+await run('document.body?.innerText.slice(0,240)'));
     }
     if (!live && width===390) {
+      // Count app requests even when the service worker takes over on retry.
+      await c('Page.addScriptToEvaluateOnNewDocument',{source:`
+        window.indexRequests=0;
+        const readPublicFile=window.fetch.bind(window);
+        window.fetch=(input,options)=>{
+          if(typeof input==='string' && input.endsWith('oncology/latest.json')) window.indexRequests++;
+          return readPublicFile(input,options);
+        };
+      `});
       await c('Fetch.enable',{patterns:[{urlPattern:base+'data/oncology/latest.json',requestStage:'Request'}]});
     }
     await open(base);
     if (!live && width===390) {
       await c('Fetch.disable');
-      assert(attempts>=2 && attempts<=3,'Bounded recovery after connection reset');
-      console.log('PASS initial index connection reset and recovery',attempts);
+      const requests=await run('window.indexRequests');
+      assert(attempts>=1 && requests>=2 && requests<=3,'Bounded recovery after connection reset');
+      console.log('PASS initial index connection reset and recovery',{requests,network:attempts});
     }
     await until(run,"!!navigator.serviceWorker.controller && document.querySelector('#connection')?.textContent==='Offline ready'",'worker ready');
     const manifest=await c('Page.getAppManifest');
