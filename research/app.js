@@ -67,12 +67,18 @@
     const files=['history','references','catalogue','evaluation'];
     const names = ['topics','latest','centers',...files];
     const pairs = await Promise.all(names.map(async k=>{
-      try {
-        const res = await fetch(files.includes(k) ? k+'.json' : '../data/oncology/'+k+'.json',
-          {cache:'no-cache',credentials:'omit',redirect:'error'});
-        if (!res.ok) throw Error(k);
-        return [k,await res.json()];
-      } catch { return [k,null]; }
+      const path=files.includes(k) ? k+'.json' : '../data/oncology/'+k+'.json';
+      // A first navigation can lose a transfer before the verified offline copy takes control.
+      // Retry only the same public file. Never bypass the release checks below.
+      for (const delay of [0,350,1200]) {
+        if (delay) await new Promise(resolve=>setTimeout(resolve,delay));
+        try {
+          const res=await fetch(path,{cache:'no-cache',credentials:'omit',redirect:'error'});
+          if (res.ok) return [k,await res.json()];
+          if (res.status<500 && res.status!==408) break;
+        } catch { /* interrupted transfer or incomplete JSON */ }
+      }
+      return [k,null];
     }));
     return Object.fromEntries(pairs);
   }

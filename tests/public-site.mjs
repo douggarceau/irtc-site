@@ -21,11 +21,16 @@ const chrome=spawn(binary,[...(installOnly?[]:['--headless']),'--disable-gpu','-
   '--no-first-run','--hide-scrollbars','--user-data-dir='+profile,'--remote-debugging-pipe'],
   {stdio:['ignore','ignore','inherit','pipe','pipe']});
 const pending=new Map(), decoder=new StringDecoder('utf8'),errors=[];
-let seq=0,buf='';
+let seq=0,buf='',attempts=0;
 chrome.stdio[4].on('data',chunk=>{
   buf+=decoder.write(chunk);
   while(buf.includes('\0')){
     const pos=buf.indexOf('\0'),msg=JSON.parse(buf.slice(0,pos));buf=buf.slice(pos+1);
+    if(msg.method==='Fetch.requestPaused') {
+      const requestId=msg.params.requestId;
+      if(++attempts===1) send('Fetch.failRequest',{requestId,errorReason:'ConnectionReset'},msg.sessionId);
+      else send('Fetch.continueRequest',{requestId},msg.sessionId);
+    }
     if(msg.method==='Runtime.exceptionThrown')errors.push(msg.params.exceptionDetails.text);
     const r=pending.get(msg.id);
     if(r){pending.delete(msg.id);clearTimeout(r.timer);if(msg.error)r.reject(Error(msg.error.message));else r.resolve(msg.result);}
@@ -239,7 +244,15 @@ try{
       }
       throw Error('Load failed '+await run('document.body?.innerText.slice(0,240)'));
     }
+    if (!live && width===390) {
+      await c('Fetch.enable',{patterns:[{urlPattern:base+'data/oncology/latest.json',requestStage:'Request'}]});
+    }
     await open(base);
+    if (!live && width===390) {
+      await c('Fetch.disable');
+      assert(attempts>=2 && attempts<=3,'Bounded recovery after connection reset');
+      console.log('PASS initial index connection reset and recovery',attempts);
+    }
     await until(run,"!!navigator.serviceWorker.controller && document.querySelector('#connection')?.textContent==='Offline ready'",'worker ready');
     const manifest=await c('Page.getAppManifest');
     assert.equal(JSON.parse(manifest.data).display,'standalone');
