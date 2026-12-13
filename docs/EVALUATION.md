@@ -32,7 +32,7 @@ The distinct 100 logic challenges use fabricated identifiers and arithmetic only
 
 ## Controlled change
 
-The development-only failure analyzer emits one fixed code template and tests into a temporary directory. Execution uses an isolated Python subprocess with a time limit. This is not a security sandbox for arbitrary code. Only literal phrases selected from an allowlist enter code. Untrusted titles remain data. The [review submission](review-proposal.json) would route six development misses and two validation misses to human review. It has no release authority. The held-out split is excluded from this experiment. Independent review remains pending. Restore the last approved version by discarding the candidate. Any change to admission policy requires a separate reviewed commit and fresh independent testing.
+The first development-only failure analyzer emits one fixed code template and tests into a temporary directory. Execution uses an isolated Python subprocess with a time limit. This is not a security sandbox for arbitrary code. Only literal phrases selected from an allowlist enter code. Untrusted titles remain data. The [review submission](review-proposal.json) would route six development misses and two validation misses to human review. It has no release authority. The held-out split is excluded from this experiment. Independent review remains pending. Restore the last approved version by discarding the candidate. Any change to admission policy requires a separate reviewed commit and fresh independent testing.
 
 ## Aggregate review protocol
 
@@ -57,3 +57,7 @@ Independent and adversarial tasks cannot see other responses. Report and quality
 | St. Jude | Public release index only. Institutional statements require review. | Events |
 
 Four provider pages document pediatric care at the program level. A human-readable link and original service description were checked separately from registry membership. The automated HTML check does not validate referrals, current capacity, clinical quality or each location. Keep the provider-page filter separate from the wider directory.
+
+### Review disposition
+
+An independent AI code review reproduced the first proposal and blocked promotion. The mixed-age search already selected the trigger phrase. All eight additional flags came from that stratum, and one validation item was correspondence. This is a circular evaluation for that trigger. The first result is preserved for audit. [Revision two](review-proposal-v2.json) adds exclusions for correspondence, non-oncology titles, word fragments and corrections. The tests now check the identifiers sent to each child process and the release files before and after. Six additional development records and one validation record were flagged. This remains a manual-review experiment. Neither version is authorized for rollout. A new, independently labeled stream sampled without the trigger is necessary. No candidate was evaluated on the test split.

@@ -36,7 +36,23 @@ class TestEvaluation(unittest.TestCase):
 
     def test_proposal_does_not_touch_final_test_or_change_policy(self):
         from proposal import draft,compare_predictions
-        result=draft()
+        from unittest.mock import patch
+        import subprocess
+        import hashlib
+        protected=[ROOT/'scripts/publication.cjs',ROOT/'research/core.js',ROOT/'data/oncology/latest.json',*sorted((ROOT/'feeds').glob('*.xml'))]
+        def digests():return [hashlib.sha256(p.read_bytes()).digest() for p in protected]
+        before=digests()
+        reference=locked('reference-v1.json')['rows']
+        test_ids={x['pmid'] for x in reference if x['split']=='test'}
+        actual=subprocess.run
+        def isolated(*args,**kw):
+            self.assertTrue(test_ids.isdisjoint(json.loads(kw['input'])))
+            self.assertNotEqual(Path(kw['cwd']).resolve(),ROOT)
+            return actual(*args,**kw)
+        with patch('proposal.subprocess.run',side_effect=isolated) as runner:
+            result=draft()
+            self.assertEqual(runner.call_count,2)
+        self.assertEqual(before,digests())
         self.assertEqual(set(result['scores']),{'development','validation'})
         self.assertEqual(result['changesToPublication'],0)
         self.assertEqual(result['state'],'independent-review-required')

@@ -27,7 +27,7 @@ See the [locked evaluation, source limits and bounded role protocol](EVALUATION.
 | V08 | Challenges and corrections | Partial | Field-bound downloadable challenge form and versioned history checks. Authenticated submission, triage, discussion and public resolution remain offline. |
 | A01 | Agent jobs and state | Partial | Reproducible task IDs, SQLite reservations, local task history, invalidation and retry tests. Single-installation scope. No persistent hosted worker. |
 | A02 | Spend and performance | Partial | Call ceilings, pre-dispatch reservations, timeout, suspension and outcome metrics. Real costs, provider-side quotas and quality monitoring unverified. |
-| A03 | Controlled upgrades | Partial | Version-bound review, branch checks, manual rollback procedure. One template-based triage proposal evaluated in isolation. Model validation, independent approval and rollout remain open. |
+| A03 | Controlled upgrades | Partial | Version-bound review, branch checks, manual rollback procedure. One template-based triage proposal evaluated in isolation. AI review blocked promotion due to circular sampling. Model validation, independent approval and rollout remain open. |
 | A04 | Research methods | Planned | Knowledge graph, replication history, consensus, lineage, cross-disciplinary analysis, hypothesis tracking, evidence replay and prediction require further validation. |
 | S01 | Application safety | Partial | Static surface, CSP, fixed retrieval and adapter origins, typed fields, safe DOM rendering and CSV escaping. No independent penetration test or approval for collaboration. |
 

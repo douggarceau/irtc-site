@@ -10,12 +10,21 @@ import tempfile
 from evaluate import locked,scope,metrics
 
 PATTERNS=('pediatric and adult','paediatric and adult','adults and children','children and adults')
-TEMPLATE='''def flag(title, notices):
-    return not notices and any(token in title.casefold() for token in {phrases!r})
+TEMPLATE=r'''import re
+def flag(title, notices):
+    if notices or re.search(r"\b(corrigendum|correction|erratum|retraction|reply|letter|comment|correspondence|withdrawn|retracted)\b",title,re.I):
+        return False
+    if not re.search(r"\b(cancers?|oncology|leuk[ae]+mia|gliomas?|sarcomas?|lymphomas?|tumou?rs?)\b",title,re.I):
+        return False
+    return any(re.search(r"\b"+re.escape(token)+r"\b",title.casefold()) for token in {phrases!r})
 '''
 TEST='''assert flag({example!r}, [])
 assert not flag({example!r}, ["source notice"])
 assert not flag("adult study", [])
+assert not flag("pediatric and adult dentistry", [])
+assert not flag("pediatric and adulthood cancer", [])
+assert not flag("Correction to pediatric and adult tumors", [])
+assert not flag("Reply to a letter on pediatric and adult tumors", [])
 '''
 
 def compare_predictions(labels,submitted):
@@ -30,7 +39,7 @@ def draft():
     phrases=tuple(p for p in PATTERNS if sum(p in x['title'].casefold() for x in failures)>=2)
     if not phrases:raise ValueError('No supported proposal')
     candidate=TEMPLATE.format(phrases=phrases)
-    checks=TEST.format(example=phrases[0]+' evidence review')
+    checks=TEST.format(example=phrases[0]+' cancer evidence review')
     code=candidate+checks+'''
 import json,sys
 inputs=json.load(sys.stdin)
