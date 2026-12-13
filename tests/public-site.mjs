@@ -146,6 +146,7 @@ async function updates(run,oldKey) {
   const upgrade=original.replace(/const VERSION = '[a-f0-9]+';/,"const VERSION = 'upgrade-probe';");
   assert.notEqual(upgrade,original);
   const before=await run('performance.timeOrigin');
+  const index='public/enclave/index.html',html=readFileSync(index,'utf8');
   const check="document.getElementById('checkApp').click()";
   try {
     // Make a broken release, then a valid release, on the ephemeral HTTP server only.
@@ -160,12 +161,15 @@ async function updates(run,oldKey) {
     await until(run,"caches.keys().then(k=>k.length===1 && k[0].endsWith('upgrade-probe'))",'cache rotation');
     assert.equal(await run("document.querySelector('#topicLinks').children.length"),2);
     console.log('PASS interrupted update recovery, automatic upgrade, cache rotation and saved records');
+    const upgraded=await run('performance.timeOrigin');
+    writeFileSync(index,html.replace('<script src="install.js" defer></script>',''));
     writeFileSync(path,readFileSync('scripts/retire_enclave.js'));
     await run("dispatchEvent(new Event('online'))");
     await until(run,"navigator.serviceWorker.getRegistration().then(r=>!r)",'rollback');
+    await until(run,"performance.timeOrigin!=="+upgraded+" && document.querySelector('#nSaved')?.textContent==='2' && !!document.querySelector('#entries article')",'return to previous website');
     assert.deepEqual(await run('caches.keys()'),[]);
     console.log('PASS rollback to worker-free website');
-  } finally {writeFileSync(path,original);}
+  } finally {writeFileSync(path,original);writeFileSync(index,html);}
 }
 async function desktopInstall() {
   const {targetId}=await send('Target.createTarget',{url:base});
@@ -200,7 +204,7 @@ try{
     await c('Page.enable');await c('Runtime.enable');
     await c('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<780});
     await c('Emulation.setUserAgentOverride',{platform,userAgent:'Mozilla/5.0 ('+identity+') AppleWebKit/537.36 Chrome/138.0 Safari/537.36'});
-    if(width<780 || tablet)await c('Emulation.setTouchEmulationEnabled',{enabled:true});
+    if(width<780 || tablet)await c('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
     async function open(url){
       const nav=await c('Page.navigate',{url});
       assert(!nav.errorText,nav.errorText);
