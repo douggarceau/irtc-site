@@ -45,6 +45,54 @@ function send(method,params={},sessionId){
   });
 }
 
+async function evidenceChecks(){
+  const id=k=>document.getElementById(k),q=s=>document.querySelector(s);
+  const check=(value,label)=>{if(!value)throw Error(label+' at '+innerWidth);};
+  const change=(key,value)=>{id(key).value=value;id(key).dispatchEvent(new Event('input',{bubbles:true}));};
+  check(document.querySelectorAll('[id]').length===new Set([...document.querySelectorAll('[id]')].map(n=>n.id)).size,'Duplicate controls');
+  check(Number(q('#notesLens b').textContent)===24,'Source-bound notes');
+  id('atrtFocus').click();
+  check(id('heading').textContent==='AT/RT' && id('entries').children.length===7,'AT/RT publications');
+  check(id('entries').textContent.includes('Diagnostic mimic'),'Mimic flag');
+  id('comparePapers').click();
+  check(!id('paperPanel').hidden && id('paperPanel').textContent.includes('2 and 4 years') &&
+    q('#paperPanel a').href.startsWith('https://pubmed.ncbi.nlm.nih.gov/'),'Compare report');
+  check(id('paperPanel').scrollWidth<=id('paperPanel').clientWidth+1,'Comparison overflow');
+  check(document.documentElement.scrollWidth<=innerWidth+1,'Overview overflow');
+  const original=URL.createObjectURL;
+  let file;
+  URL.createObjectURL=blob=>{file=blob;return original.call(URL,blob);};
+  const download=new Promise(resolve=>{
+    const onClick=event=>{
+      if(!event.target.download)return;
+      event.preventDefault();document.removeEventListener('click',onClick);
+      file.text().then(resolve);
+    };
+    document.addEventListener('click',onClick);
+  });
+  q('#paperPanel .comparisonBody button').click();
+  const csv=await download;URL.createObjectURL=original;
+  check(csv.includes('42453193') && csv.includes('43058536') && csv.includes('Limitations'),'Study export');
+  change('marker','SMARCB1');
+  check(id('entries').children.length===1 && id('entries').textContent.includes('42196881'),'Molecular filter');
+  change('marker','');change('studyType','mimic');
+  check(id('entries').children.length===1 && id('entries').textContent.includes('42819555'),'Mimic filter');
+  id('reset').click();change('query','43058536 OR 42453193');
+  check(id('entries').children.length===2,'PMID query');
+  check(!id('databaseLinks').textContent.includes('43058536') && !q('#databaseLinks a').href.includes('43058536'),'Local query only');
+  for(const b of document.querySelectorAll('#entries .recordfoot > button'))b.click();
+  id('briefTab').click();
+  check(!id('savedPapers').hidden && id('savedPapers').textContent.includes('2 and 4 years'),'Saved comparison');
+  id('clear').click();id('clear').click();id('back').click();id('reset').click();
+  id('saveBaseline').click();check(!id('forgetBaseline').hidden && id('changesOnly').disabled,'Remember current snapshot');
+  id('forgetBaseline').click();check(id('changesOnly').hidden,'Remove baseline');
+  id('notesLens').click();check(q('#entries .studyNote')?.open,'Reading notes');
+  id('postedLens').click();check(q('#entries .resultsLink')?.href.endsWith('?tab=results'),'Trial results');
+  id('reset').click();id('atrtFocus').click();id('comparePapers').click();
+  id('paperPanel').scrollIntoView({block:'start'});
+  return 'PASS evidence search, study comparisons, recovery and exports';
+}
+
 async function checkSite(){
   const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
   function check(ok,msg){if(!ok)throw Error(msg+' at '+innerWidth);}
@@ -147,7 +195,7 @@ async function checkApp(platform) {
   const keys=(await caches.keys()).filter(k=>k.startsWith('enclave-public-v1-'));
   check(keys.length===1,'Only one public release');
   const urls=(await (await caches.open(keys[0])).keys()).map(request=>request.url);
-  check(urls.length===22 && urls.every(u=>u.startsWith(location.origin+'/enclave/') && !u.includes('?')),'Offline files');
+  check(urls.length===24 && urls.some(u=>u.endsWith('/abstracts.json')) && urls.some(u=>u.endsWith('/evidence.js')) && urls.every(u=>u.startsWith(location.origin+'/enclave/') && !u.includes('?')),'Offline files');
   check(urls.some(u=>u.endsWith('/data/oncology/latest.json')),'Public index missing');
   return keys[0];
 }
@@ -269,6 +317,9 @@ try{
     assert.equal(JSON.parse(manifest.data).start_url,'/enclave/');
     const screen=await c('Page.captureScreenshot',{format:'png'});
     writeFileSync(join(dir,width+'.png'),Buffer.from(screen.data,'base64'));
+    console.log(await run('('+evidenceChecks.toString()+')()'),width);
+    if([1440,390,320].includes(width))writeFileSync(join(dir,'studies-'+width+'.png'),Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await run("document.getElementById('reset').click()");
     const result=await run('('+checkSite.toString()+')()');
     assert.equal(result.width,width);
     const key=await run('('+checkApp.toString()+')('+JSON.stringify(device)+')');

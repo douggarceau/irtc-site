@@ -2,7 +2,7 @@ name: Public website acceptance
 on:
   push:
     branches: [enclave-next]
-    paths: ['.github/workflows/public-site.yml','scripts/public_site.py','tests/site_links.py','tests/public-site.mjs','tests/serve_public.py','research/live-check.json','research/*.js','research/*.html','research/*.css','research/icons/*','research/*.webmanifest','scripts/retire_enclave.js']
+    paths: ['.github/workflows/public-site.yml','scripts/public_site.py','tests/site_links.py','tests/public-site.mjs','tests/serve_public.py','research/live-check.json','research/abstracts.json','scripts/study_notes.py','research/*.js','research/*.html','research/*.css','research/icons/*','research/*.webmanifest','scripts/retire_enclave.js']
 permissions:
   contents: read
 jobs:

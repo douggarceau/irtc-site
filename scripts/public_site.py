@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from study_notes import public_notes
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as XML
 
@@ -93,7 +94,8 @@ def build(dest):
     js=js.replace('Public staging only.','Public research index.').replace(' Archived previews stay fixed.','')
     require('../' not in js,'Unexpected parent path')
     write('app.js',js)
-    for f in ('core.js','research.css','history.json'):
+    write('abstracts.json',json.dumps(public_notes(data),ensure_ascii=False,sort_keys=True))
+    for f in ('core.js','evidence.js','research.css','history.json'):
         write(f,(PAGE/f).read_bytes())
     # Keep intermittent or inaccessible portals in the source audit only.
     catalogue=read(PAGE/'catalogue.json')
@@ -117,7 +119,7 @@ def build(dest):
     for f in assets:
         write(f,(PAGE/f).read_bytes())
     # An explicit offline allowlist. No directory scanning or runtime URL additions.
-    offline=assets+['index.html','app.js','core.js','research.css','history.json','catalogue.json',
+    offline=assets+['abstracts.json','evidence.js','index.html','app.js','core.js','research.css','history.json','catalogue.json',
                     'references.json','evaluation.json','data/oncology/latest.json',
                     'data/oncology/topics.json','data/oncology/centers.json']
     offline+=['fonts/'+f for f in FONTS if f.endswith('.ttf')]

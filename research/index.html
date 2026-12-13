@@ -9,6 +9,7 @@
   <title>Enclave | Pediatric Oncology</title>
   <link rel="stylesheet" href="research.css">
   <script src="core.js" defer></script>
+  <script src="evidence.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -67,8 +68,36 @@
         <select id="phase" aria-label="Trial phase"><option value="">Any phase</option></select>
         <select id="country" aria-label="Trial country"><option value="">All trial countries</option></select>
       </div>
+      <section id="overview" aria-label="Evidence overview">
+        <div class="overviewTop">
+          <span class="eyebrow" id="overviewLabel">Evidence overview</span>
+          <div><button id="atrtFocus">AT/RT studies</button><button id="comparePapers">Compare papers</button></div>
+        </div>
+        <div class="lenses" aria-label="Focus the current results" role="group">
+          <button data-lens="recent" id="recentLens"><b>0</b>Last 30 days</button>
+          <button data-lens="notes" id="notesLens"><b>0</b>Study notes</button>
+          <button data-lens="recruit" id="recruitLens"><b>0</b>Recruiting</button>
+          <button data-lens="posted" id="postedLens"><b>0</b>Trial results</button>
+        </div>
+        <p id="lensInfo" class="small" hidden></p>
+        <div class="studyFilters">
+          <select id="studyType" aria-label="Study design or record type"><option value="">All study types</option></select>
+          <select id="marker" aria-label="Molecular term mentioned"><option value="">Molecular terms</option></select>
+        </div>
+        <details id="scopeDetails">
+          <summary>Coverage, original databases &amp; changes</summary>
+          <p class="small">Use quotes for a phrase, uppercase OR for alternatives, or a minus sign to exclude a word. Example &nbsp; <strong>&quot;spinal&quot; OR medulloblastoma -mouse</strong></p>
+          <p class="small" id="scopeSummary"></p>
+          <div id="databaseLinks"></div>
+          <p class="small">These links open a broader topic search. Your typed terms stay on this device. Molecular terms reflect mentions in titles, listed conditions or selected abstracts. A mention does not confirm a patient’s subtype or trial eligibility.</p>
+          <p class="small" id="baselineInfo" role="status"></p>
+          <div class="baselineActions"><button id="saveBaseline">Remember this index</button><button id="changesOnly" data-lens="changed" hidden>Show changes</button><button id="forgetBaseline" hidden>Forget index</button></div>
+        </details>
+      </section>
+      <section id="paperPanel" class="paperPanel" tabindex="-1" aria-label="Compare selected publications" hidden></section>
       <div class="resultline">
         <span id="total" role="status"></span>
+        <button id="exportEvidence">Export results</button>
         <button id="follow">Follow this feed</button><button id="reset">Reset filters</button>
       </div>
       <div id="entries"></div>
@@ -135,12 +164,17 @@
       <p id="compareNote" class="small"></p>
       <div class="table" role="region" aria-label="Saved registry records" tabindex="0"><table id="comparison"></table></div>
     </section>
+    <section id="savedPapers" class="paperPanel" aria-label="Saved paper comparison" hidden></section>
     <div id="briefEntries"></div>
   </section>
   <section id="methods" class="subpage" hidden>
     <div class="heading"><h2>How Enclave works</h2><button id="return" class="outline">Back to feed</button></div>
     <p>Enclave is an independent AI-assisted research platform. It is neither physician-operated nor clinically validated for decision support. This preview uses rules to check original source records. Language model review is disabled. Headlines come from the named sources. Clinical findings have not been independently verified.</p>
     <div class="metrics" id="metrics"></div>
+    <h3>How to read a study note</h3>
+    <p id="noteMethod"></p>
+    <p>Each note separates the published population and outcome from an interpretation limit. Figures reflect the cited abstract. Check the full paper for methods, exclusions and follow-up. Missing notes mean the information has not been extracted. A diagnostic mimic can be relevant to a topic even when the diagnosis was excluded.</p>
+    <p>Study filters use selected abstract checks, PubMed publication types and explicit case-report titles. Other journal articles can include studies without detailed indexing. Topic labels and molecular mentions support discovery. Verify subtype, eligibility and results at the original source.</p>
     <h3>Sources and dates</h3>
     <p id="methodDate"></p>
     <div class="table"><table><thead><tr><th>Source</th><th>Retrieved / requested</th><th>Check completed (UTC)</th><th>Visible</th><th>State</th></tr></thead><tbody id="sourceTable"></tbody></table></div>

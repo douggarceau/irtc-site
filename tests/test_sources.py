@@ -67,7 +67,7 @@ class Evidence(unittest.TestCase):
         for file in files:
             self.assertTrue(all(link.text in allowed for link in ET.parse(file).findall('channel/item/link')))
         payload=json.loads(preview().split('<script id="snapshotData" type="application/json">')[1].split('</script>')[0])
-        self.assertEqual(set(payload),{'latest','centers','topics','history','catalogue','references','evaluation'})
+        self.assertEqual(set(payload),{'latest','centers','topics','history','catalogue','references','evaluation','abstracts'})
         self.assertEqual(payload['latest'],d)
 
     def test_public_entry(self):

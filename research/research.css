@@ -223,3 +223,67 @@ footer{padding-block:25px;border-top:1px solid var(--line);flex-wrap:wrap}
 #refList{list-style:none;padding:0;margin:12px 0}
 #refList a,.facility a{overflow-wrap:anywhere}
 .detail select{max-width:100%;display:block;margin:12px 0 6px}
+
+/* Research filters and comparisons inherit the site's nautical palette. */
+#overview,.paperPanel{margin:15px 0;border:1px solid #3c5f85;border-radius:8px;background:linear-gradient(105deg,#112f52,#0e233e);padding:14px 16px}
+#overview{border-top:2px solid #87accd}
+.overviewTop,.overviewTop>div,.baselineActions,#databaseLinks{display:flex;align-items:center;gap:6px 15px;flex-wrap:wrap}
+.overviewTop{justify-content:space-between}
+.overviewTop .eyebrow,.paperPanel h3{color:var(--cream)}
+.overviewTop button,.baselineActions button,#databaseLinks a{font:600 13px/1.45 var(--lb);min-height:30px;display:inline-flex;align-items:center}
+.lenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:9px 0 13px;border:1px solid #476786;border-radius:5px;overflow:hidden}
+.lenses button{padding:8px 4px 10px;font-size:12.5px;line-height:1.25;color:#cce5fa;background:#102440;display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid #365375}
+.lenses button:last-child{border:0}
+.lenses button:disabled{color:#a3b2c6;cursor:default}
+.lenses button b{font:700 25px/1.15 var(--tx);color:var(--cream);font-variant-numeric:tabular-nums}
+.lenses button:hover:enabled,.lenses button[aria-pressed=true],.baselineActions button[aria-pressed=true]{background:#1d4976;box-shadow:inset 0 -3px #e3cf9a;color:white}
+.lenses button:focus-visible{outline-offset:-4px}
+.studyFilters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.studyFilters select{font-size:13px;min-height:40px}
+#lensInfo{margin-bottom:12px}
+#scopeDetails{margin-top:11px}
+#scopeDetails summary,.studyNote summary{font:600 13px/1.55 var(--lb);color:var(--sky)}
+#scopeDetails p{margin:9px 0}
+#scopeDetails p,#lensInfo,.studyNote p.small,.paperPanel p.small{color:#c3d4e8}
+#baselineInfo{border-top:1px solid var(--line);padding-top:10px}
+.studyNote{border-left:3px solid #97b5d0;padding:9px 12px;margin:14px 0 5px;background:#0a1c3390}
+.studyNote summary{color:var(--cream)}
+.studyNote p{margin:10px 0 0;font:400 16px/1.55 var(--tx)}
+.studyNote p.small{font:500 12px/1.5 var(--lb)}
+.studyNote strong{font:650 13px var(--lb);display:block;color:#bbdcf6;margin-bottom:4px}
+.markerLine,.changeLine,.resultsLink{display:block;font:550 13px/1.5 var(--lb);margin:4px 0 8px;color:#bbdcf6}
+.changeLine{color:var(--cream)}
+.resultsLink{color:var(--sky)}
+.paperPanel .small{margin:8px 0 14px}
+.paperPanel .caution{border-left:3px solid #dbc398;padding:7px 12px;margin:14px 0;font:500 14px/1.6 var(--lb);color:var(--cream);background:#0e2038}
+.paperGrid{margin:0 0 15px;overflow-wrap:anywhere}
+.pairedRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;border-bottom:1px solid var(--line);padding:10px 0}
+.pairedRow h4{grid-column:1/-1;font:700 12px/1.5 var(--lb);color:#bedcf2;letter-spacing:.09em;text-transform:uppercase}
+.pairedRow p{margin:6px 0;font:400 16px/1.5 var(--tx)}
+.pairedRow p+p{border-left:1px solid var(--line);padding-left:12px}
+.pairNumber{font:700 13px var(--lb);color:var(--cream)}
+@media screen and (max-width:780px){
+  #overview,.paperPanel{padding:11px}
+  #overview .overviewTop>div{justify-content:space-between}
+  .overviewTop button,.baselineActions button,#databaseLinks a{min-height:37px}
+  .lenses button{font-size:12px;overflow-wrap:anywhere}
+  .lenses button b{font-size:21px}
+  .studyFilters select{min-height:44px;font-size:16px}
+  #scopeDetails summary,.studyNote summary{min-height:32px}
+}
+@media screen and (max-width:510px){
+  .studyFilters,.pairedRow{grid-template-columns:minmax(0,1fr)}
+  .pairedRow p+p{padding:8px 0 0;border:0;border-top:1px dashed #49749c}
+  .lenses{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lenses button{flex-direction:row;justify-content:center;gap:7px;min-height:48px;font-size:12px;line-height:1.25}
+  .lenses button:nth-child(2){border:0}
+  .lenses button:nth-child(n+3){border-top:1px solid #365375}
+  .lenses button b{font-size:18px}
+  .overviewTop>div{width:100%}
+}
+@media print{
+  #overview,.paperPanel select,.paperPanel .studyFilters{display:none}
+  .pairedRow{break-inside:avoid}
+  .paperPanel{border:none;padding:0}
+  .paperPanel .printurl{display:block;overflow-wrap:anywhere}
+}
