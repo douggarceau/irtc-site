@@ -53,21 +53,23 @@ def trial(folder):
     options = {
         'fault':['unhandled record type','repeated journal item','unavailable source'],
         'repair':['add separate branch','replace original branch','drop all new records'],
-        'condition':['if node.tag == "'+t+'":' for t in TAGS],
-        'expression':['return node.findtext("'+s+'")' for s in PATHS],
+        'missing_record_tag': ['PubmedBookArticle','BookDocument','PubmedArticle'],
+        'missing_pmid_path':['BookDocument/PMID','MedlineCitation/PMID','PubmedBookData/PMID'],
         'test_tag': TAGS,
         'test_path':PATHS
     }
     failure=ET.tostring(originals.find('PubmedBookArticle'),encoding='unicode')
     engineer=infer(db,'analysis',[
-        dict(role='system',content='Python maintainer. Generate a regression fix. Select the exact condition and expression needed for the missing XML record and its test.'),
+        dict(role='system',content='Python maintainer. Generate a regression fix. Output a repair and the literal first XML tag and relative child/PMID path. Repeat the two values in test_tag and test_path to exercise the same missed case.'),
         dict(role='user',content=BASE+'\nInput with a missing PMID: '+failure+
              '\nActual result None, expected 30571036. Preserve the journal branch. '+PURPOSE)],options)
     event(db,'engineer','received constrained source lines and regression test fields')
     if engineer['repair']!='add separate branch':
         proposed=BASE
     else:
-        proposed=BASE.replace('    return None','    '+engineer['condition']+'\n        '+engineer['expression']+'\n    return None')
+        condition='if node.tag == "'+engineer['missing_record_tag']+'":'
+        expression='return node.findtext("'+engineer['missing_pmid_path']+'")'
+        proposed=BASE.replace('    return None','    '+condition+'\n        '+expression+'\n    return None')
     tag=engineer['test_tag']
     path=engineer['test_path'].split('/')[0]
     tests=f'''from xml.etree import ElementTree as ET
@@ -118,5 +120,5 @@ if __name__=='__main__':
     else:
         try:trial(Path('/records'))
         except Exception as exc:
-            Path('/records/errors.log').write_text(type(exc).__name__+' '+str([s.lineno for s in traceback.extract_tb(exc.__traceback__)]))
+            Path('/records/errors.log').write_text(type(exc).__name__+' '+str(getattr(exc,'code',''))+' '+str([s.lineno for s in traceback.extract_tb(exc.__traceback__)]))
             sys.exit(1)
