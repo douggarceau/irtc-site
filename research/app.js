@@ -114,11 +114,9 @@
   }
   function overview(rows){
     const p=$('paperPanel');p.hidden=true;
-    const totals={};
     for(const b of document.querySelectorAll('[data-lens]')){
       const key=b.dataset.lens;
       const n=rows.filter(r=>eligible(r,key)).length;
-      totals[key]=n;
       if(key==='changed')b.textContent=count(n)+' changes';
       else b.querySelector('b').textContent=count(n);
       b.setAttribute('aria-pressed',String(key===lens));
@@ -168,15 +166,27 @@
       r.markers.join(' | '),r.note?.cohort||r.age,r.note?.endpoint,r.note?.observation,r.note?.limit||r.limit,
       r.note?.checked,r.status,r.results,report.updated,r.evidence])].map(row=>row.map(cell).join(',')).join('\r\n');
   }
-  function papers(panel,rows,savedOnly){
+  function openSharedPapers(){
+    if(bundle)return;
+    const ids=Evidence.comparisonIds(location.hash);
+    if(!ids)return;
+    const panel=$('paperPanel');
+    if(!ids.every(id=>list.some(r=>r.key==='pubs' && r.pmid===id))){
+      panel.replaceChildren(el('p','This comparison is unavailable in the current public index. Check the original publications.','small'));
+      panel.hidden=false;
+    }else papers(panel,list,false,ids);
+    panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});
+  }
+  function papers(panel,rows,savedOnly,requested){
     const candidates=rows.filter(r=>r.key==='pubs');
     panel.replaceChildren();panel.hidden=candidates.length<2;
     if(panel.hidden)return;
     const pair=candidates.filter(r=>r.note);
     const pool=[...pair,...candidates.filter(r=>!r.note)];
     const find=id=>pool.find(r=>r.pmid===id);
-    const matched=find('43058536')?.note&&find('42453193')?.note&&topic==='atrt';
-    let selected=matched?[find('43058536'),find('42453193')]:pool.slice(0,2);
+    const paired=[['43058536','42453193'],['42942484','41530397'],['42923178','41834439']]
+      .find(ids=>ids.every(id=>find(id)?.note));
+    const selected=requested?requested.map(find):paired?paired.map(find):pool.slice(0,2);
     const top=el('div',null,'overviewTop');
     top.append(el('h3',savedOnly?'Saved paper comparison':'Compare papers'));
     if(!savedOnly)top.append(button('Close',()=>{panel.hidden=true;$('comparePapers').focus();}));
@@ -213,7 +223,18 @@
       }
       const note=el('p',Evidence.compareCaution(selected),'caution');
       const printLinks=el('p',selected.map(r=>r.url).join(' · '),'printurl');
-      content.append(note,grid,printLinks,button('Download comparison CSV',()=>download('csv','text/csv;charset=utf-8','\ufeff'+evidenceCSV(selected)),'outline'));
+      const tools=el('div',null,'comparisonTools');
+      tools.append(button('Download comparison CSV',()=>download('csv','text/csv;charset=utf-8','\ufeff'+evidenceCSV(selected)),'outline'));
+      if(!bundle){
+        const share=el('a','Link to this comparison');
+        const common=selected[0].topics.filter(t=>selected[1].topics.includes(t));
+        const preferred=common.find(t=>report.topics.get(t)?.parent!==t)||common[0];
+        share.href='?'+(preferred?'topic='+encodeURIComponent(preferred)+'&':'')+'view=papers#compare='+selected.map(r=>r.pmid).join(',');
+        tools.append(share);
+      }
+      const question=el('p',null,'readingQuestion');
+      question.append(el('strong','Question for review'),Evidence.readingQuestion(selected));
+      content.append(note,grid,question,printLinks,tools);
     }
     panel.append(top,caption,pickers,content);
     render();
@@ -780,8 +801,9 @@
     compact.addEventListener('change',layout);
     matchMedia('(max-width: 1100px)').addEventListener('change',layout);
     layout();
-    addEventListener('popstate',()=>{restoreRoute();go('feed');});
+    addEventListener('popstate',()=>{restoreRoute();go('feed');openSharedPapers();});
     go('feed',false);
+    openSharedPapers();
     document.dispatchEvent(new CustomEvent('enclave-index',{detail:report}));
     try { directory(); }
     catch { $('siteWarning').hidden=false; $('facilityTotal').textContent='Directory unavailable'; $('moreSites').hidden=true; }

@@ -81,7 +81,7 @@
         </div>
         <p id="lensInfo" class="small" hidden></p>
         <div class="studyFilters">
-          <select id="studyType" aria-label="Study design or record type"><option value="">All study types</option></select>
+          <select id="studyType" aria-label="Study design or record type"><option value="">Study type</option></select>
           <select id="marker" aria-label="Molecular term mentioned"><option value="">Molecular terms</option></select>
         </div>
         <details id="scopeDetails">
@@ -105,7 +105,7 @@
     </section>
     <aside id="locations">
       <details class="panel" id="guide">
-        <summary>Reference library</summary>
+        <summary><span>Reference<span class="fullLabel"> library</span></span></summary>
         <div class="inside">
           <input id="refQuery" type="search" placeholder="Search NCI and other sources" aria-label="Search references">
           <p class="small" id="refCount" role="status"></p>
@@ -121,7 +121,7 @@
         <p class="small" role="status" id="peopleTotal"></p><ul id="peopleList"></ul><button class="wide" id="morePeople">More names</button></div>
       </details>
       <details class="panel" id="directory" open>
-        <summary>Worldwide facilities</summary>
+        <summary><span><span class="fullLabel">Worldwide </span>Facilities</span></summary>
         <div class="inside">
           <input id="facility" type="search" aria-label="Find a facility" placeholder="Hospital, city or network">
           <div class="filters">

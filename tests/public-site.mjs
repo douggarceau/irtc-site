@@ -57,6 +57,7 @@ async function evidenceChecks(){
   id('comparePapers').click();
   check(!id('paperPanel').hidden && id('paperPanel').textContent.includes('2 and 4 years') &&
     q('#paperPanel a').href.startsWith('https://pubmed.ncbi.nlm.nih.gov/'),'Compare report');
+  check(q('#paperPanel .comparisonTools a').href.endsWith('?topic=atrt&view=papers#compare=43058536,42453193') && q('#paperPanel .readingQuestion').textContent.includes('metastatic status'),'Study link and question');
   check(id('paperPanel').scrollWidth<=id('paperPanel').clientWidth+1,'Comparison overflow');
   check(document.documentElement.scrollWidth<=innerWidth+1,'Overview overflow');
   const original=URL.createObjectURL;
@@ -333,6 +334,9 @@ try{
     await c('Network.enable');
     const network=offline=>c('Network.emulateNetworkConditions',{offline,latency:0,downloadThroughput:-1,uploadThroughput:-1});
     await network(true);
+    await open(base+'?topic=atrt&view=papers#compare=43058536,42453193');
+    assert(await run("!document.querySelector('#paperPanel').hidden && document.querySelector('#paperPanel').textContent.includes('2 and 4 years') && document.querySelectorAll('#paperPanel .pairedRow').length===8"));
+    console.log('PASS linked comparison offline',width);
     await open(base+'?topic=brain&view=trials');
     assert(await run('!navigator.onLine && document.querySelector("#topicLinks").children.length===2 && document.querySelector("#connection").textContent.includes("Offline")'));
     await network(false);

@@ -20,7 +20,7 @@ test('abstract notes require source identity, fingerprint, DOI and no notice',()
   assert.equal(study.note(row,null,[]),null);
 });
 test('contrasts preserve incompatible endpoints, uncertain estimates and diagnostic mimics',()=>{
-  const pair=['42453193','43058536'].map(id=>release.items.find(r=>r.pmid===id));
+  const pair=['42453193','43058536'].map(id=>({pmid:id,note:notes[id]}));
   assert.match(study.compareCaution(pair),/2 and 4 years/);
   assert.match(study.compareCaution([{studyGroup:'mimic'}]),/separate/);
   assert.equal(study.classify(row,notes['42819555']),'mimic');
@@ -56,4 +56,11 @@ test('comparison uses only public record fields and shows no fabricated earlier 
   assert.deepEqual(study.changes(r,past,'2026-11-04'),[]);
   assert.deepEqual(study.changes({...r,status:'COMPLETED',sites:1},past,'2026-11-04'),['Status RECRUITING → COMPLETED','Sites 2 → 1']);
   assert.deepEqual(study.changes(row,past,'2026-11-04'),['Added to index']);
+});
+
+test('comparison links accept only distinct public identifiers',()=>{
+  assert.deepEqual(study.comparisonIds('#compare=43058536,42453193'),['43058536','42453193']);
+  for(const x of ['#compare=1,1','#compare=user,3','#compare=1,2&topic=x','#compare=1,2,3','#compare=,2'])
+    assert.equal(study.comparisonIds(x),null);
+  assert(!study.compareCaution([{pmid:'43058536'},{pmid:'42453193'}]).includes('2 and 4'));
 });

@@ -287,3 +287,30 @@ footer{padding-block:25px;border-top:1px solid var(--line);flex-wrap:wrap}
   .paperPanel{border:none;padding:0}
   .paperPanel .printurl{display:block;overflow-wrap:anywhere}
 }
+
+.comparisonTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:8px}
+.comparisonTools a{font:600 14px/1.5 var(--lb)}
+.readingQuestion{border-top:1px solid var(--line);padding:12px 0;font:500 15px/1.5 var(--lb)}
+.readingQuestion strong{display:block;margin-bottom:4px;color:var(--cream)}
+@media screen and (max-width:780px){
+  #workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:7px}
+  #workspace>aside{display:contents}
+  #workspace .panel{min-width:0}
+  #workspace .panel[open],#workspace .center{grid-column:1/-1}
+  #workspace .center{grid-row:auto;order:4;margin-top:11px}
+  #workspace .panel>summary{min-height:45px;padding:9px 11px;font-size:16px}
+  #workspace .panel>summary::after{font-size:18px}
+  .fullLabel{display:none}
+  .heading{gap:8px}
+  .heading h2{min-width:0}
+  #mobileBrain{margin-bottom:9px}
+  #overview{margin-top:10px}
+  #overview .overviewTop{gap:2px}
+  #overview .overviewTop>div{width:100%}
+  #overview .lenses{margin-top:4px}
+  .lenses button{min-height:43px}
+}
+@media screen and (max-width:360px){
+  #workspace .panel>summary{font-size:14px;padding-inline:8px}
+}
+@media print{.comparisonTools{display:none}}
