@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: public-index
+  group: public-index-cloud
   cancel-in-progress: false
 jobs:
   index:
@@ -17,17 +17,6 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Index public papers
-        run: |
-          /usr/bin/python3 -c "import cryptography"
-          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index"
-          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index" "$RUNNER_TEMP/catalogue.bin"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: catalogue
-          path: ${{ runner.temp }}/catalogue.bin
-          retention-days: 1
-          if-no-files-found: error
       - name: Check CPU runtime and public weights without inference
         run: |
           set -eu
@@ -36,4 +25,18 @@ jobs:
           trap 'docker rm -f weights >/dev/null' EXIT
           sleep 4
           docker exec weights ollama pull qwen2.5:1.5b 2>/dev/null
+          docker exec weights ollama pull granite3.3:2b 2>/dev/null
           docker exec weights ollama list
+      - name: Index public papers
+        if: ${{ !cancelled() }}
+        run: |
+          /usr/bin/python3 -c "import cryptography"
+          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index"
+          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index" "$RUNNER_TEMP/catalogue.bin"
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: catalogue
+          path: ${{ runner.temp }}/catalogue.bin
+          retention-days: 1
+          if-no-files-found: error

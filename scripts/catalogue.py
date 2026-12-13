@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent
 NCBI = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/'
 EUROPE = 'https://www.ebi.ac.uk/europepmc/webservices/rest/'
 BIOC = 'https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/'
+CLOUD = 'https://pmc-oa-opendata.s3.amazonaws.com/'
 SEEDS = ('31883020', '33737307', '32105509', '41008919', '40121526')
 TOPIC = ('("atypical teratoid"[tiab] OR ATRT[tiab] OR "AT/RT"[tiab]) AND '
          '(subgroup*[tiab] OR TYR[tiab] OR methylation[tiab] OR ACNS0333[tiab]) AND '
@@ -36,17 +37,19 @@ def sha(data):
 
 def get(address, **params):
     if not (address in (NCBI+'esearch.fcgi', NCBI+'efetch.fcgi', EUROPE+'search') or
+            re.fullmatch(re.escape(CLOUD)+r'(PMC\d+\.1)/\1\.xml', address) or
             re.fullmatch(re.escape(EUROPE)+r'PMC\d+/fullTextXML', address) or
             re.fullmatch(re.escape(BIOC)+r'PMC\d+/unicode', address)):
         raise ValueError('Outside public catalogue')
     target = address + ('?'+url.urlencode(params) if params else '')
-    for attempt in range(3):
+    primary = address.startswith(NCBI)
+    for attempt in range(3 if primary else 1):
         time.sleep(.52 * (2**attempt))
         record = dict(at=now(), url=target)
         RECORDS.append(record)
         try:
             request = http.Request(target, headers={'User-Agent': 'Enclave-public-index/4.0'})
-            with http.build_opener(http.ProxyHandler({}), NoRedirect).open(request, timeout=18) as response:
+            with http.build_opener(http.ProxyHandler({}), NoRedirect).open(request, timeout=18 if primary else 7) as response:
                 data = response.read(15000001)
                 if len(data)>15000000 or b'<!ENTITY' in data:
                     raise ValueError('Invalid document')
@@ -54,7 +57,7 @@ def get(address, **params):
                 return data
         except OSError as exc:
             record.update(error=getattr(exc, 'code', type(exc).__name__))
-            if attempt == 2 or record['error'] in (400, 401, 403, 404): raise
+            if not primary or attempt == 2 or record['error'] in (400, 401, 403, 404): raise
 
 
 def search(term, limit, order='relevance'):
@@ -86,7 +89,8 @@ def flat(node):
 
 
 def full_text(pmc, pmid):
-    for mode, endpoint in [('JATS', EUROPE+pmc+'/fullTextXML'), ('BioC', BIOC+pmc+'/unicode')]:
+    if not re.fullmatch(r'PMC\d+',pmc): raise ValueError('Invalid PMC ID')
+    for mode, endpoint in [('JATS', CLOUD+pmc+'.1/'+pmc+'.1.xml'), ('JATS', EUROPE+pmc+'/fullTextXML'), ('BioC', BIOC+pmc+'/unicode')]:
         try:
             root = ET.fromstring(get(endpoint))
             if mode=='JATS':
