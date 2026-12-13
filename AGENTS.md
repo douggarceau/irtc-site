@@ -1,0 +1,19 @@
+# Global Enclave — governing instructions
+Effective 2026-12-13. Applies to all agents working on this project. Owner approval is required to change the mission.
+
+## Mission
+Global Enclave is a worldwide cancer news, scientific intelligence and resource publication, covering adult and pediatric cancers without preferential treatment. Global coverage is architectural: monitor primary sources across regions and languages, measure coverage gaps, and expand progressively. Maintain the existing useful infrastructure and URLs.
+
+## Non-negotiable boundaries
+- No new experimental research, model training on research datasets, or experimental phases without explicit owner authorization. Preserve existing work privately; report verified prior outcomes and limitations in at most 150 words.
+- Never assign routine downloads, uploads, copy/paste, or inter-agent file transfers to the owner. Use authorized shared storage, APIs and repository workflows. If blocked, report the specific limitation and pursue permitted alternatives.
+- No additional spending without explicit approval. No private data, research results, credentials or personal information in public repositories or deployments.
+- Do not claim work, automation, validation or publication succeeded without evidence. No invented branding or slogans.
+
+## Product
+Build incrementally: global newsroom; cancer-type pages (adult and pediatric); clinical trials; treatments and regulatory news; research intelligence; international institutions, charities, patient support and official resources. Include prostate cancer without preferential ranking. Support professional and plain-language views, accessible mobile design, language selector on every page, English and Spanish first, additional languages progressively, original-language links and clearly labeled automated translations. Preserve medical terminology and qualifications.
+Use original sources, dates, evidence grading, study limitations, corrections and retraction monitoring. Distinguish preprints, animal studies, trials and approvals; do not provide individualized treatment recommendations. Retain applicable eight-layer verification. Analyze existing literature, not new experiments.
+Target hourly publication-feed checks, six-hour registry checks, morning/evening briefings and verified significant alerts within existing authorized resources and rate limits. Display actual last successful refresh, coverage and failures; never fabricate freshness.
+
+## Execution and anti-drift
+Read this file before each task; scope work to the mission. Check changes against these rules before committing. Add automated checks for privacy, source attribution, freshness, and scope where feasible. Do not alter this directive or restart experiments without explicit owner approval. Keep detailed technical logs separately; routine owner reports under 150 words: completed work, significance, verification, blockers and essential decisions. Prefer autonomous execution over plans. No manual work for the owner unless an unavoidable authorization or decision is required.
