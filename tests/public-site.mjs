@@ -14,7 +14,9 @@ const base=live?'https://douggarceau.com/enclave/':'http://127.0.0.1:8132/enclav
 const dir=live?'live':'candidate';
 mkdirSync(dir,{recursive:true});
 const profile=mkdtempSync(join(tmpdir(),'public-browser-'));
-const chrome=spawn('google-chrome',['--headless','--disable-gpu','--disable-background-networking',
+const binary=process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':
+  process.platform==='win32'?join(process.env.ProgramFiles,'Google','Chrome','Application','chrome.exe'):'google-chrome';
+const chrome=spawn(binary,['--headless','--disable-gpu','--disable-background-networking',
   '--no-first-run','--hide-scrollbars','--user-data-dir='+profile,'--remote-debugging-pipe'],
   {stdio:['ignore','ignore','inherit','pipe','pipe']});
 const pending=new Map(), decoder=new StringDecoder('utf8'),errors=[];
@@ -182,12 +184,20 @@ async function desktopInstall() {
   const app={manifestId:base};
   await send('PWA.install',{...app,installUrlOrBundleUrl:base});
   try {
-    const launched=await send('PWA.launch',app);
-    const view=await send('Target.attachToTarget',{targetId:launched.targetId,flatten:true});
+    await send('PWA.launch',app);
+    // Chrome can return a tab target. Runtime commands belong to the page inside it.
+    let appPage;
+    for(let i=0;i<50 && !appPage;i++) {
+      await wait(160);
+      const {targetInfos}=await send('Target.getTargets',{filter:[{type:'page'}]});
+      appPage=targetInfos.find(t=>t.type==='page' && t.targetId!==targetId && t.url===base);
+    }
+    assert(appPage,'App window missing on '+process.platform);
+    const view=await send('Target.attachToTarget',{targetId:appPage.targetId,flatten:true});
     await until(async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true},view.sessionId)).result.value,
       'matchMedia("(display-mode: standalone)").matches && document.getElementById("installLabel")?.textContent==="App settings" && !!document.querySelector("#entries article")','standalone app');
-    console.log('PASS Chrome installed and launched in standalone mode',base);
-    await send('Target.closeTarget',{targetId:launched.targetId});
+    console.log('PASS Chrome installed and launched in standalone mode',process.platform,base);
+    await send('Target.closeTarget',{targetId:appPage.targetId});
   } finally {await send('PWA.uninstall',app);}
 }
 try{
