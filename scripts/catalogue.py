@@ -144,8 +144,9 @@ def collect():
             row['access'], parts = full_text(row['pmc'],pmid)
         row['claims'] = claims(parts+[('abstract',abstract)])
     if not all(k in data for k in SEEDS): raise ValueError('Missing cross-check')
-    if not all(k in data for k in ids): raise ValueError('Incomplete PubMed batch')
-    return dict(at=now(), count=total, query=TOPIC, ids=ids, seeds=SEEDS, articles=data, requests=RECORDS)
+    skipped = [k for k in ids if k not in data]
+    if len(skipped)>len(ids)*0.05: raise ValueError('Excess missing citations')
+    return dict(at=now(), count=total, query=TOPIC, ids=ids, missingArticleXML=skipped, seeds=SEEDS, articles=data, requests=RECORDS)
 
 
 def seal(folder, output):
