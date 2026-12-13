@@ -79,7 +79,7 @@ def rss(news,folder):
             ET.SubElement(it,'guid',isPermaLink='false').text=n['url']+('#'+n['date'] if n.get('nct') else '')
             ET.SubElement(it,'pubDate').text=format_datetime(dt.datetime.fromisoformat(n['date']).replace(tzinfo=dt.timezone.utc),usegmt=True)
             ET.SubElement(it,'description').text=html.escape(n['source']+' · '+n['population']+' · '+n['level']+' · '+n['limit'])
-        ET.ElementTree(rss).write(folder/(key+'.xml'),encoding='utf-8',xml_declaration=True)
+        (folder/(key+'.xml')).write_bytes(ET.tostring(rss,encoding='utf-8',xml_declaration=True))
     print(len(news),'unique items,',len(sections)+2,'RSS feeds;',Counter(v['kind'] for v in news))
 def build():
     import subprocess

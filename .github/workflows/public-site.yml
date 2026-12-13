@@ -20,12 +20,14 @@ jobs:
           pid=$!
           trap 'kill "$pid"' EXIT
           node tests/public-site.mjs
+          xvfb-run -a node tests/public-site.mjs --desktop
       - name: Check representative public sources
         run: python3 tests/site_links.py
       - name: Verify the published website
         if: contains(github.event.head_commit.message, '[live-check]')
         run: |
           node tests/public-site.mjs --live
+          xvfb-run -a node tests/public-site.mjs --live --desktop
           python3 tests/site_links.py --live
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -61,3 +63,4 @@ jobs:
           pid=$!
           trap 'kill "$pid"' EXIT
           node tests/public-site.mjs
+          node tests/public-site.mjs --desktop

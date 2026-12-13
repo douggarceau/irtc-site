@@ -16,7 +16,8 @@ mkdirSync(dir,{recursive:true});
 const profile=mkdtempSync(join(tmpdir(),'public-browser-'));
 const binary=process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':
   process.platform==='win32'?join(process.env.ProgramFiles,'Google','Chrome','Application','chrome.exe'):'google-chrome';
-const chrome=spawn(binary,['--headless','--disable-gpu','--disable-background-networking',
+const installOnly=process.argv.includes('--desktop');
+const chrome=spawn(binary,[...(installOnly?[]:['--headless']),'--disable-gpu','--disable-background-networking',
   '--no-first-run','--hide-scrollbars','--user-data-dir='+profile,'--remote-debugging-pipe'],
   {stdio:['ignore','ignore','inherit','pipe','pipe']});
 const pending=new Map(), decoder=new StringDecoder('utf8'),errors=[];
@@ -184,24 +185,28 @@ async function desktopInstall() {
   const app={manifestId:base};
   await send('PWA.install',{...app,installUrlOrBundleUrl:base});
   try {
+    const before=(await send('Target.getTargets')).targetInfos.map(t=>t.targetId);
     await send('PWA.launch',app);
     // Chrome can return a tab target. Runtime commands belong to the page inside it.
     let appPage;
     for(let i=0;i<50 && !appPage;i++) {
       await wait(160);
       const {targetInfos}=await send('Target.getTargets',{filter:[{type:'page'}]});
-      appPage=targetInfos.find(t=>t.type==='page' && t.targetId!==targetId && t.url===base);
+      appPage=targetInfos.find(t=>t.type==='page' && !before.includes(t.targetId) && t.url===base);
     }
     assert(appPage,'App window missing on '+process.platform);
     const view=await send('Target.attachToTarget',{targetId:appPage.targetId,flatten:true});
-    await until(async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true},view.sessionId)).result.value,
+    const inspect=async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true},view.sessionId)).result.value;
+    await until(inspect,'!!document.querySelector("#entries article")','installed index');
+    console.log('Installed window',await inspect('[matchMedia("(display-mode: standalone)").matches,document.getElementById("installLabel").textContent,location.pathname]'));
+    await until(inspect,
       'matchMedia("(display-mode: standalone)").matches && document.getElementById("installLabel")?.textContent==="App settings" && !!document.querySelector("#entries article")','standalone app');
     console.log('PASS Chrome installed and launched in standalone mode',process.platform,base);
     await send('Target.closeTarget',{targetId:appPage.targetId});
   } finally {await send('PWA.uninstall',app);}
 }
 try{
-  for(const [width,height,device,platform,identity,tablet] of profiles){
+  for(const [width,height,device,platform,identity,tablet] of (installOnly?[]:profiles)){
     const {browserContextId}=await send('Target.createBrowserContext');
     const {targetId}=await send('Target.createTarget',{url:'about:blank',browserContextId});
     const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
@@ -256,7 +261,7 @@ try{
     await send('Target.disposeBrowserContext',{browserContextId});
   }
   assert.deepEqual(errors,[]);
-  await desktopInstall();
+  if (installOnly) await desktopInstall();
 }finally{
   for(const p of pending.values())clearTimeout(p.timer);
   if(chrome.exitCode===null){const closed=once(chrome,'exit');chrome.kill();await closed;}

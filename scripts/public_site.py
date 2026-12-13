@@ -58,7 +58,7 @@ def build(dest):
         if isinstance(content,bytes):
             p.write_bytes(content)
         else:
-            p.write_text(content,encoding='utf-8')
+            p.write_bytes(content.encode('utf-8'))
     html=(PAGE/'index.html').read_text()
     html=html.replace('<meta name="robots" content="noindex,nofollow">',
         '<link rel="canonical" href="'+BASE+'">\n  <meta name="description" content="Search pediatric oncology research, clinical trials, publications and facilities by cancer type, with links to original sources.">')
