@@ -135,6 +135,7 @@ th{background:var(--panel)}
 #comparison th:first-child{min-width:125px}
 #comparison tbody th{color:var(--cream);font-size:13px}
 #message{color:var(--cream);margin:0 0 14px;font:500 14px/1.5 var(--lb)}
+#privacy{flex:0 0 100%;color:#9aafc8;font:italic 400 12px/1.55 var(--tx);text-align:center;overflow-wrap:anywhere}
 footer{padding-block:25px;border-top:1px solid var(--line);flex-wrap:wrap}
 .printurl{display:none}
 @media(max-width:1100px){

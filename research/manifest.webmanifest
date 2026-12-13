@@ -1,0 +1,22 @@
+{
+  "id": "/enclave/",
+  "name": "Enclave | Pediatric Oncology",
+  "short_name": "Enclave",
+  "description": "Browse public pediatric oncology studies, clinical trials, sources and facilities. Save articles and follow research categories.",
+  "lang": "en-US",
+  "categories": ["medical", "education", "reference"],
+  "scope": "/enclave/",
+  "start_url": "/enclave/",
+  "display": "standalone",
+  "background_color": "#0a1428",
+  "theme_color": "#102a4e",
+  "icons": [
+    {"src":"icons/enclave-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/enclave-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icons/enclave-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Neuro-oncology trials","url":"/enclave/?topic=brain&view=trials"},
+    {"name":"All clinical trials","url":"/enclave/?view=trials"}
+  ]
+}

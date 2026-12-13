@@ -2,7 +2,7 @@
 // Uses Chrome's local pipe. No debugging port, credentials, or outside test packages.
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
+import {readFileSync,mkdtempSync,rmSync,writeFileSync,mkdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as wait} from 'node:timers/promises';
@@ -102,8 +102,92 @@ async function checkSite(){
   size();id('return').click();id('briefTab').click();size();
   return {width:innerWidth,facilities,topics:topics.length-1,search:count,sizes,registry:url};
 }
+const profiles=[
+  [1440,1000,'windows','Win32','Windows NT 10.0; Win64; x64'],
+  [390,844,'ios','iPhone','iPhone; CPU iPhone OS 18_0 like Mac OS X'],
+  [320,730,'android','Linux armv8l','Linux; Android 14; Mobile'],
+  [820,1180,'ios','MacIntel','Macintosh; Intel Mac OS X 10_15_7',true],
+  [1280,900,'mac','MacIntel','Macintosh; Intel Mac OS X 14_6'],
+  [912,1280,'android','Linux armv8l','Linux; Android 14',true]
+];
+async function until(run,expression,label) {
+  for(let i=0;i<120;i++){
+    try {if(await run(expression))return;} catch(error) {if(i===119)throw error;}
+    await wait(200);
+  }
+  throw Error('Timeout waiting for '+label+' '+await run('document.querySelector("#offlineInfo")?.textContent'));
+}
+async function checkApp(platform) {
+  const id=k=>document.getElementById(k);
+  function check(ok,msg){if (!ok)throw Error(msg+' at '+innerWidth);}
+  check(isSecureContext && navigator.serviceWorker.controller.scriptURL===location.origin+'/enclave/sw.js','scope');
+  check(id('downloadApp').offsetWidth>120 && id('installLabel').textContent==='Download the App','Install action');
+  check(id('snapshot').dateTime && id('connection').textContent==='Offline ready','Release timestamp');
+  check(id('privacy').parentNode.tagName==='FOOTER' && getComputedStyle(id('privacy')).fontStyle==='italic','Footer');
+  id('appSettings').click();
+  check(id('appDialog').open && id('device').value===platform,'device detection '+platform+' got '+id('device').value);
+  check(id('steps').children.length>1 && id('appDialog').scrollWidth<=id('appDialog').clientWidth+1,'manual instructions');
+  check(!localStorage.getItem('enclave.public.alerts.v1'),'Notifications require opt-in');
+  id('closeApp').click();
+  for (const topic of ['brain','atrt']) {
+    id('addCategory').value=topic;
+    id('addCategory').dispatchEvent(new Event('change'));
+  }
+  check(id('myTopics').children.length===2,'Save category');
+  const keys=(await caches.keys()).filter(k=>k.startsWith('enclave-public-v1-'));
+  check(keys.length===1,'Only one public release');
+  const urls=(await (await caches.open(keys[0])).keys()).map(request=>request.url);
+  check(urls.length===22 && urls.every(u=>u.startsWith(location.origin+'/enclave/') && !u.includes('?')),'Offline files');
+  check(urls.some(u=>u.endsWith('/data/oncology/latest.json')),'Public index missing');
+  return keys[0];
+}
+async function updates(run,oldKey) {
+  const path='public/enclave/sw.js',original=readFileSync(path,'utf8');
+  const upgrade=original.replace(/const VERSION = '[a-f0-9]+';/,"const VERSION = 'upgrade-probe';");
+  assert.notEqual(upgrade,original);
+  const before=await run('performance.timeOrigin');
+  const check="document.getElementById('checkApp').click()";
+  try {
+    // Make a broken release, then a valid release, on the ephemeral HTTP server only.
+    writeFileSync(path,upgrade.replace('"index.html": "', '"index.html": "broken-'));
+    await run(check);
+    await until(run,"document.querySelector('#updateInfo')?.textContent.includes('interrupted')",'bad release rejection');
+    assert.equal(await run('performance.timeOrigin'),before);
+    assert.deepEqual(await run('caches.keys()'),[oldKey]);
+    writeFileSync(path,upgrade);
+    await run("dispatchEvent(new Event('online'))");
+    await until(run,"performance.timeOrigin!=="+before+" && document.querySelector('#connection')?.textContent==='Offline ready' && document.querySelector('#nSaved')?.textContent==='2'",'automatic upgrade');
+    await until(run,"caches.keys().then(k=>k.length===1 && k[0].endsWith('upgrade-probe'))",'cache rotation');
+    assert.equal(await run("document.querySelector('#topicLinks').children.length"),2);
+    console.log('PASS interrupted update recovery, automatic upgrade, cache rotation and saved records');
+    writeFileSync(path,readFileSync('scripts/retire_enclave.js'));
+    await run("dispatchEvent(new Event('online'))");
+    await until(run,"navigator.serviceWorker.getRegistration().then(r=>!r)",'rollback');
+    assert.deepEqual(await run('caches.keys()'),[]);
+    console.log('PASS rollback to worker-free website');
+  } finally {writeFileSync(path,original);}
+}
+async function desktopInstall() {
+  const {targetId}=await send('Target.createTarget',{url:base});
+  const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
+  const c=(m,p)=>send(m,p,sessionId);
+  await c('Page.enable');
+  await wait(1700);
+  const {installabilityErrors}=await c('Page.getInstallabilityErrors');
+  assert.deepEqual(installabilityErrors,[]);
+  const app={manifestId:base};
+  await send('PWA.install',{...app,installUrlOrBundleUrl:base});
+  try {
+    const launched=await send('PWA.launch',app);
+    const view=await send('Target.attachToTarget',{targetId:launched.targetId,flatten:true});
+    await until(async expression=>(await send('Runtime.evaluate',{expression,returnByValue:true},view.sessionId)).result.value,
+      'matchMedia("(display-mode: standalone)").matches && document.getElementById("installLabel")?.textContent==="App settings" && !!document.querySelector("#entries article")','standalone app');
+    console.log('PASS Chrome installed and launched in standalone mode',base);
+    await send('Target.closeTarget',{targetId:launched.targetId});
+  } finally {await send('PWA.uninstall',app);}
+}
 try{
-  for(const [width,height] of [[1440,1000],[390,844],[320,730]]){
+  for(const [width,height,device,platform,identity,tablet] of profiles){
     const {browserContextId}=await send('Target.createBrowserContext');
     const {targetId}=await send('Target.createTarget',{url:'about:blank',browserContextId});
     const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
@@ -115,7 +199,8 @@ try{
     };
     await c('Page.enable');await c('Runtime.enable');
     await c('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<780});
-    if(width<780)await c('Emulation.setTouchEmulationEnabled',{enabled:true});
+    await c('Emulation.setUserAgentOverride',{platform,userAgent:'Mozilla/5.0 ('+identity+') AppleWebKit/537.36 Chrome/138.0 Safari/537.36'});
+    if(width<780 || tablet)await c('Emulation.setTouchEmulationEnabled',{enabled:true});
     async function open(url){
       const nav=await c('Page.navigate',{url});
       assert(!nav.errorText,nav.errorText);
@@ -128,13 +213,28 @@ try{
       throw Error('Load failed '+await run('document.body?.innerText.slice(0,240)'));
     }
     await open(base);
+    await until(run,"!!navigator.serviceWorker.controller && document.querySelector('#connection')?.textContent==='Offline ready'",'worker ready');
+    const manifest=await c('Page.getAppManifest');
+    assert.equal(JSON.parse(manifest.data).display,'standalone');
+    assert.equal(JSON.parse(manifest.data).start_url,'/enclave/');
     const screen=await c('Page.captureScreenshot',{format:'png'});
     writeFileSync(join(dir,width+'.png'),Buffer.from(screen.data,'base64'));
     const result=await run('('+checkSite.toString()+')()');
     assert.equal(result.width,width);
+    const key=await run('('+checkApp.toString()+')('+JSON.stringify(device)+')');
+    await run('document.querySelector("#appSettings").click()');
+    writeFileSync(join(dir,'app-'+width+'.png'),Buffer.from((await c('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    await run('document.querySelector("#closeApp").click()');
     const pdf=await c('Page.printToPDF',{printBackground:true});
     assert(Buffer.from(pdf.data,'base64').length>12000);
+    await c('Network.enable');
+    const network=offline=>c('Network.emulateNetworkConditions',{offline,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+    await network(true);
     await open(base+'?topic=brain&view=trials');
+    assert(await run('!navigator.onLine && document.querySelector("#topicLinks").children.length===2 && document.querySelector("#connection").textContent.includes("Offline")'));
+    await network(false);
+    console.log('PASS offline navigation and category restore',width,device);
+    if (!live && width===390) await updates(run,key);
     assert(await run('document.querySelector("#heading").textContent.includes("Neuro") && !document.querySelector("#trialOptions").hidden && document.querySelector("#nSaved").textContent==="2"'));
     await run('document.querySelector("#briefTab").click();document.querySelector("#clear").click();document.querySelector("#clear").click();');
     assert(await run('document.querySelector("#nSaved").textContent==="0"'));
@@ -142,6 +242,7 @@ try{
     await send('Target.disposeBrowserContext',{browserContextId});
   }
   assert.deepEqual(errors,[]);
+  await desktopInstall();
 }finally{
   for(const p of pending.values())clearTimeout(p.timer);
   if(chrome.exitCode===null){const closed=once(chrome,'exit');chrome.kill();await closed;}

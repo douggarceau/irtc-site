@@ -1,4 +1,5 @@
 """Build a clean static /enclave/ tree from checked public projections only."""
+import hashlib
 import json
 import re
 import subprocess
@@ -69,6 +70,24 @@ def build(dest):
     html=re.sub(r'    +<li>(?:Independent model review|Adversarial scientific review|Professional challenges).*?</li>\n','',html)
     html=html.replace(' Generated scientific analyses are disabled.','').replace('../feeds/','feeds/')
     require(BASE in html and "default-src 'none'" in html and not re.search('preview|iframe|<form|http:',html,re.I),'Unexpected page structure')
+    html=html.replace("connect-src 'self';", "connect-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self';")
+    html=html.replace('</head>', '''  <meta name="theme-color" content="#102a4e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Enclave">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/enclave-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="install.css">
+</head>''')
+    html=html.replace('<script src="app.js"', '<script src="install.js" defer></script>\n  <script src="app.js"')
+    html=html.replace('<span>Research index</span>','<span>Research updated</span>')
+    html=html.replace('</time></div>', '</time><span id="connection" role="status"></span></div>\n'+(PAGE/'download.html').read_text())
+    html=html.replace('    <section id="daily">','    '+(PAGE/'controls.html').read_text()+'    <section id="daily">')
+    html=html.replace('      <button id="mobileBrain"', '      <div id="topicLinks" aria-label="My categories" role="group"></div>\n      <button id="mobileBrain"')
+    html=html.replace('</body>',(PAGE/'install.html').read_text()+'</body>')
+    for control in ('downloadApp','appDialog','personal','topicLinks','connection','privacy'):
+        require(html.count('id="'+control+'"')==1, 'Missing or duplicate app element '+control)
     write('index.html',html)
     js=(PAGE/'app.js').read_text().replace('../feeds/','feeds/').replace('../data/oncology/','data/oncology/')
     js=js.replace('Public staging only.','Public research index.').replace(' Archived previews stay fixed.','')
@@ -93,6 +112,19 @@ def build(dest):
         write('fonts/'+f,(PAGE/'fonts'/f).read_bytes())
     for f in ('latest','topics','centers'):
         write('data/oncology/'+f+'.json',(DATA/(f+'.json')).read_bytes())
+    assets=['install.js','install.css','manifest.webmanifest','icons/enclave-192.png',
+            'icons/enclave-512.png','icons/enclave-maskable.png','icons/apple-touch-icon.png']
+    for f in assets:
+        write(f,(PAGE/f).read_bytes())
+    # An explicit offline allowlist. No directory scanning or runtime URL additions.
+    offline=assets+['index.html','app.js','core.js','research.css','history.json','catalogue.json',
+                    'references.json','evaluation.json','data/oncology/latest.json',
+                    'data/oncology/topics.json','data/oncology/centers.json']
+    offline+=['fonts/'+f for f in FONTS if f.endswith('.ttf')]
+    pinned={name:hashlib.sha256((dest/name).read_bytes()).hexdigest() for name in offline}
+    template=(PAGE/'worker.js').read_text().replace('__PUBLIC_FILES__',json.dumps(pinned,sort_keys=True))
+    version=hashlib.sha256(template.encode()).hexdigest()
+    write('sw.js',template.replace('__RELEASE__',version))
     keys=['all','trials','brain-trials']+[t['id'] for r in topics for t in [r,*r['children']]]
     for key in keys:
         require(re.fullmatch('[a-z0-9-]+',key),'Invalid feed')

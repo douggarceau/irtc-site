@@ -580,6 +580,7 @@
     layout();
     addEventListener('popstate',()=>{restoreRoute();go('feed');});
     go('feed',false);
+    document.dispatchEvent(new CustomEvent('enclave-index',{detail:report}));
     try { directory(); }
     catch { $('siteWarning').hidden=false; $('facilityTotal').textContent='Directory unavailable'; $('moreSites').hidden=true; }
   }

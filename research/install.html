@@ -1,0 +1,30 @@
+<dialog id="appDialog" aria-labelledby="appTitle">
+  <div class="dialogTop"><h2 id="appTitle">Install Enclave</h2><button id="closeApp" aria-label="Close app settings" autofocus>Close</button></div>
+  <div id="installHelp">
+    <p>Open Enclave from your Home Screen, Dock or Start menu. No account required.</p>
+    <button id="nativeInstall" class="appButton" hidden>Install now</button>
+    <label for="device">Installation instructions</label>
+    <select id="device">
+      <option value="ios">iPhone or iPad · Safari</option>
+      <option value="android">Android phone or tablet · Chrome</option>
+      <option value="mac">Mac · Safari or Chrome</option>
+      <option value="windows">Windows · Edge or Chrome</option>
+      <option value="other">Other browsers · Chrome</option>
+    </select>
+    <ol id="steps"></ol>
+    <p class="small">If the option is missing, open this page in a supported browser outside private browsing. You can always bookmark it.</p>
+  </div>
+  <section>
+    <h3>Offline reading</h3>
+    <p id="offlineInfo" role="status">Preparing the public index…</p>
+    <p class="small">Search, saved records and categories work in this browser or app. External articles and registry pages require internet access. Clearing site data removes your saves.</p>
+    <button class="outline" id="checkApp">Check for updates</button>
+    <p id="updateInfo" role="status"></p>
+  </section>
+  <section>
+    <h3>Research alerts</h3>
+    <p class="small">Get an alert when Enclave finds new public records while open or when you return. Alerts are optional and apply to this device.</p>
+    <button class="outline" id="alerts" disabled>Enable alerts</button>
+    <p id="alertInfo" role="status"></p>
+  </section>
+</dialog>

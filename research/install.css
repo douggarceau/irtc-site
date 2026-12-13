@@ -1,0 +1,43 @@
+.appButton{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:11px 17px;border-radius:6px;border:1px solid #fff6da;background:var(--cream);color:#0b2547;font:750 15px/1.3 var(--lb);box-shadow:0 3px 9px #07162c55;white-space:nowrap}
+.appButton:hover{background:#fff8e5;color:#0f4c9a}
+.appButton svg{width:20px;height:20px}
+.stamp #connection{display:block;font:550 12px/1.4 var(--lb);color:var(--sky);letter-spacing:0;text-transform:none;margin-top:3px}
+#connection[data-offline=true]{color:#ffda8c}
+#appDialog{width:min(500px,calc(100% - 24px));max-width:none;max-height:89vh;max-height:89dvh;overscroll-behavior:contain;color:var(--ink);background:var(--deep);padding:clamp(16px,4vw,28px);border:1px solid #6582a3;border-top:4px solid var(--cream);border-radius:10px;box-shadow:0 22px 70px #030a18ba}
+#appDialog::backdrop{background:#030b19c9}
+.dialogTop{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--cream)}
+#appDialog section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#appDialog p,#personal p{margin:9px 0}
+#appDialog .small,#personal .small{font:400 14px/1.55 var(--lb);color:var(--mute)}
+#appDialog label{display:block;font:650 14px var(--lb);margin:18px 0 7px}
+#appDialog ol{padding-left:24px;margin:12px 0}
+#steps li{margin-block:6px}
+#steps li::marker{font:700 14px var(--lb);color:var(--sky)}
+#appDialog button,#personal button{min-height:44px}
+#appDialog button:disabled{color:#b4c8df;cursor:default}
+#appDialog [role=status]{font:500 14px/1.55 var(--lb)}
+#appDialog [role=status]:empty{display:none}
+#personal{padding:18px;margin-top:20px;border:1px solid var(--line);border-radius:6px}
+#personal label{font:600 14px var(--lb);display:block;margin-bottom:7px}
+#personal select{max-width:32rem}
+#myTopics,#topicLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+#topicLinks{margin:0 0 15px}
+#myTopics:empty,#topicLinks:empty{display:none}
+#myTopics span,#topicLinks a{display:inline-flex;align-items:center;background:#16355a;border-radius:6px;padding-inline:12px;min-height:42px;gap:12px;max-width:100%}
+#myTopics a,#topicLinks a{font:600 14px/1.5 var(--lb);overflow-wrap:anywhere;padding-block:9px}
+#myTopics button{min-width:44px}
+@media screen and (min-width:1101px) and (max-width:1290px){
+  .mast{flex-wrap:wrap;gap:0;padding-top:16px}
+  nav{order:3;flex-basis:100%;height:54px;justify-content:center;gap:32px}
+}
+@media screen and (max-width:780px){
+  #downloadApp{order:2;flex-basis:100%;margin-top:14px}
+  .mast nav button{flex:1;white-space:normal;line-height:1.2}
+  .mast nav{gap:4px;height:auto;min-height:54px;align-items:stretch}
+  .mast nav button{height:auto;min-height:54px;padding:5px 0}
+  .stamp #connection{font-size:10px}
+  .mast .stamp{flex:1;min-width:0}
+  .stamp time{margin-left:auto}
+  #appDialog select,#personal select{font-size:16px}
+}
+@media print{#downloadApp,#personal,#topicLinks,#appDialog,.stamp #connection{display:none!important}}
