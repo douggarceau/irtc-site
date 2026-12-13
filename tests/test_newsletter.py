@@ -71,7 +71,7 @@ class Digest(unittest.TestCase):
             for path in (ROOT/folder).rglob('*'):
                 if path.suffix in {'.json', '.xml', '.js', '.html', '.toml', '.md'}:
                     found = [m for m in EMAIL.findall(path.read_text(errors='ignore'))
-                             if not m.endswith(('@example.org', '@example.com', '@enclave.test'))]
+                             if not m.endswith(('@example.org', '@example.com', '@enclave.test', '@mail.islandnewsmedia.com'))]  # last: the newsletter's own sending address
                     self.assertEqual(found, [], str(path))
 
 

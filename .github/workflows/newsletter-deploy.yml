@@ -1,0 +1,75 @@
+name: Newsletter service deploy
+# Deploys the subscription and delivery Worker, confirms the mail sender works, and
+# switches the sign-up panel on once it does. Needs repository secrets CLOUDFLARE_API_TOKEN
+# and RESEND_API_KEY; skips quietly until both exist.
+on:
+  push:
+    branches: [main]
+    paths: ["newsletter/worker.js", "newsletter/compose.js", "newsletter/wrangler.toml", ".github/workflows/newsletter-deploy.yml"]
+  schedule:
+    - cron: "41 3,9,15,21 * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: enclave-newsletter-deploy
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      NAMESPACE: enclave-newsletter-subs
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        id: cfg
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$RESEND_API_KEY" ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Newsletter not deployed: add CLOUDFLARE_API_TOKEN and RESEND_API_KEY as repository secrets."; echo "ready=false" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          node-version: "22"
+      - name: Test the service
+        if: steps.cfg.outputs.ready == 'true'
+        run: node --test newsletter/test/*.test.mjs
+      - name: Deploy the Worker
+        if: steps.cfg.outputs.ready == 'true'
+        working-directory: newsletter
+        run: |
+          npm install --no-save --silent wrangler@4
+          W="npx --no-install wrangler"
+          find_ns() { $W kv namespace list | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const l=JSON.parse(s.slice(s.indexOf('[')));const n=l.find(x=>x.title===process.argv[1]);console.log(n?n.id:'')})" "$NAMESPACE"; }
+          id=$(find_ns)
+          if [ -z "$id" ]; then $W kv namespace create "$NAMESPACE" >/dev/null; id=$(find_ns); fi
+          test -n "$id"
+          sed -i "s/SET_TO_THE_KV_NAMESPACE_ID/$id/" wrangler.toml
+          $W deploy
+          printf '%s' "$RESEND_API_KEY" | $W secret put RESEND_API_KEY
+          if ! $W secret list | grep -q '"HASH_SECRET"'; then node -e "process.stdout.write(require('crypto').randomBytes(32).toString('hex'))" | $W secret put HASH_SECRET; fi
+      - name: Check the service and the sender
+        id: live
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          API=$(sed -n 's/^API_URL = "\(.*\)"/\1/p' newsletter/wrangler.toml)
+          FROM=$(sed -n 's/^MAIL_FROM = "\(.*\)".*/\1/p' newsletter/wrangler.toml)
+          for i in 1 2 3 4 5 6; do curl -fsS "$API/health" > health.json && break; sleep 10; done
+          node -e "const h=require('./health.json'); if(!h.ok||!h.mail) process.exit(1); console.log('service', h.version, 'mail configured')"
+          # Resend's test inbox accepts the message only when the key and the sending domain are verified.
+          code=$(curl -s -o send.json -w '%{http_code}' https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" -H 'Content-Type: application/json' \
+            -d "{\"from\":\"$FROM\",\"to\":[\"delivered@resend.dev\"],\"subject\":\"Enclave newsletter sender check\",\"text\":\"Sender check.\"}")
+          if [ "$code" = 200 ]; then echo "sender=ok" >> "$GITHUB_OUTPUT"; echo "api=$API" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Mail sender not ready (HTTP $code): $(head -c 200 send.json)"; echo "sender=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Switch on the sign-up panel
+        if: steps.live.outputs.sender == 'ok'
+        run: |
+          want="{\"api\": \"${{ steps.live.outputs.api }}\"}"
+          if [ "$(cat newsletter/config.json)" != "$want" ]; then
+            echo "$want" > newsletter/config.json
+            git config user.name "irtc-bot"; git config user.email "actions@users.noreply.github.com"
+            git add newsletter/config.json && git commit -m "Switch on newsletter sign-up" && git pull --rebase origin main && git push
+          fi

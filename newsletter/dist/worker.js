@@ -427,6 +427,7 @@ export async function deliver(env, when = Date.now()) {
         await sendMail(env, { to: rec.email, subject: issue.subject, text: issue.text, html: issue.html,
           headers: { 'List-Unsubscribe': `<${api}/unsubscribe?t=${rec.token}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
         run.sent++;
+        if (Number(env.SEND_DELAY_MS) > 0) await new Promise(r => setTimeout(r, Number(env.SEND_DELAY_MS))); // provider rate limit
         Object.assign(rec, { day: today, cursor: digest.generated, last: now, sent: (rec.sent || 0) + 1, fails: 0,
           features: issue.feature ? [issue.feature, ...(rec.features || [])].slice(0, FEATURE_MEMORY) : rec.features || [] });
       } catch (err) {

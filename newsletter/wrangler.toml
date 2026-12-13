@@ -1,4 +1,5 @@
-# Enclave newsletter service. Deploy from this folder: npx wrangler deploy
+# Enclave newsletter service. Deployed by .github/workflows/newsletter-deploy.yml,
+# which fills in the KV namespace id and the secrets. Manual deploy: npx wrangler deploy
 name = "enclave-newsletter"
 main = "worker.js"
 compatibility_date = "2026-12-01"
@@ -16,9 +17,10 @@ id = "SET_TO_THE_KV_NAMESPACE_ID"
 [vars]
 SITE_URL = "https://douggarceau.github.io/irtc-site/"
 ALLOWED_ORIGINS = "https://douggarceau.github.io"
-API_URL = ""        # this Worker's public address, e.g. https://enclave-newsletter.<account>.workers.dev
-MAIL_PROVIDER = ""  # cloudflare | resend | brevo
-MAIL_FROM = ""      # e.g. Enclave <newsletter@your-domain>
+API_URL = "https://enclave-newsletter.douggarceau.workers.dev"
+MAIL_PROVIDER = "resend"   # cloudflare | resend | brevo
+MAIL_FROM = "Enclave <newsletter@mail.islandnewsmedia.com>"
+SEND_DELAY_MS = "600"      # stays under Resend's 2 requests per second
 WEEKLY_DAY = "1"    # weekly issues on Mondays (0 = Sunday)
 BATCH = "40"        # issues per run; 18 runs a day
 
