@@ -20,3 +20,16 @@ Read this file before each task; scope work to the mission. Check changes agains
 
 ## Autonomous operations — standing requirement
 The default operating model is fully self-running, with zero routine owner input. Agents own source discovery, ingestion, deduplication, verification, translation, editorial production, scheduled publication of approved public information, monitoring, maintenance, recovery and reporting. Use existing authorized infrastructure and budgets. Automate handoffs through shared state and scheduled jobs; never use the owner as an operator. Retry safely, isolate failures, retain last verified content, and log unresolved blockers. Escalate only unavoidable permissions, spending, material mission changes, privacy/security incidents or decisions outside existing authorization. Do not require routine approvals or daily instructions. Verify actual scheduled runs and publication health; do not claim autonomy until demonstrated end to end. Provide optional concise owner briefings, not assignments.
+
+## Binding ranked priorities
+1. Global coverage across all regions and adult/pediatric cancers.
+2. Self-running AI agents; zero routine founder input.
+3. Scientific accuracy and transparent citations.
+4. Continuous international news coverage.
+5. Multilingual accessibility.
+6. Comprehensive cancer-type directory.
+7. Clinical trial and treatment intelligence.
+8. Global resource network.
+9. Advanced AI intelligence and referenced search.
+10. World-class accessible design.
+The first two are permanent governing objectives; the rest are ranked development priorities. No experiments or additional expenditure without explicit authorization.
