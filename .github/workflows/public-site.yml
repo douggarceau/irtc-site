@@ -2,7 +2,7 @@ name: Public website acceptance
 on:
   push:
     branches: [enclave-next]
-    paths: ['.github/workflows/public-site.yml','scripts/public_site.py','tests/site_links.py','tests/public-site.mjs','research/live-check.json','research/*.js','research/*.html','research/*.css','research/icons/*','research/*.webmanifest','scripts/retire_enclave.js']
+    paths: ['.github/workflows/public-site.yml','scripts/public_site.py','tests/site_links.py','tests/public-site.mjs','tests/serve_public.py','research/live-check.json','research/*.js','research/*.html','research/*.css','research/icons/*','research/*.webmanifest','scripts/retire_enclave.js']
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - run: python3 scripts/public_site.py public/enclave
       - name: Test the static package
         run: |
-          python3 -m http.server 8132 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          python3 tests/serve_public.py >/dev/null 2>&1 &
           pid=$!
           trap 'kill "$pid"' EXIT
           node tests/public-site.mjs
@@ -59,7 +59,7 @@ jobs:
           python=python3
           if [ "$RUNNER_OS" = Windows ]; then python=python; fi
           "$python" scripts/public_site.py public/enclave
-          "$python" -m http.server 8132 --bind 127.0.0.1 --directory public >/dev/null 2>&1 &
+          "$python" tests/serve_public.py >/dev/null 2>&1 &
           pid=$!
           trap 'kill "$pid"' EXIT
           node tests/public-site.mjs

@@ -118,7 +118,7 @@ async function until(run,expression,label) {
     try {if(await run(expression))return;} catch(error) {if(i===119)throw error;}
     await wait(200);
   }
-  throw Error('Timeout waiting for '+label+' '+await run('document.querySelector("#offlineInfo")?.textContent'));
+  throw Error('Timeout waiting for '+label+' '+await run('[document.querySelector("#offlineInfo")?.textContent,document.querySelector("#updateInfo")?.textContent,document.querySelector("#snapshot")?.textContent]'));
 }
 async function checkApp(platform) {
   const id=k=>document.getElementById(k);
@@ -153,11 +153,13 @@ async function updates(run,oldKey) {
   const check="document.getElementById('checkApp').click()";
   try {
     // Make a broken release, then a valid release, on the ephemeral HTTP server only.
+    await wait(1200);
     writeFileSync(path,upgrade.replace('"index.html": "', '"index.html": "broken-'));
     await run(check);
     await until(run,"document.querySelector('#updateInfo')?.textContent.includes('interrupted')",'bad release rejection');
     assert.equal(await run('performance.timeOrigin'),before);
     assert.deepEqual(await run('caches.keys()'),[oldKey]);
+    await wait(1200);
     writeFileSync(path,upgrade);
     await run("dispatchEvent(new Event('online'))");
     await until(run,"performance.timeOrigin!=="+before+" && document.querySelector('#connection')?.textContent==='Offline ready' && document.querySelector('#nSaved')?.textContent==='2'",'automatic upgrade');
@@ -165,6 +167,7 @@ async function updates(run,oldKey) {
     assert.equal(await run("document.querySelector('#topicLinks').children.length"),2);
     console.log('PASS interrupted update recovery, automatic upgrade, cache rotation and saved records');
     const upgraded=await run('performance.timeOrigin');
+    await wait(1200);
     writeFileSync(index,html.replace('<script src="install.js" defer></script>',''));
     writeFileSync(path,readFileSync('scripts/retire_enclave.js'));
     await run("dispatchEvent(new Event('online'))");
