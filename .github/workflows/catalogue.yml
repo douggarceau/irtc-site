@@ -10,29 +10,22 @@ concurrency:
   cancel-in-progress: false
 jobs:
   index:
-    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1
+    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '8bb1b216abb4b88a55f6d67b224d237cb0038e8a'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Check CPU runtime and public weights without inference
-        run: |
-          set -eu
-          docker pull ollama/ollama:0.11.10
-          docker run -d --name weights --security-opt=no-new-privileges --cap-drop=ALL -e OLLAMA_HOST=127.0.0.1:11434 ollama/ollama:0.11.10
-          trap 'docker rm -f weights >/dev/null' EXIT
-          sleep 4
-          docker exec weights ollama pull qwen2.5:1.5b 2>/dev/null
-          docker exec weights ollama pull granite3.3:2b 2>/dev/null
-          docker exec weights ollama list
-      - name: Index public papers
-        if: ${{ !cancelled() }}
+      - name: Collect public records
         run: |
           /usr/bin/python3 -c "import cryptography"
           /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index"
-          /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index" "$RUNNER_TEMP/catalogue.bin"
+      - name: Check published comparisons in an offline network namespace
+        run: bash scripts/cpu-index.sh
+      - name: Seal index and checkpoint
+        if: ${{ !cancelled() }}
+        run: /usr/bin/python3 scripts/catalogue.py "$RUNNER_TEMP/public-index" "$RUNNER_TEMP/catalogue.bin"
       - if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

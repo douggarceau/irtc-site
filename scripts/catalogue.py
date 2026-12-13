@@ -90,10 +90,14 @@ def flat(node):
 
 def full_text(pmc, pmid):
     if not re.fullmatch(r'PMC\d+',pmc): raise ValueError('Invalid PMC ID')
-    for mode, endpoint in [('JATS', CLOUD+pmc+'.1/'+pmc+'.1.xml'), ('JATS', EUROPE+pmc+'/fullTextXML'), ('BioC', BIOC+pmc+'/unicode')]:
+    for mode, endpoint in [('JATS', CLOUD+pmc+'.1/'+pmc+'.1.xml'),
+                           ('Entrez', NCBI+'efetch.fcgi'), ('JATS', EUROPE+pmc+'/fullTextXML'),
+                           ('BioC', BIOC+pmc+'/unicode')]:
+
         try:
-            root = ET.fromstring(get(endpoint))
-            if mode=='JATS':
+            params = dict(db='pmc',id=pmc[3:],retmode='xml') if mode=='Entrez' else {}
+            root = ET.fromstring(get(endpoint,**params))
+            if mode in ('JATS','Entrez'):
                 if root.findtext('.//article-id[@pub-id-type="pmid"]') != pmid:
                     raise ValueError('PMID mismatch')
                 items = [('body', flat(p)) for p in root.findall('.//body//p')]
@@ -106,7 +110,7 @@ def full_text(pmc, pmid):
                     raise ValueError('PMC mismatch')
                 items = [(p.findtext('infon[@key="section_type"]','body'), p.findtext('text',''))
                          for p in root.findall('.//passage') if p.findtext('infon[@key="section_type"]')!='REF']
-            if items: return mode, items
+            if items: return ('JATS' if mode=='Entrez' else mode), items
         except (OSError, ET.ParseError, ValueError) as e:
             RECORDS[-1]['parse'] = type(e).__name__
     return 'abstract', []
@@ -128,7 +132,7 @@ def claims(parts):
 
 
 def collect():
-    total, ids = search(TOPIC, 80)
+    total, ids = search(TOPIC, 200)
     data = articles(list(dict.fromkeys([*SEEDS, *ids])))
     ranked = sorted((k for k in ids if k in data and k not in SEEDS),
                     key=lambda k: -len(re.findall(r'\bTYR\b',data[k]['abstract'],re.I)))
@@ -140,6 +144,7 @@ def collect():
             row['access'], parts = full_text(row['pmc'],pmid)
         row['claims'] = claims(parts+[('abstract',abstract)])
     if not all(k in data for k in SEEDS): raise ValueError('Missing cross-check')
+    if not all(k in data for k in ids): raise ValueError('Incomplete PubMed batch')
     return dict(at=now(), count=total, query=TOPIC, ids=ids, seeds=SEEDS, articles=data, requests=RECORDS)
 
 
