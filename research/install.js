@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
+  const year=Number(new Intl.DateTimeFormat('en-US',{year:'numeric',timeZone:'America/New_York'}).format(new Date()));
+  if (year>2026) $('copyrightYear').textContent='2026–'+year;
   const dialog=$('appDialog');
   const standalone=matchMedia('(display-mode: standalone)');
   const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent) ||

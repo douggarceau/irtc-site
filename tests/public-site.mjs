@@ -126,6 +126,7 @@ async function checkApp(platform) {
   check(isSecureContext && navigator.serviceWorker.controller.scriptURL===location.origin+'/enclave/sw.js','scope');
   check(id('downloadApp').offsetWidth>120 && id('installLabel').textContent==='Download the App','Install action');
   check(id('snapshot').dateTime && id('connection').textContent==='Offline ready','Release timestamp');
+  check(id('copyright').parentNode.lastElementChild===id('copyright') && id('copyrightYear').textContent.startsWith('2026'),'Copyright');
   check(id('privacy').parentNode.tagName==='FOOTER' && getComputedStyle(id('privacy')).fontStyle==='italic','Footer');
   id('appSettings').click();
   check(id('appDialog').open && id('device').value===platform,'device detection '+platform+' got '+id('device').value);
@@ -186,7 +187,8 @@ async function desktopInstall() {
   const {installabilityErrors}=await c('Page.getInstallabilityErrors');
   assert.deepEqual(installabilityErrors,[]);
   const app={manifestId:base};
-  await send('PWA.install',{...app,installUrlOrBundleUrl:base});
+  // Use the page's installable manifest rather than creating a URL shortcut.
+  await c('PWA.install',app);
   try {
     const before=(await send('Target.getTargets')).targetInfos.map(t=>t.targetId);
     await send('PWA.launch',app);
@@ -267,6 +269,13 @@ try{
   if (installOnly) await desktopInstall();
 }finally{
   for(const p of pending.values())clearTimeout(p.timer);
-  if(chrome.exitCode===null){const closed=once(chrome,'exit');chrome.kill();await closed;}
-  rmSync(profile,{force:true,recursive:true});
+  if(chrome.exitCode===null && chrome.signalCode===null){
+    const closed=once(chrome,'exit');
+    const stop=setTimeout(()=>chrome.kill(),5000);
+    await Promise.race([send('Browser.close').catch(()=>chrome.kill()),closed]);
+    await closed;
+    clearTimeout(stop);
+  }
+  for(const p of pending.values())clearTimeout(p.timer);
+  rmSync(profile,{force:true,recursive:true,maxRetries:8,retryDelay:180});
 }
