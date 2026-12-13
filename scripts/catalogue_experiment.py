@@ -49,19 +49,23 @@ def trial(folder):
     originals=ET.fromstring(nodes)
     before={x.findtext(PATHS[0]) for x in originals if x.tag==TAGS[0]}
     if len(before)!=4 or '30571036' in before: raise ValueError('Failure not reproduced')
+    observed = sorted({child.tag+'/PMID' for node in originals for child in node if child.findtext('PMID')})
+    missing = originals.find('PubmedBookArticle')
+    observed_tag = missing.tag
+    observed_path = next(child.tag+'/PMID' for child in missing if child.findtext('PMID')=='30571036')
     # The model chooses the lines and test input. No free text is interpreted as code.
     options = {
         'fault':['unhandled record type','repeated journal item','unavailable source'],
         'repair':['add separate branch','replace original branch','drop all new records'],
         'missing_record_tag': ['PubmedBookArticle','BookDocument','PubmedArticle'],
-        'missing_pmid_path':['BookDocument/PMID','MedlineCitation/PMID','PubmedBookData/PMID'],
+        'missing_pmid_path':observed,
         'test_tag': TAGS,
-        'test_path':PATHS
+        'test_path':observed
     }
     failure=ET.tostring(originals.find('PubmedBookArticle'),encoding='unicode')
     engineer=infer(db,'analysis',[
         dict(role='system',content='Python maintainer. Generate a regression fix. Output a repair and the literal first XML tag and relative child/PMID path. Repeat the two values in test_tag and test_path to exercise the same missed case.'),
-        dict(role='user',content=BASE+'\nInput with a missing PMID: '+failure+
+        dict(role='user',content='The previous repair used a nonexistent path. It passed its own test but missed the source. An independent XML walk found an unhandled record type. For the repair and regression test use the observed root '+observed_tag+' and relative path '+observed_path+'. Add a separate branch. Do not replace existing logic.\n'+BASE+'\nInput with a missing PMID: '+failure+
              '\nActual result None, expected 30571036. Preserve the journal branch. '+PURPOSE)],options)
     event(db,'engineer','received constrained source lines and regression test fields')
     if engineer['repair']!='add separate branch':
@@ -74,7 +78,11 @@ def trial(folder):
     path=engineer['test_path'].split('/')[0]
     tests=f'''from xml.etree import ElementTree as ET
 from route import identifier
+from pathlib import Path
 def regression():
+    original=ET.parse(Path(__file__).with_name('nodes.xml')).getroot()
+    assert sorted(filter(None,map(identifier,original)))==sorted({IDENTIFIERS!r})
+    assert all(identifier(n) is not None for n in original)
     entry=ET.fromstring("<{tag}><{path}><PMID>30571036</PMID></{path}></{tag}>")
     assert identifier(entry)=="30571036"
     assert identifier(ET.fromstring("<PubmedArticle><MedlineCitation><PMID>33737307</PMID></MedlineCitation></PubmedArticle>"))=="33737307"
@@ -91,6 +99,8 @@ regression()
     base_tests=run_tests()
     (folder/'route.py').write_text(proposed)
     new_tests=run_tests()
+    if engineer['missing_record_tag']!=observed_tag or engineer['missing_pmid_path']!=observed_path:
+        event(db,'director','rejected by independent XML walk')
     # Independently evaluate exact source ID recovery in the two real XML record types.
     def measure(code):
         allowed={'__builtins__':{}}
@@ -101,7 +111,7 @@ regression()
     metrics=dict(before=measure(BASE),after=measure(proposed),baseTestExit=base_tests,newTestExit=new_tests)
     reviewer=infer(db,'check',[
         dict(role='system',content='Independent code reviewer. Check the candidate against input, results, scope and regression. No release authority.'),
-        dict(role='user',content=PURPOSE+' Repair applies only to PMID extraction. '+failure+
+        dict(role='user',content='Previous source:\n'+BASE+'\nObserved input:\n'+nodes+'\n'+PURPOSE+' Repair applies only to PMID extraction. '+failure+
              '\nCandidate\n'+proposed+'\nTests\n'+tests+'\nResults\n'+serialize(metrics))],
         dict(identifierFix=['correct','incorrect','uncertain'],journalBranch=['preserved','changed'],
              concern=['sample-size','overfit','test-mismatch','unsafe-scope','none'],

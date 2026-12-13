@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   index:
-    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '6e922d467697e358472d215aabaf8207145e3c2c'
+    if: github.repository == 'douggarceau/irtc-site' && github.run_attempt == 1 && github.event.before == '991cf981b2119d49a3f33aabfa76adfacb7322e8'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -24,7 +24,7 @@ jobs:
           git init -q -b baseline "$dir"
           mkdir -m 700 "$dir/public-index"
           /usr/bin/python3 scripts/catalogue_experiment.py prepare "$dir/public-index" "$GITHUB_SHA" "$GITHUB_RUN_ID"
-          git -C "$dir" add public-index/route.py
+          git -C "$dir" add public-index/route.py public-index/nodes.xml
           git -C "$dir" -c user.name=Experiment -c user.email=local@invalid.local commit -qm 'Original article-only identifier'
           git -C "$dir" switch -qc candidate
       - name: Generate and review constrained code away from the checkout
