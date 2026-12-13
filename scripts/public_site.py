@@ -74,8 +74,19 @@ def build(dest):
     js=js.replace('Public staging only.','Public research index.').replace(' Archived previews stay fixed.','')
     require('../' not in js,'Unexpected parent path')
     write('app.js',js)
-    for f in ('core.js','research.css','references.json','catalogue.json','history.json'):
+    for f in ('core.js','research.css','history.json'):
         write(f,(PAGE/f).read_bytes())
+    # Keep intermittent or inaccessible portals in the source audit only.
+    catalogue=read(PAGE/'catalogue.json')
+    references=read(PAGE/'references.json')
+    catalogue['sources']=[r for r in catalogue['sources'] if r['status']=='HTML returned']
+    checked={r['url'] for r in catalogue['sources']}
+    for key in ('records','care'):
+        references[key]=[r for r in references[key] if r['url'] in checked]
+    for url in checked.union(catalogue['nci']):
+        public_url(url)
+    write('references.json',json.dumps(references,ensure_ascii=False))
+    write('catalogue.json',json.dumps(catalogue,ensure_ascii=False))
     test=next(s for s in read(PAGE/'evaluation.json')['splits'] if s['split']=='test')
     write('evaluation.json',json.dumps({'splits':[{'split':'test','screen':test['screen']}]}))
     for f in FONTS:

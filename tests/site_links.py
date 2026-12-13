@@ -13,7 +13,7 @@ BASE='https://douggarceau.com/enclave/'
 ORIGINS={'www.cancer.gov','clinicaltrials.gov','pubmed.ncbi.nlm.nih.gov','reporter.nih.gov',
          'www.fda.gov','www.asco.org','www.chop.edu','www.stjude.org','www.dana-farber.org',
          'www.gustaveroussy.fr','www.ema.europa.eu','www.who.int','siope.eu','gtr.ukri.org',
-         'med.stanford.edu','pnoc.us','douggarceau.com'}
+         'med.stanford.edu','pnoc.us','douggarceau.com','eutils.ncbi.nlm.nih.gov'}
 
 
 class SameHost(HTTPRedirectHandler):
@@ -46,6 +46,12 @@ def check_sources():
         except Exception as e:
             print('Not verified',url,str(e)[:90])
     print('External reference pages responding:',successes,'of',len(urls))
+    # Independently verify the PMID even when the HTML landing page returns a bot interstitial.
+    pmid=next(r['pmid'] for r in latest['items'] if r['key']=='pubs')
+    if not pmid.isdigit():raise ValueError('Unexpected PMID')
+    record=json.loads(retrieve('https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id='+pmid,400000))
+    if record['result'][pmid]['uid']!=pmid:raise ValueError('PMID mismatch')
+    print('Verified PubMed record via NCBI',pmid)
 
 
 def live():
