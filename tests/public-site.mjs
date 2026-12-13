@@ -74,6 +74,16 @@ async function evidenceChecks(){
   q('#paperPanel .comparisonBody button').click();
   const csv=await download;URL.createObjectURL=original;
   check(csv.includes('42453193') && csv.includes('43058536') && csv.includes('Limitations'),'Study export');
+  const audit=q('#paperPanel .comparisonReview');
+  audit.open=true;
+  check(audit.querySelectorAll('li').length===4 && audit.textContent.includes('2 of 2'),'Comparison review');
+  URL.createObjectURL=blob=>{file=blob;return original.call(URL,blob);};
+  document.addEventListener('click',function stop(e){
+    if(e.target.download){e.preventDefault();document.removeEventListener('click',stop);}
+  });
+  q('#paperPanel .pairRis').click();
+  const pair=await file.text();URL.createObjectURL=original;
+  check(pair.split('TY  - JOUR').length===3 && pair.includes('AN  - 43058536') && pair.includes('AN  - 42453193'),'Two citation RIS');
   change('marker','SMARCB1');
   check(id('entries').children.length===1 && id('entries').textContent.includes('42196881'),'Molecular filter');
   change('marker','');change('studyType','mimic');

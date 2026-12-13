@@ -225,6 +225,9 @@
       const printLinks=el('p',selected.map(r=>r.url).join(' · '),'printurl');
       const tools=el('div',null,'comparisonTools');
       tools.append(button('Download comparison CSV',()=>download('csv','text/csv;charset=utf-8','\ufeff'+evidenceCSV(selected)),'outline'));
+      const ris=button('Download both citations (RIS)',()=>download('ris','application/x-research-info-systems',Enclave.ris(selected)),'outline');
+      ris.classList.add('pairRis');
+      tools.append(ris);
       if(!bundle){
         const share=el('a','Link to this comparison');
         const common=selected[0].topics.filter(t=>selected[1].topics.includes(t));
@@ -234,7 +237,16 @@
       }
       const question=el('p',null,'readingQuestion');
       question.append(el('strong','Question for review'),Evidence.readingQuestion(selected));
-      content.append(note,grid,question,printLinks,tools);
+      const review=el('details',null,'comparisonReview');
+      const checklist=el('ul');
+      for(const item of [
+        'Check enrollment dates, sites and trial identifiers for participants counted in both papers.',
+        'Compare age limits, eligibility, diagnosis criteria and exclusions before comparing results.',
+        'Match the endpoint, start of follow-up, time horizon and censoring rules.',
+        'Check numbers at risk, missing observations, confidence intervals and adjustment variables.'
+      ])checklist.append(el('li',item));
+      review.append(el('summary','Before comparing results · '+selected.filter(r=>r.note).length+' of 2 abstracts checked'),checklist);
+      content.append(note,review,grid,question,printLinks,tools);
     }
     panel.append(top,caption,pickers,content);
     render();
