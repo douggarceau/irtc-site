@@ -10,7 +10,8 @@ function setup(t){
   t.after(()=>fs.rmSync(folder,{recursive:true,force:true}));
   const env={OPENAI_API_KEY:'mock',ANTHROPIC_API_KEY:'mock',GEMINI_API_KEY:'mock',ENCLAVE_ENABLE_PAID_REVIEW:'yes',
     ENCLAVE_OPENAI_MODEL:models[0],ENCLAVE_ANTHROPIC_MODEL:models[1],ENCLAVE_GEMINI_MODEL:models[2],
-    ENCLAVE_PILOT_DIGEST:plan(sample).id,ENCLAVE_PILOT_APPROVAL:'one-public-pilot',ENCLAVE_PILOT_MICROUSD:'1000000'};
+    ENCLAVE_PILOT_DIGEST:plan(sample).id,ENCLAVE_PILOT_APPROVAL:'one-public-pilot',ENCLAVE_PILOT_MICROUSD:'1000000',
+    ENCLAVE_PILOT_LEDGER:fs.realpathSync(folder),ENCLAVE_PILOT_REVIEWED:'public-aggregate-only'};
   const sent=[];
   const http=async (url,init)=>{
     const body=JSON.parse(init.body);
@@ -30,6 +31,7 @@ test('nonclinical fixtures exercise each transport, blinding, escalation and res
   assert.equal(p.reservation,926000);
   const res=await run(sample,x.folder,x);
   assert.equal(res.reviews,11);
+  assert.equal(res.metering[0].estimatedMicroUSD,6400);
   assert.equal(res.dispute,true);
   assert.equal(res.state,'escalated');
   assert.deepEqual(res.requests,[['adversarial','adjudication']]);
@@ -43,7 +45,7 @@ test('nonclinical fixtures exercise each transport, blinding, escalation and res
 });
 test('no approval, changed budget, suspension and stale versions prevent calls',async t=>{
   const x=setup(t);
-  for(const k of ['ENCLAVE_PILOT_APPROVAL','ENCLAVE_PILOT_DIGEST','ENCLAVE_PILOT_MICROUSD','ENCLAVE_GEMINI_MODEL']){
+  for(const k of ['ENCLAVE_PILOT_APPROVAL','ENCLAVE_PILOT_DIGEST','ENCLAVE_PILOT_MICROUSD','ENCLAVE_GEMINI_MODEL','ENCLAVE_PILOT_REVIEWED','ENCLAVE_PILOT_LEDGER']){
     await assert.rejects(run(sample,x.folder,{...x,env:{...x.env,[k]:'invalid'}}));
   }
   fs.writeFileSync(path.join(x.folder,'STOP'),'');

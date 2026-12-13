@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
 const {config,providers,structured}=require('./providers.cjs');
-const revision='aggregate-review-v1';
+const revision='aggregate-review-v1.1';
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const models=['gpt-6.2-astra','claude-opus-5-5','gemini-3.5-flash'];
 // Maximum internal reservation per call in microdollars. Bound to this rate card.
@@ -67,14 +67,15 @@ function validate(answer,job,records){
 }
 function plan(raw){
   const clean=packet(raw);
-  const id=digest([revision,models,clean]);
+  const id=digest([revision,models,amounts,definitions,clean]);
   return {id,revision,models,roles:definitions.map(([role,i,task,read,criterion])=>({
     role,provider:providers[i],model:models[i],maxCalls:1,reserveMicroUSD:amounts[i],task,read,criterion
   })),reservation:definitions.reduce((v,r)=>v+amounts[r[1]],0)};
 }
 function state(folder){
   const dir=fs.realpathSync(folder);
-  if(!path.relative(path.resolve(__dirname,'..'),dir).startsWith('..'+path.sep)||(fs.statSync(dir).mode&0o077))
+  if(!path.relative(path.resolve(__dirname,'..'),dir).startsWith('..'+path.sep)||(fs.statSync(dir).mode&0o077)||
+      (typeof process.getuid==='function'&&fs.statSync(dir).uid!==process.getuid()))
     throw Error('Choose a restricted external directory');
   const file=path.join(dir,'pilot.sqlite');
   if(fs.existsSync(file)&&!fs.lstatSync(file).isFile())throw Error('Invalid state');
@@ -89,7 +90,13 @@ function summarize(events){
   const dispute=pair.length===2?pair[0].verdict!==pair[1].verdict:null;
   const requests=answers.filter(a=>a.request!=='none').map(a=>[a.role,a.request]);
   const unresolved=answers.some(a=>a.verdict!=='supported');
-  return {reviews:answers.length,dispute,requests,state:events.some(e=>e.state!=='reviewed')?'blocked':
+  const metering=events.map(e=>{
+    const usage=e.usage?JSON.parse(e.usage):null;
+    const [input,output]=[[8,40],[4,20],[1.5,9]][providers.indexOf(e.provider)];
+    return {role:e.role,state:e.state,durationMs:e.duration,reservedMicroUSD:e.reserved,usage,
+      estimatedMicroUSD:usage?Math.ceil(usage.input*input+usage.output*output):null};
+  });
+  return {reviews:answers.length,dispute,requests,metering,state:events.some(e=>e.state!=='reviewed')?'blocked':
     answers.length!==definitions.length?'incomplete':dispute||unresolved||requests.length?'escalated':'awaiting-human-review',
     reservedMicroUSD:events.reduce((v,e)=>v+e.reserved,0),events};
 }
@@ -99,7 +106,8 @@ function prompt(task){
 async function run(raw,folder,{env=process.env,http=fetch,timeout=45000}={}){
   const records=packet(raw),p=plan(records);
   if(env.ENCLAVE_PILOT_DIGEST!==p.id||env.ENCLAVE_PILOT_APPROVAL!=='one-public-pilot'||
-     config(env).some((m,i)=>m!==models[i])||env.ENCLAVE_PILOT_MICROUSD!=='1000000'||p.reservation>1000000)
+     config(env).some((m,i)=>m!==models[i])||env.ENCLAVE_PILOT_MICROUSD!=='1000000'||p.reservation>1000000||
+     env.ENCLAVE_PILOT_LEDGER!==fs.realpathSync(folder)||env.ENCLAVE_PILOT_REVIEWED!=='public-aggregate-only')
     throw Error('No matching approval');
   const db=state(folder);
   const list=()=>db.prepare('SELECT * FROM events ORDER BY rowid').all();
@@ -116,6 +124,7 @@ async function run(raw,folder,{env=process.env,http=fetch,timeout=45000}={}){
       if(events.some(e=>e.role===role))continue;
       // Keep the independent reviewers blinded to all other verdicts.
       const prior=['report','quality'].includes(role)?events.map(e=>{
+        if(!definitions.some(d=>d[0]===e.role)||!(/^[a-f0-9]{64}$/).test(e.request))throw Error('Invalid earlier role');
         const {verdict,reasons,request,evidence}=validate(JSON.parse(e.answer),e.request,records.records);
         return {role:e.role,verdict,reasons,request,evidence};
       }):[];

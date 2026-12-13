@@ -9,6 +9,7 @@ Enclave is an independent AI-assisted project. It has no physician oversight or 
 Use Python 3.12 and Node 24. The browser test also needs Chrome or Chromium.
 
 ```sh
+python3 scripts/evaluate.py --check
 python3 scripts/publish.py --check
 python3 -m unittest discover -s tests
 node --test tests/*.test.cjs
@@ -24,4 +25,5 @@ The candidate input files and retrieval evidence are audit material. Distributio
 
 - [Implementation, controls and reproducible checks](docs/RESEARCH-PREVIEW.md)
 - [Public feature inventory and remaining work](docs/STATUS.md)
+- [Benchmark results, controls and source limits](docs/EVALUATION.md)
 - [Original public requirements](docs/PUBLIC-ARCHITECTURE.md)
