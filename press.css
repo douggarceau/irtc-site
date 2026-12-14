@@ -192,6 +192,20 @@
   .nd-top :is(.biz27,.twb){font-size:11px!important}
  }
 }
+@layer frontpage {
+ :root[data-edition] body{overflow-x:clip!important}
+ .nd-cap .nd-mark>.xm-o,.nd-hero>.xm-o,#hero27>.xm-o{max-width:none!important;pointer-events:none!important;overflow:visible!important}
+ .nd-cap .nd-mark>.xm-o svg,.nd-hero>.xm-o svg,#hero27>.xm-o svg{max-width:none!important;max-height:none!important}
+ .nd-cap .nd-mark,.nd-news,.nd-hero,#hero27{position:relative!important}
+ @media(max-width:370px){
+  .nd-cap .nd-nav:not(.nd-open):not(.open27)>:is(.nb27:not(.don27,.adv27),a:not(.nb,.nd-help,.nd-ad),.nd-toggle,.nd-action:not(.nd-find)){padding-inline:3px!important;letter-spacing:.005em!important}
+ }
+}
+@layer frontpage{
+ @media(max-width:899px){
+  .nd-cap .nd-mark,#hero27,a.nd-hero,.nd-news,#coverSlot>.box{overflow:clip!important;overflow-clip-margin:14px!important}
+ }
+}
 /* Use the Scream grid on the news editions. Keep these rules ahead of legacy !important skins. */
 @layer newsdesk{
  .np-set,.np-set *,.nd-hero,.nd-hero *{box-sizing:border-box!important}
@@ -436,4 +450,4 @@
  }
 }
 
-.lt27{display:block!important;position:absolute!important;left:-9px!important;top:-9px!important;right:-9px!important;bottom:-9px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;pointer-events:none;z-index:3}.lt27 lt-b{display:block!important;position:absolute!important;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--c);box-shadow:0 0 5px 1px var(--c),0 0 12px 2px var(--g);animation:lt27 2.6s ease-in-out infinite;animation-delay:var(--d)}@keyframes lt27{0%,100%{opacity:1}50%{opacity:.3}}@media (prefers-reduced-motion:reduce){.lt27 lt-b{animation:none}}p.sup27.sup27{margin-bottom:18px!important}@media print{.lt27{display:none}}
+.xm-o{position:absolute;pointer-events:none;z-index:3;overflow:visible}.xm-o svg{display:block;overflow:visible}.xm-b{animation:xmtw var(--d,3s) ease-in-out var(--dl,0s) infinite alternate}@keyframes xmtw{0%{opacity:.62}100%{opacity:1}}@media(prefers-reduced-motion:reduce){.xm-b{animation:none}}@media print{.xm-o{display:none!important}}
