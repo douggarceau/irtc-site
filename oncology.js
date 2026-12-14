@@ -175,6 +175,7 @@ async function start(){
   $('oDays').onchange=e=>{period=Number(e.target.value);limit=18;draw()};
   $('oMore').onclick=()=>{limit+=24;draw()};
   $('oBrainTrials').onclick=()=>change('brain','trials');
+  $('oStamp').dataset.refreshed=data.updated;
   $('oStamp').textContent='Feed updated '+new Date(data.updated).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   $('oSources').textContent=Object.entries(data.sources).map(([k,t])=>({pubs:'PubMed',trials:'ClinicalTrials.gov',grants:'NIH RePORTER',preprints:'Europe PMC'})[k]+' · '+(t?new Date(t).toLocaleString():'unavailable')).join('\n');
   addEventListener('popstate',()=>{restore();menu();render();document.querySelector('.fbtab[data-view="home"]').click()});
