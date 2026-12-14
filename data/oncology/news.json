@@ -1,6 +1,18 @@
 {
   "items": [
     {
+      "date": "2026-12-13",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "Blood Advances",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43180974/",
+      "title": "Molecular residual-disease testing predicts risk in pediatric AML subtypes",
+      "summary": "A pediatric cohort study found that RT-qPCR measurements at the end of induction were prognostic in core-binding-factor and KMT2A-rearranged acute myeloid leukemia. The assay adds fusion-specific information to flow cytometry, but the report does not establish that changing treatment in response to the test improves outcomes."
+    },
+    {
       "date": "2026-12-12",
       "kind": "teams",
       "topics": [
@@ -11,6 +23,79 @@
       "url": "https://www.soc-neuro-onc.org/news/beat-brain-cancer-the-foundation-of-sno-announces-inaugural-early-career-catalyst-grant-recipients",
       "title": "James Reinecke receives pediatric research award for work on medulloblastoma relapse",
       "summary": "The $60,000 award supports a Nationwide Children’s Hospital project on how metastatic medulloblastoma cells survive chemotherapy. The team will study the role of signals that attach cells to surrounding tissue."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "advances",
+      "topics": [
+        "brain"
+      ],
+      "source": "Scientific Data",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43180386/",
+      "title": "Swedish pediatric CNS tumor program releases a national pathology dataset",
+      "summary": "The data descriptor covers 1,366 digitized H&E slides from 516 unique subjects collected across all six Swedish pediatric oncology centers. The resource is available by application for computational pathology research; it is a dataset release, not evidence that an artificial-intelligence diagnostic system performs safely in clinical care."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "advances",
+      "topics": [
+        "rare",
+        "thyroid",
+        "care",
+        "survivorship"
+      ],
+      "source": "Journal of the National Cancer Institute",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43179213/",
+      "title": "Childhood Cancer Survivor Study refines subsequent thyroid-cancer risk estimates",
+      "summary": "Among 22,971 five-year survivors diagnosed from 1970 through 1999, 381 developed a subsequent thyroid cancer. Risk patterns varied with thyroid radiation dose, sex and age at exposure; the observational study provides long-term estimates and does not itself define a screening schedule."
+    },
+    {
+      "date": "2026-12-11",
+      "kind": "advances",
+      "topics": [
+        "general"
+      ],
+      "source": "Pharmaceutical Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43173306/",
+      "title": "Pharmacokinetic study finds lower etoposide exposure with infant weight-based dosing",
+      "summary": "A Netherlands–United Kingdom analysis used samples from 246 pediatric oncology patients, including 69 infants, and model-based simulations estimated about 30% lower exposure with 3.3 mg/kg than with 100 mg/m². Efficacy and toxicity outcomes were not evaluated, so prospective studies are needed before dosing practice changes."
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "advances",
+      "topics": [
+        "soft-tissue",
+        "rms"
+      ],
+      "source": "Journal of Clinical Investigation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43165252/",
+      "title": "Drug-screening system identifies ways to suppress PAX3::FOXO1 in rhabdomyosarcoma models",
+      "summary": "Researchers developed a tagged endogenous PAX3::FOXO1 system and identified CDK inhibitors among compounds that reduced the fusion protein. Zotiraciclib affected the associated transcriptional program and showed activity with irinotecan in laboratory and animal models; this is preclinical evidence."
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "advances",
+      "topics": [
+        "kidney",
+        "wilms"
+      ],
+      "source": "Journal of Pediatric Surgery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43166731/",
+      "title": "Matched cohort compares laparoscopic and open Wilms tumor nephrectomy",
+      "summary": "Investigators matched 75 laparoscopic cases from five centers with 75 open-surgery cases by tumor volume and histologic risk. They found no statistically significant differences in the reported oncologic outcomes, but the retrospective design, selected patients and limited sample require larger comparative studies."
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43167529/",
+      "title": "Household material hardship is associated with greater hospital use during childhood cancer treatment",
+      "summary": "In a single-center retrospective cohort of 156 families, reported food, housing or utility hardship at diagnosis was associated with more unplanned hospitalizations and hospital days. Event-free survival did not differ significantly; larger studies are needed to examine toxicity and survival."
     },
     {
       "date": "2026-12-03",
