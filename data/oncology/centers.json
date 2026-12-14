@@ -5562,6 +5562,15 @@
    "source": "NCCS 2025",
    "url": "https://thenccs.org/wp-content/uploads/2024/04/NCCS-Annual-Report-FY2025.pdf#page=8",
    "topics": []
+  },
+  {
+   "name": "Kenyatta National Hospital Paediatric Haemato-Oncology Outpatient Unit",
+   "city": "Nairobi",
+   "country": "Kenya",
+   "kind": "Treatment",
+   "source": "Kenya Ministry of Health",
+   "url": "https://www.health.go.ke/new-knh-unit-and-patient-hostel-strengthen-child-cancer-care-kenya",
+   "topics": []
   }
  ]
 }
