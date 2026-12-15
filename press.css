@@ -473,3 +473,21 @@
  .np-set .news-promo[data-pub=amadeus] .np-art{position:relative!important}
  .np-set .news-promo[data-pub=amadeus] .np-art::after{content:"";position:absolute;inset:auto 12px 2px;height:22%;background:#101011 url("https://douggarceau.com/news-layout/amadeus.png") center 45% / cover no-repeat;border-radius:0 0 8px 8px;pointer-events:none}
 }
+
+@layer frontpage {
+ #main27:has(>#hero27) #coverSlot .sea-g>[data-story]{grid-area:auto!important}
+ @media(min-width:900px){
+  body>.wrap:has(>#main27>#hero27){padding-inline:0!important;grid-template-columns:minmax(0,1fr)!important}
+  body>.wrap:has(>#main27>#hero27) #rails27>.c{width:var(--nd-edge)!important}
+  body>.wrap:has(>#main27>#hero27) #rails27>.c.l{left:max(0px,calc(50% - var(--nd-col) * .5 - var(--nd-edge) - 16px))!important}
+  body>.wrap:has(>#main27>#hero27) #rails27>.c.r{right:max(0px,calc(50% - var(--nd-col) * .5 - var(--nd-edge) - 16px))!important}
+ }
+ #gdesk .gd-al-list{min-width:0!important}
+ #gdesk .gd-al-list .al-empty{white-space:normal!important;overflow-wrap:anywhere!important}
+}
+
+@layer frontpage {
+ .nd-cap .nd-mark,#hero27,a.nd-hero,.nd-news:has(>.xm-o),.box:has(>.xm-o){overflow:clip!important;overflow-clip-margin:14px!important}
+}
+
+
