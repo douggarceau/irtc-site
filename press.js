@@ -44,8 +44,24 @@
   a.href=side?ads:support;
   a.target='_blank';a.rel='noopener noreferrer';return a;
  }
+ const holidayBase=new URL('./',document.currentScript.src);
+ const holidayEnd=Date.parse(document.currentScript.dataset.end||'2027-01-02T00:00:00-05:00');
+ function decorate(group,side){
+  const remaining=holidayEnd-Date.now();
+  if(!(remaining>0))return;
+  const img=element('img','np-christmas');
+  img.alt='';img.setAttribute('aria-hidden','true');
+  img.decoding='async';img.draggable=false;
+  img.style.cssText='display:block;width:100%!important;height:clamp(120px,15vw,192px)!important;max-width:210px!important;object-fit:contain!important;margin:0 auto!important;pointer-events:none;flex:none';
+  img.onerror=()=>img.remove();
+  img.src=new URL(side?'holiday-rudolph.webp':'holiday-santa.webp',holidayBase).href;
+  if(group.classList.contains('np-phone'))group.append(img);
+  else (group.querySelector('.np-revenue')||group.firstElementChild).after(img);
+  setTimeout(()=>img.remove(),remaining);
+ }
  function phone(){
   const g=group(homes.slice(0,2),'np-phone');g.append(revenue(0),revenue(1));
+  decorate(g,0);decorate(g,1);
   const more=element('details','np-details');more.append(element('summary','','Other publications'),group(homes.slice(2),'np-more'));g.append(more);
   return g;
  }
@@ -100,6 +116,7 @@
  }
  function installCity(){
   const mobile=phone(),panels=[stack(0),stack(1)];
+  panels.forEach(decorate);
   const book=element('a','np-book');book.href=base+'/blizzard1978/';book.target='_blank';book.rel='noopener noreferrer';
   const cover=new Image();cover.src=base+'/blizzard-anniversary-cover.webp';cover.alt='';cover.loading='lazy';cover.onerror=()=>cover.remove();
   book.append(cover,element('span','','The Blizzard of ’78'));
@@ -126,6 +143,8 @@
    let required=0;
    for(const [i,c] of sides.entries()){
     const group=panels[i];
+    const decoration=group.querySelector('.np-christmas');
+    if(decoration)decoration.style.display=front?'block':'none';
     if(c.firstElementChild!==group)c.prepend(group);
     if(i===1&&book.previousElementSibling!==group)group.after(book);
     const cards=[...c.querySelectorAll(':scope > a.t27ev')];
@@ -179,6 +198,7 @@
   const wrap=qz?$('.wrap'):fw?$('#future-watch'):research?by('workspace'):by('oHome');
   if(!wrap)return;
   const small=phone(),left=stack(0),right=stack(1);
+  if(qz||fw){decorate(left,0);decorate(right,1)}
   const bar=qz?$('.clsbar.top'):element('div','nd-strip');
   if(!qz){
    const home=element('a','','← Home');home.href=fw?'./':research?'/enclave/':'./';
@@ -251,6 +271,7 @@
    rest.firstElementChild.remove();first.append(rest.firstElementChild);panel.before(col);col.append(first,panel,rest);
   }
   rail(l,a,left);rail(r,b,right);
+  decorate(a,0);decorate(b,1);
   const top=element('div','nd-report');center.prepend(top);
   const draw=()=>{
    stamp(bar,[date.dateTime||date.dataset.refreshed]);
