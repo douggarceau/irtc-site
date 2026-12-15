@@ -1,6 +1,107 @@
 {
   "items": [
     {
+      "date": "2026-12-14",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "lgg"
+      ],
+      "source": "Journal of Neuro-Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43184809/",
+      "title": "German infant low-grade glioma registry links shunt dependence with developmental support needs",
+      "summary": "In prospectively collected HIT-LOGGIC registry data from 174 infants diagnosed before age two, 57 required a cerebrospinal-fluid shunt. Shunt dependence was independently associated with lower odds of age-appropriate development and higher odds of needing special support; the observational analysis cannot show that shunting caused those outcomes, and tumor dissemination and treatment may contribute."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "clinical",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "American Society of Hematology · JCCG AML-05/AML-12",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=685042",
+      "title": "Japanese pediatric AML cohort examines outcomes with central nervous system involvement",
+      "summary": "A secondary analysis of 802 children aged 0–18 in two Japan Children’s Cancer Group trials found no significant overall event-free or overall-survival difference among CNS1, CNS2 and CNS3 groups under the protocols’ high-dose cytarabine and intrathecal therapy strategy. High-risk patients with CNS3 disease had worse outcomes than those with CNS2; this is a retrospective meeting abstract using trials conducted from 2006 to 2018, not a prospective comparison of CNS-directed regimens."
+    },
+    {
+      "date": "2026-12-14",
+      "kind": "teams",
+      "topics": [
+        "general"
+      ],
+      "source": "Seminars in Oncology Nursing",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43186631/",
+      "title": "Competency-based orientation program evaluated for new pediatric oncology nurses",
+      "summary": "A mixed-method evaluation followed 73 new pediatric hematology-oncology nurses who completed a structured orientation program. Mean assessment scores rose from 62% to 88.9%, but the descriptive study had no comparison group and evaluated training outcomes rather than effects on patient care."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "teams",
+      "topics": [
+        "care",
+        "transplant",
+        "general"
+      ],
+      "source": "Transplantation and Cellular Therapy",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43179984/",
+      "title": "COG survey documents variation in infection practices across pediatric transplant centers",
+      "summary": "Fifty-one of 74 Children’s Oncology Group centers reported their screening, prophylaxis, febrile-neutropenia and revaccination practices for pediatric hematopoietic cell transplantation. The survey found substantial variation, including early discontinuation of empiric antibiotics before engraftment at 27% of centers; it describes practice patterns and does not compare patient outcomes."
+    },
+    {
+      "date": "2026-12-10",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "survivorship",
+        "general"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43167528/",
+      "title": "Standardized pathway increased oncofertility referrals in a childhood cancer survivorship clinic",
+      "summary": "In a single-center quality-improvement study, 132 female survivors met predefined infertility-risk criteria. The proportion of eligible visits resulting in specialist referral increased from 5.2% before the pathway to 15.1% afterward; the before-and-after design does not establish effects on fertility preservation or later reproductive outcomes."
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "craniopharyngioma",
+        "lgg",
+        "cns-germ"
+      ],
+      "source": "Archives of Disease in Childhood",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43161055/",
+      "title": "Growth-curve study proposes earlier referral signals for childhood suprasellar brain tumors",
+      "summary": "A retrospective cohort of 163 children with craniopharyngioma, low-grade glioma or germ-cell tumors was compared with 10,942 population controls. Adding height decline and disproportionate body-mass-index gain to current short-stature criteria identified additional cases, in some instances at least a year before diagnosis; the proposed thresholds require prospective validation before use as a screening rule."
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "advances",
+      "topics": [
+        "neuroblastoma",
+        "hrnb",
+        "relapsed-nb"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43162157/",
+      "title": "Australia–New Zealand cohort benchmarks outcomes after high-risk neuroblastoma relapse",
+      "summary": "Across all pediatric oncology centers in Australia and New Zealand, a retrospective cohort included 106 children with relapsed or refractory high-risk neuroblastoma diagnosed from 2010 through 2023. Estimated five-year survival after relapse was 16.2% among patients with analyzable data, and 43% received molecular profiling at first relapse; the study is a national benchmark, not a comparison proving benefit from a salvage strategy."
+    },
+    {
+      "date": "2026-12-08",
+      "kind": "advances",
+      "topics": [
+        "care",
+        "survivorship",
+        "general"
+      ],
+      "source": "JNCCN",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43153814/",
+      "title": "St. Jude cohort measures frailty among childhood cancer survivors still under 18",
+      "summary": "Among 545 survivors younger than 18, estimated frailty prevalence varied from 1.3% to 9.0% depending on the definition used and was associated with greater health-care use. Cranial irradiation and female sex were associated with higher odds under one model, while resistance training was associated with lower odds; these observational findings do not establish that an exercise intervention prevents frailty."
+    },
+    {
       "date": "2026-12-13",
       "kind": "advances",
       "topics": [
