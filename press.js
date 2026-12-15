@@ -7,7 +7,7 @@
  const base='https://douggarceau.com', newsroom=base+'/enclave/', pediatric='https://douggarceau.github.io/irtc-site/';
  const asset=edition==='enclave'?'':base;
  const homes=[
-  ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Drum lessons',asset+'/news-layout/amadeus.png'],
+  ['amadeus','Amadeus School of Drums','https://amadeusschoolofdrums.com/','Amadeus School of Drums',asset+'/showcase/img/drums-white-kit.webp'],
   ['enclave','Enclave · Global Cancer Resource Center',edition==='enclave'?pediatric:newsroom,edition==='enclave'?'Pediatric news':'Cancer news',asset+'/og/enclave-grc-v2.png'],
   ['jamestown','Jamestown Island News','https://jamestownislandnews.com/','Jamestown'],
   ['hurricane','Rhode Island Hurricane','https://rhodeislandhurricane.com/','Rhode Island'],
@@ -44,7 +44,7 @@
   rows.forEach(p=>g.append(tile(p,kind==='np-more')));return g;
  }
  function revenue(side){
-  const a=element('a','np-revenue',side?'Advertise':'Support local media');
+  const a=element('a','np-revenue',side?'Advertise':'Support local media');if(side)a.title='Advertise your business here';
   const local=city&&edition!=='ghost';
   const support=local?'/independent-media/':edition==='quartzsite'?'/quartzsite/independent-media/':base+'/independent-media/';
   const ads=city?'support.html#advertise':edition==='quartzsite'?'/quartzsite/#advertise':'https://islandnewsmedia.com/#advertise';
@@ -388,6 +388,31 @@
    };
    const update=()=>{if(!lead.querySelector('.nd-news'))addNews()};
    new MutationObserver(update).observe(lead,{childList:true});update();
+  }
+  // Fit each local feed to the New York center column, including wide desktop monitors.
+  const measure=()=>{
+   const page=document.documentElement, w=Math.min(1760,page.clientWidth-32);
+   if(innerWidth<900)return;
+   const rail=Math.round(Math.max(150,Math.min(250,w*.17)));
+   const standard=w-2*(rail+30);
+   const center=Math.min(standard,Math.max(838,w-560));
+   page.style.setProperty('--edition-center',center+'px');
+   page.style.setProperty('--edition-side',Math.min(250,(w-center)/2-16)+'px');
+  };
+  measure();window.addEventListener('resize',measure);
+  if(!local){
+   const row=element('div','nd-secondary'),directory=element('a','',fw?'Company directory':'Facility directory');
+   if(fw)directory.href='/future-watch/directory/';
+   else{
+    const panel=by(kids?'facilityMenu':'locations');
+    directory.href=kids?'#facilityMenu':'#locations';
+    directory.onclick=e=>{
+     e.preventDefault();
+     (kids?$('.fbtabs [data-view="home"]'):by('feedTab'))?.click();
+     requestAnimationFrame(()=>{if(panel?.tagName==='DETAILS')panel.open=true;expose(by(kids?'dQuery':'facility')||panel)});
+    };
+   }
+   row.append(directory);strip.append(row);
   }
   // Preserve the local publication menu, search, calendar and donation destinations.
   function links(){
