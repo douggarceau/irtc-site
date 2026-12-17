@@ -1,6 +1,179 @@
 {
   "items": [
     {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "dmg"
+      ],
+      "source": "Science Translational Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197871/",
+      "title": "Spatial atlas maps immune and treatment targets across pediatric diffuse midline glioma",
+      "summary": "Researchers analyzed postmortem whole-brain tissue from 49 patients with diffuse midline glioma, alongside other brain-cancer and non-cancer controls, to build a spatial protein atlas and an H&E-based AI model. M1-like microglia were enriched, while B7-H3 appeared in about one-third of cases and often outside tumor-rich regions; retrospective postmortem sampling and the absence of external AI validation limit immediate clinical use."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "care"
+      ],
+      "source": "JCO Global Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197982/",
+      "title": "Ghana study documents early outcomes and care gaps for childhood CNS tumors",
+      "summary": "A prospective single-center study followed 45 children with newly diagnosed CNS tumors at Korle Bu Teaching Hospital; 42% received definitive surgery, 9% had gross-total resection and estimated 12-week survival was 68.9%. The small cohort, short follow-up and incomplete access to definitive treatment make this a description of local care needs rather than a comparison of therapies."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "care"
+      ],
+      "source": "Neurosurgical Review",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197076/",
+      "title": "Single-center study identifies infection risks after pediatric brain-tumor surgery",
+      "summary": "A retrospective review of 772 pediatric brain-tumor operations reported 169 postoperative infections under a broad clinical definition, including 56 culture-confirmed infections. Younger age, infratentorial or ventricular involvement, postoperative fever, longer surgery and greater blood loss were associated with infection, but the single-center design and composite outcome limit generalizability."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "soft-tissue",
+        "rms"
+      ],
+      "source": "Clinical Cancer Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197004/",
+      "title": "Extrachromosomal DNA study links oncogene amplification to pediatric rhabdomyosarcoma outcomes",
+      "summary": "Whole-genome analysis of 101 samples from 82 patients, with an independent 131-patient cohort, found extrachromosomal DNA in 45.2% of alveolar and 28.3% of embryonal rhabdomyosarcomas. It carried oncogene or fusion amplification and was independently associated with poorer survival in embryonal disease; this genomic association does not establish a treatment strategy."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "care",
+        "transplant",
+        "general"
+      ],
+      "source": "International Journal of Infectious Diseases",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43198771/",
+      "title": "Italian network reports bloodstream-infection outcomes in pediatric cancer care",
+      "summary": "A prospective study recorded 509 bloodstream-infection episodes across 24 Italian pediatric hematology-oncology centers from 2020 through 2023. Shock occurred in 10%, 30-day mortality was 1.8% and resistance varied by antibiotic class, reaching 35.2% for quinolones; the observational results describe network practice and do not compare prevention or treatment protocols."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "teams",
+      "topics": [
+        "leukemia",
+        "lymphoma",
+        "general"
+      ],
+      "source": "Blood Advances",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197991/",
+      "title": "TACL screening logs show why many children do not enter relapse trials",
+      "summary": "Across 33 pediatric institutions, investigators reviewed 1,115 trial screens involving 895 patients with relapsed or refractory hematologic malignancies; 15% enrolled in any relapse trial. No disease-matched trial accounted for 47% of non-enrollment, eligibility restrictions for 23% and physician or family preference for 25%; the findings reflect one research network and screening period."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "teams",
+      "topics": [
+        "general"
+      ],
+      "source": "JCO Global Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43197984/",
+      "title": "Latin American survey finds uneven pediatric radiation-oncology training and quality assurance",
+      "summary": "A multinational survey analyzed responses from 89 radiation oncologists and medical physicists experienced in pediatric care across Latin America and the Caribbean. Although 89.8% reported IMRT or VMAT access, only 59.3% reported patient-specific quality assurance for every such case; the self-selected professional sample is descriptive and may not represent every center."
+    },
+    {
+      "date": "2026-12-16",
+      "kind": "advances",
+      "topics": [
+        "liver",
+        "hepatoblastoma"
+      ],
+      "source": "Minerva Medica",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43196824/",
+      "title": "Review finds uncertain evidence for fluorescence-guided hepatoblastoma surgery",
+      "summary": "A systematic review found 23 reports covering about 200 indocyanine-green-guided hepatoblastoma procedures, with possible cohort overlap. Fourteen of 15 multi-patient studies were rated poor quality, none was comparative and false-positive and false-negative rates varied widely, so the method may assist surgeons but its effect on outcomes remains unproven."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "clinical",
+      "topics": [
+        "leukemia",
+        "aml",
+        "all-leukemia"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=682721",
+      "title": "Early pediatric ziftomenib combination study reports first safety and response data",
+      "summary": "The international phase 1 ITCC-101/APAL2020K trial enrolled 26 children and young people with genetically defined relapsed or refractory acute leukemia; 17 were dose-limiting-toxicity evaluable and none had a DLT. Five of 16 response-evaluable patients reached complete remission or complete remission with incomplete count recovery, while 13 patients had serious adverse events; the sponsor-supported, non-randomized results remain preliminary."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "clinical",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=691880",
+      "title": "Early study tests olverembatinib, blinatumomab and reduced chemotherapy in pediatric Ph-positive ALL",
+      "summary": "In an ongoing single-arm study of 40 patients younger than 18 with newly diagnosed Philadelphia chromosome-positive B-ALL, all 34 evaluable at day 48 were flow-MRD negative. Median treatment exposure was six months and grade 3 or higher hematologic treatment-related events occurred in 87.5%; longer follow-up is needed to assess remission durability and survival."
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "survivorship",
+        "leukemia",
+        "lymphoma"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=683470",
+      "title": "Single-center study finds major gaps in long-term survivorship follow-up",
+      "summary": "A retrospective study of 959 childhood cancer survivors found 49.4% met the center's expected continuity standard for survivorship visits. Leukemia survivors were more likely to disengage than lymphoma survivors, and non-Hispanic Black survivors had higher adjusted odds of disengagement; the single-center, attendance-based analysis identifies follow-up gaps but does not test an intervention."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "clinical",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=691910",
+      "title": "Phase 1b targeted combination produces early responses in relapsed pediatric Ph-positive ALL",
+      "summary": "A multicenter phase 1b study treated 18 patients younger than 18 with olverembatinib plus lisaftoclax and dexamethasone. Nine of 10 response-evaluable patients reached complete remission and 9 of 13 were MRD negative, but 11 of 18 had grade 3 or higher treatment-related events and two stopped treatment for toxicity; the small, non-randomized sponsor-involved study is preliminary."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "clinical",
+      "topics": [
+        "lymphoma",
+        "alcl"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=689621",
+      "title": "Brigatinib phase 1/2 study reports early responses in pediatric ALK-positive ALCL",
+      "summary": "In the BrigaPED study, 18 of 19 children with measurable relapsed or refractory ALK-positive anaplastic large cell lymphoma reached complete remission and 10 of 13 initially MRD-positive patients achieved sustained MRD negativity. The 22-patient, non-randomized study is sponsored by Princess Máxima Center with Takeda support, and most participants remained on treatment, leaving its 24-month event-free-survival endpoint immature."
+    },
+    {
+      "date": "2026-12-12",
+      "kind": "clinical",
+      "topics": [
+        "lymphoma",
+        "nhl",
+        "burkitt"
+      ],
+      "source": "American Society of Hematology",
+      "url": "https://onlineprogram.hematology.org/paper-details.aspx?pid=684951",
+      "title": "Pediatric phase 1/2 study separates combination and monotherapy results for glofitamab",
+      "summary": "In the iMATRIX-GLO trial, glofitamab plus R-ICE produced complete responses in 6 of 12 evaluable children with relapsed or refractory mature B-cell lymphoma, while glofitamab alone produced two partial responses among nine and that cohort closed. All participants had adverse events and grade 3 or 4 events were nearly universal; the interim cohorts are small, non-randomized and sponsor-involved."
+    },
+    {
       "date": "2026-12-15",
       "kind": "advances",
       "topics": [
