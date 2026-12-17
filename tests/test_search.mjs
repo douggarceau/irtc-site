@@ -1,17 +1,8 @@
 /* Regression tests for Enclave search vocabulary.
-   search.js is a classic script, so it is evaluated in a VM context rather than imported. */
+   search.mjs is an ES module shared by oncology.js and generative-epistemology. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { createContext, runInContext } from 'node:vm';
-import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
-
-const here = dirname(fileURLToPath(import.meta.url));
-const repo = join(here, '..');
-const ctx = createContext({});
-runInContext(readFileSync(join(repo, 'search.js'), 'utf8'), ctx);
-const S = ctx.EnclaveSearch;
+import * as S from '../search.mjs';
 
 const rec = (...fields) => S.index(fields);
 

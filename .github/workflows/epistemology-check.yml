@@ -25,6 +25,6 @@ jobs:
         with:
           node-version: "22"
       - run: node --check generative-epistemology/app.mjs
-      - run: node --check search.js
+      - run: node --check search.mjs
       - run: node --check oncology.js
       - run: node --test tests/test_epistemology.mjs tests/test_search.mjs
