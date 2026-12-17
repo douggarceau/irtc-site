@@ -74,9 +74,8 @@ function card(n){
   a.append(s);return a
 }
 function draw(){
-  const tokens=fold(q).split(' ').filter(Boolean);
   const cutoff=new Date(Date.now()-(period-1)*864e5).toISOString().slice(0,10);
-  const list=news.filter(n=>topicMatch(n,topic)&&(view==='all'||n.channels.includes(view))&&n.date>=cutoff&&tokens.every(t=>n.search.includes(t)));
+  const list=news.filter(n=>topicMatch(n,topic)&&(view==='all'||n.channels.includes(view))&&n.date>=cutoff&&EnclaveSearch.matches(n.search,q));
   $('oTotal').textContent=list.length.toLocaleString()+' update'+(list.length===1?'':'s')+' · '+(period===365?'Past year':'Past '+period+' days');
   $('oEntries').replaceChildren(...list.slice(0,limit).map(card));
   $('oMore').hidden=list.length<=limit;
@@ -113,10 +112,10 @@ function render(){
   draw()
 }
 function directory(){
-  const tokens=fold($('dQuery').value).split(' ').filter(Boolean);
+  const dq=$('dQuery').value;
   const co=$('dCountry').value;
   const allowed={treatment:['Treatment','Care & research'],program:['Pediatric program','Shared care'],research:['Trial site','Research lab','Trial network','Care & research','Grant recipient']};
-  const filtered=sites.filter(s=>(!co||s.country===co)&&(!kind||(kind==='neuro'?s.topics.includes('brain'):allowed[kind].some(v=>s.types.has(v))))&&tokens.every(t=>s.search.includes(t)));
+  const filtered=sites.filter(s=>(!co||s.country===co)&&(!kind||(kind==='neuro'?s.topics.includes('brain'):allowed[kind].some(v=>s.types.has(v))))&&EnclaveSearch.matches(s.search,dq));
   $('dTotal').textContent=filtered.length.toLocaleString()+' listing'+(filtered.length===1?'':'s')+' · '+new Set(filtered.map(s=>s.country)).size+' '+(new Set(filtered.map(s=>s.country)).size===1?'country':'countries');
   const list=$('dList');
   list.replaceChildren(...filtered.slice(0,directorySize).map(s=>{
@@ -146,11 +145,11 @@ async function setupDirectory(){
       const old=seen.get(key);
       old.topics=[...new Set([...old.topics,...s.topics])];
       if(!old.region&&s.region)old.region=s.region;
-      old.search+=' '+fold([s.region,s.source,s.trial,...s.topics.map(t=>labels[t])].join(' '));
+      old.search=old.search.replace(/ $/,'')+EnclaveSearch.index([s.region,s.source,s.trial,...s.topics.map(t=>labels[t])]);
       old.types.add(s.kind);old.extra.push(s);
       continue;
     }
-    seen.set(key,s);s.types=new Set([s.kind]);s.extra=[];s.search=fold([s.name,s.city,s.region,s.country,s.trial,s.source,...s.topics.map(t=>labels[t])].join(' '));sites.push(s)
+    seen.set(key,s);s.types=new Set([s.kind]);s.extra=[];s.search=EnclaveSearch.index([s.name,s.city,s.region,s.country,s.trial,s.source,...s.topics.map(t=>labels[t])]);sites.push(s)
   }
   sites.sort((a,b)=>fold(a.name).localeCompare(fold(b.name),'en',{ignorePunctuation:true}));
   $('dCountry').append(...[...new Set(sites.map(s=>s.country))].sort().map(c=>new Option(c,c)));
@@ -164,7 +163,7 @@ async function start(){
   const [tree,data]=await Promise.all([load('topics'),load('latest')]);
   topics=tree;labels={all:'All pediatric oncology'};
   for(const t of topics)for(const x of [t,...t.children])labels[x.id]=x.label;
-  news=data.items.filter(n=>n.date>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)).map(n=>({...n,search:fold([n.title,n.summary,n.source,n.terms,n.label,...n.topics.map(t=>labels[t])].join(' '))}));
+  news=data.items.filter(n=>n.date>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)).map(n=>({...n,search:EnclaveSearch.index([n.title,n.summary,n.source,n.terms,n.label,...n.topics.map(t=>labels[t])])}));
   restore();menu();
   $('oFilter').append(...Object.entries(channelNames).map(([k,v])=>new Option(v,k)));
   $('oFilter').onchange=e=>change(topic,e.target.value);
