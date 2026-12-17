@@ -1,0 +1,29 @@
+name: Verify cited claims
+
+on:
+  workflow_dispatch:
+    inputs:
+      document:
+        description: Path to a document in the repo to check
+        required: true
+  pull_request:
+    paths:
+      - 'scripts/verify.py'
+      - 'tests/test_verify.py'
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest tests.test_verify -v
+      - name: Check a document against the registry
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/verify.py "${{ inputs.document }}" --fetch
