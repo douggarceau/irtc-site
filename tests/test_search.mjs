@@ -94,3 +94,24 @@ test('subgroup tags are distinct', () => {
   assert.ok(S.matches(shh, 'ATRT-SHH'));
   assert.ok(S.matches(tyr, 'ATRT'), 'a subgroup record is still an ATRT record');
 });
+
+test('full British and US spellings find a short label, and the workshop is cross-listed',()=>{
+  const fields=S.withTopics({topics:['general'],url:'https://pubmed.ncbi.nlm.nih.gov/41680284/'});
+  assert.ok(fields.topics.includes('brain') && fields.topics.includes('atrt'));
+  for(const q of ['atypical teratoid/rhabdoid tumours','atypical teratoid rhabdoid tumor','AT-RT']){
+    assert.ok(S.matches(rec(fields.terms),q));
+  }
+  assert.ok(S.matches(rec('INI‑1'),'hSNF5'));
+  assert.ok(!S.matches(rec('RTPS2'),'RTPS1'));
+  assert.ok(S.matches(rec('Tazverik'),'EPZ-6438'));
+  assert.ok(!S.matches(rec('Tazverik'),'EZH2'));
+});
+
+test('an unspecified malignant rhabdoid tumor does not imply a CNS or extracranial site',()=>{
+  const unspecified = rec('Malignant rhabdoid tumour');
+  assert.ok(S.matches(unspecified,'MRT'));
+  assert.ok(!S.matches(unspecified,'eMRT'));
+  assert.ok(!S.matches(unspecified,'ATRT'));
+  assert.ok(S.matches(rec('RTPS-1'),'RTPS1'));
+  assert.ok(!S.matches(rec('RTPS-1'),'RTPS-2'));
+});

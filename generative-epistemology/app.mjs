@@ -1,8 +1,9 @@
+import {withReferences, reviewedOn} from './references.mjs';
 import {evidenceRecords,queryRecords,makeBrief,briefText,compareBrief,publicTerm,words} from './core.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x};
 let index, records=[], matches=[], choices=new Set(), criteria, visible=24;
-const brief=()=>makeBrief(criteria,matches,matches.filter(r=>choices.has(r.url)),index.updated);
+const brief=()=>({...makeBrief(criteria,matches,matches.filter(r=>choices.has(r.url)),index.updated),referencesReviewed:reviewedOn});
 const fill=(id,items,render)=>$(id).replaceChildren(...items.map(render));
 function renderRecords(){
   $('record-count').textContent=choices.size+' selected · showing '+Math.min(visible,matches.length)+' of '+matches.length+' matches';
@@ -48,11 +49,11 @@ async function load(){
   try{
     const [data,topics]=await Promise.all([get('../data/oncology/latest.json'),get('../data/oncology/topics.json')]);
     if(!Array.isArray(data.items)||!Array.isArray(topics))throw new Error('Unexpected source format.');
-    index=data;records=evidenceRecords(data);
+    index=data;records=evidenceRecords(withReferences(data));
     if(!records.length)throw new Error('No valid records in index.');
     for(const t of topics){const group=el('optgroup');group.label=t.label;for(const row of [t,...(t.children||[])]){const opt=el('option',row.label);opt.value=row.id;group.append(opt)}$('topic').append(group)}
     if(topics.some(t=>t.id==='brain'))$('topic').value='brain';
-    $('index-status').textContent=records.length+' usable indexed records · Source index updated '+(data.updated||'unknown')+' · Pediatric oncology coverage is incomplete.';
+    $('index-status').textContent=records.length+' searchable records, including '+records.filter(r=>r.reference).length+' supplemental references (reviewed '+reviewedOn+') · Source index updated '+(data.updated||'unknown')+' · Pediatric oncology coverage is incomplete.';
     $('run').disabled=false;
   }catch(e){$('index-status').textContent='Research index unavailable. No evidence map can be generated until the source loads. '+e.message}
 }

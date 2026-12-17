@@ -14,7 +14,7 @@
    - Intracranial ATRT and extracranial rhabdoid tumour are kept as separate entities.
 */
 export const fold = function (s) {
-  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  return (s || '').normalize('NFD').replace(/\p{Pd}/gu, ' ').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/['\u2019]/g, '').replace(/[^a-z0-9\u0080-\uffff]+/g, ' ').trim();
 };
 
@@ -22,11 +22,14 @@ export const fold = function (s) {
    "AT/RT" -> "at rt", "teratoid/rhabdoid" -> "teratoid rhabdoid", "INI-1" -> "ini 1". */
 export const ALIASES = [
   { tag: 'atrt', label: 'Atypical teratoid/rhabdoid tumour (CNS)', res: [
-    /\batrt\b/g, /\bat rt\b/g, /\batypical teratoid rhabdoid\b/g, /\batypical teratoid\b/g
+    /\batrt\b/g, /\bat rt\b/g, /\batypical teratoid rhabdoid(?: tumou?rs?)?\b/g, /\batypical teratoid\b/g
   ] },
   { tag: 'ecrt', label: 'Extracranial rhabdoid tumour', res: [
-    /\bemrt\b/g, /\bextracranial rhabdoid\b/g, /\bextracranial malignant rhabdoid\b/g,
-    /\bmalignant rhabdoid tumou?rs?\b/g, /\brenal rhabdoid\b/g
+    /\bemrt\b/g, /\bextracranial (?:malignant )?rhabdoid(?: tumou?rs?)?\b/g,
+    /\brenal rhabdoid(?: tumou?rs?)?\b/g
+  ] },
+  { tag: 'mrt', label: 'Malignant rhabdoid tumour (site unspecified)', res: [
+    /\bmrt\b/g, /\bmalignant rhabdoid tumou?rs?\b/g
   ] },
   { tag: 'smarcb1', label: 'SMARCB1 gene', res: [
     /\bsmarcb1\b/g, /\bsmarcb 1\b/g, /\bini1\b/g, /\bini 1\b/g,
@@ -34,8 +37,11 @@ export const ALIASES = [
   ] },
   { tag: 'smarca4', label: 'SMARCA4 gene', res: [/\bsmarca4\b/g, /\bsmarca 4\b/g, /\bbrg1\b/g] },
   { tag: 'rtps', label: 'Rhabdoid tumour predisposition syndrome', res: [
-    /\brtps\b/g, /\brtps1\b/g, /\brtps2\b/g, /\brhabdoid tumou?r predisposition\b/g
+    /\brtps\b(?! [12]\b)/g, /\brhabdoid tumou?r predisposition(?: syndrome)?\b/g
   ] },
+  { tag: 'rtps1', label: 'RTPS type 1', res: [/\brtps ?1\b/g] },
+  { tag: 'rtps2', label: 'RTPS type 2', res: [/\brtps ?2\b/g] },
+  { tag: 'tazemetostat', label: 'Tazemetostat', res: [/\btazemetostat\b/g, /\btazverik\b/g, /\bepz ?6438\b/g] },
   { tag: 'atrt-tyr', label: 'ATRT-TYR subgroup', res: [/\batrt tyr\b/g, /\btyr subgroup\b/g] },
   { tag: 'atrt-shh', label: 'ATRT-SHH subgroup', res: [/\batrt shh\b/g, /\bshh subgroup\b/g] },
   { tag: 'atrt-myc', label: 'ATRT-MYC subgroup', res: [/\batrt myc\b/g, /\bmyc subgroup\b/g] }
@@ -76,7 +82,7 @@ export function parse(foldedText) {
    never collide with a word a user types. Padded with spaces for boundary matching. */
 export function index(fields) {
   var folded = fold(Array.isArray(fields) ? fields.join(' ') : fields);
-  var tags = parse(folded).tags.map(function (t) { return '#' + t; });
+  var tags = entityTags(parse(folded).tags);
   return ' ' + folded + (tags.length ? ' ' + tags.join(' ') : '') + ' ';
 }
 
@@ -100,4 +106,24 @@ export function matches(indexed, query, opts) {
     if (!widened) return false;
   }
   return true;
+}
+
+// Reviewed subject headings from the article, not conclusions about efficacy.
+// Never tag a kidney-only paper as CNS disease based on "rhabdoid" alone.
+export function withTopics(record) {
+  if (!/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/41680284\/?$/.test(record.url)) return record;
+  return { ...record, topics: [...new Set([...(record.topics || []), 'brain', 'atrt'])],
+    terms: [record.terms, 'ATRT SMARCB1 SMARCA4 DCAF5 MDM2 PDGFR FGFR1 BRD9 EP400 TIP60 EZH2'].filter(Boolean).join(' ') };
+}
+
+// Research maps require complete tokens even when the news UI allows prefixes.
+// Retain original words so a search for "rhabdoid" still finds long titles.
+function entityTags(tags) {
+  const values = tags.map(t => '#' + t);
+  if (tags.includes('rtps1') || tags.includes('rtps2')) values.push('#rtps');
+  return values;
+}
+export function concepts(value, indexing = false) {
+  var p = parse(fold(value));
+  return p.residual.concat(indexing ? entityTags(p.tags) : p.tags.map(t => '#' + t));
 }

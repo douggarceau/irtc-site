@@ -14,7 +14,7 @@
 <form id="query-form">
 <label for="topic">Cancer type</label><select id="topic" required><option value="all">All indexed pediatric oncology</option></select>
 <div class="fields"><div><label for="a">Concept A</label><input id="a" type="search" required maxlength="120" placeholder="e.g. molecular subtype" autocomplete="off"></div><div><label for="b">Concept B (optional)</label><input id="b" type="search" maxlength="120" placeholder="e.g. prognosis" autocomplete="off"></div></div>
-<p class="hint">Each concept matches all its words in the indexed title, description or terms. With two concepts, records matching either or both are mapped separately.</p>
+<p class="hint">Each concept matches whole words and recognized aliases in the indexed title, description or subject terms. Trial references link to the current registry. With two concepts, records matching either or both are mapped separately.</p>
 <button type="submit" id="run" disabled>Generate evidence map</button>
 </form></section>
 <section id="result" hidden aria-live="polite">

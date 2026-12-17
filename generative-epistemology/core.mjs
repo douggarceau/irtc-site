@@ -1,4 +1,5 @@
 // Local, deterministic research-question generator. Never infer clinical outcomes from metadata.
+import {withTopics, concepts} from '../search.mjs';
 export const VERSION = 1;
 export const words = text => [...new Set(String(text ?? '').normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').match(/[\p{L}\p{N}]+/gu) || [])];
 export const publicTerm = text => String(text ?? '').trim().replace(/\s+/g,' ').slice(0,120);
@@ -7,6 +8,8 @@ export function safeLink(value) {
   catch { return null; }
 }
 export function category(r) {
+  if (r.kind === 'conference') return 'Conference abstract';
+  if (r.kind === 'reference-trial') return 'Trial reference (check current registry)';
   if (r.kind === 'paper') {
     if (r.channels?.includes('guidance')) return 'Review / guidance';
     if (r.channels?.includes('clinical')) return 'Clinical research publication';
@@ -17,22 +20,27 @@ export function category(r) {
   if (r.kind === 'grant') return 'Research funding record';
   return 'Other news / announcement';
 }
+const conceptTerms = (s,indexing = false) => concepts(s,indexing).flatMap(x => x.startsWith('#') ? [x] : words(x));
 export function evidenceRecords(index) {
   const seen = new Set();
   return (index?.items || []).flatMap(r => {
     const url = safeLink(r.url);
     if (!url || !r.title || !r.date || seen.has(url) || /\b(?:retraction notice|retracted publication|retraction of|withdrawn preprint)\b/i.test(r.title+' '+r.summary)) return [];
     seen.add(url);
-    return [{...r,url,type:category(r),tokens:new Set(words([r.title,r.terms,r.summary].join(' ')))}];
+    const tagged = withTopics(r);
+    const fields = [tagged.title,tagged.terms,tagged.summary,tagged.trial].flat().filter(Boolean);
+    const tokens = new Set(fields.flatMap(words));
+    for (const field of fields) for (const token of conceptTerms(field,true)) tokens.add(token);
+    return [{...tagged,url,type:category(tagged),tokens}];
   });
 }
 export function queryRecords(records, criteria) {
-  const A=words(criteria.a), B=words(criteria.b);
-  if (!A.length) return [];
-  const found=[];
+  const A=conceptTerms(criteria.a), B=conceptTerms(criteria.b);
+  if (!A.length || !words(criteria.a).length) return [];
+  const hasB=words(criteria.b).length>0, found=[];
   for (const r of records) {
     if (criteria.topic !== 'all' && !r.topics?.includes(criteria.topic)) continue;
-    const a=A.every(w=>r.tokens.has(w)), b=B.length>0 && B.every(w=>r.tokens.has(w));
+    const a=A.every(w=>r.tokens.has(w)), b=B.length>0 && hasB && B.every(w=>r.tokens.has(w));
     if (!a && !b) continue;
     found.push({...r,match:a&&b?'Both concepts':a?'Concept A only':'Concept B only',rank:(a&&b?3:a?2:1)});
   }
@@ -41,7 +49,7 @@ export function queryRecords(records, criteria) {
 export function makeBrief(criteria, matches, selected, indexUpdated) {
   const a=publicTerm(criteria.a), b=publicTerm(criteria.b), scope=criteria.scope||'Selected topic';
   if (!words(a).length) throw new Error('Enter at least one research concept.');
-  const rows=selected.map((r,i)=>({number:i+1,title:r.title,date:r.date,source:r.source,url:r.url,type:r.type,match:r.match,summary:r.summary||''}));
+  const rows=selected.map((r,i)=>({number:i+1,title:r.title,date:r.date,source:r.source,url:r.url,type:r.type,match:r.match,summary:r.summary||'',supplemental:Boolean(r.reference)}));
   const counts=matches.reduce((map,r)=>(map[r.match]=(map[r.match]||0)+1,map),{});
   const types=matches.reduce((map,r)=>(map[r.type]=(map[r.type]||0)+1,map),{});
   const two=Boolean(words(b).length);
@@ -78,10 +86,10 @@ export function compareBrief(previous,current) {
 }
 export function briefText(b) {
   return ['Enclave — Generative Epistemology','RESEARCH QUESTIONS ONLY — not established findings or treatment recommendations.',
-    'Index refreshed: '+b.indexUpdated,'Topic: '+b.criteria.scope,'Concept A: '+b.criteria.a,'Concept B: '+(b.criteria.b||'Not supplied'),
+    'Index refreshed: '+b.indexUpdated,...(b.referencesReviewed?['Supplemental references reviewed: '+b.referencesReviewed]:[]),'Topic: '+b.criteria.scope,'Concept A: '+b.criteria.a,'Concept B: '+(b.criteria.b||'Not supplied'),
     'Matching indexed records: '+b.matchCount, ...Object.entries(b.counts).map(([k,v])=>k+': '+v),...Object.entries(b.types).map(([k,v])=>k+': '+v),
     '', 'Competing hypotheses — UNTESTED', ...b.hypotheses.flatMap(h=>[h.label,h.statement,'Evidence review: '+h.test,'']),
     'Index coverage and limitations',...b.gaps.map(s=>'- '+s),'','Literature review plan',...b.plan.map((s,i)=>(i+1)+'. '+s),
-    '','Selected records (metadata only, not evidence of a hypothesis):',...b.rows.flatMap(r=>['['+r.number+'] '+r.title,r.type+' | '+r.source+' | '+r.date+' | '+r.match,r.url,''])
+    '','Selected records (metadata only, not evidence of a hypothesis):',...b.rows.flatMap(r=>['['+r.number+'] '+r.title,(r.supplemental?'Supplemental reference | ':'')+r.type+' | '+r.source+' | '+r.date+' | '+r.match,r.url,''])
   ].join('\n');
 }

@@ -1,5 +1,5 @@
 /* Enclave's public news index. All filters operate on the same deduplicated records. */
-import {index as esIndex, matches as esMatches} from './search.mjs';
+import {index as esIndex, matches as esMatches, withTopics} from './search.mjs';
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
@@ -164,7 +164,7 @@ async function start(){
   const [tree,data]=await Promise.all([load('topics'),load('latest')]);
   topics=tree;labels={all:'All pediatric oncology'};
   for(const t of topics)for(const x of [t,...t.children])labels[x.id]=x.label;
-  news=data.items.filter(n=>n.date>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)).map(n=>({...n,search:esIndex([n.title,n.summary,n.source,n.terms,n.label,...n.topics.map(t=>labels[t])])}));
+  news=data.items.map(withTopics).filter(n=>n.date>=new Date(Date.now()-364*864e5).toISOString().slice(0,10)).map(n=>({...n,search:esIndex([n.title,n.summary,n.source,n.terms,n.label,...n.topics.map(t=>labels[t])])}));
   restore();menu();
   $('oFilter').append(...Object.entries(channelNames).map(([k,v])=>new Option(v,k)));
   $('oFilter').onchange=e=>change(topic,e.target.value);
