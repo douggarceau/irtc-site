@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generative Epistemology | Enclave</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head><body>
+<header><div class="shell"><a class="return" href="../">← Enclave</a><h1>Generative Epistemology</h1></div></header>
+<main class="shell">
+<p class="intro">Literature-grounded research questions, evidence mapping and competing hypotheses.</p>
+<div class="notice"><strong>Research use only.</strong> Enter public research concepts, never patient information or unpublished research. This tool works from indexed descriptions, not full-text evidence appraisal. Generated hypotheses are untested and are not medical advice.</div>
+<section class="panel" aria-labelledby="search-heading"><h2 id="search-heading">Research question</h2>
+<p id="index-status" role="status">Loading Enclave's research index…</p>
+<form id="query-form">
+<label for="topic">Cancer type</label><select id="topic" required><option value="all">All indexed pediatric oncology</option></select>
+<div class="fields"><div><label for="a">Concept A</label><input id="a" type="search" required maxlength="120" placeholder="e.g. molecular subtype" autocomplete="off"></div><div><label for="b">Concept B (optional)</label><input id="b" type="search" maxlength="120" placeholder="e.g. prognosis" autocomplete="off"></div></div>
+<p class="hint">Each concept matches all its words in the indexed title, description or terms. With two concepts, records matching either or both are mapped separately.</p>
+<button type="submit" id="run" disabled>Generate evidence map</button>
+</form></section>
+<section id="result" hidden aria-live="polite">
+<div class="panel"><h2>Evidence map</h2><p id="counts"></p><div id="types" class="types"></div><p class="hint">Publication and registry categories are metadata, not quality grades. A match does not establish a scientific relationship.</p><div id="limitations"></div></div>
+<div class="panel"><h2>Competing hypotheses</h2><p class="hint">Rule-generated, untested research questions. No new experiments or clinical conclusions are produced.</p><div id="hypotheses"></div></div>
+<div class="panel"><h2>Source records</h2><p class="hint">Choose sources to include in the exported brief. Selecting a source does not imply that it supports a hypothesis.</p><div id="record-count" role="status"></div><ul id="records"></ul><button id="more" type="button" hidden>Show more records</button></div>
+<div class="panel"><h2>Literature review plan</h2><ol id="plan"></ol><div class="actions"><button id="download" type="button">Download research brief</button><button id="save" class="secondary" type="button">Save evidence snapshot</button></div>
+<hr><label for="prior">Compare with an earlier evidence snapshot</label><input id="prior" type="file" accept=".json,application/json"><p id="revision" role="status"></p></div>
+</section>
+<noscript><div class="notice">JavaScript is required to use this local research workspace.</div></noscript>
+<footer>Sources: <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a> · <a href="https://clinicaltrials.gov/">ClinicalTrials.gov</a> · <a href="https://europepmc.org/">Europe PMC</a> · <a href="https://reporter.nih.gov/">NIH RePORTER</a>. The Enclave index is bounded and updated independently. No queries are submitted to an AI service or stored on a server.</footer>
+</main></body></html>

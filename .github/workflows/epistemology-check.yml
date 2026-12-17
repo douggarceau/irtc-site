@@ -1,0 +1,28 @@
+name: Generative Epistemology checks
+on:
+  push:
+    paths:
+      - "generative-epistemology/**"
+      - "tests/test_epistemology.mjs"
+      - "index.html"
+      - "data/oncology/latest.json"
+      - ".github/workflows/epistemology-check.yml"
+  pull_request:
+    paths:
+      - "generative-epistemology/**"
+      - "tests/test_epistemology.mjs"
+      - "index.html"
+      - "data/oncology/latest.json"
+      - ".github/workflows/epistemology-check.yml"
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check generative-epistemology/app.mjs
+      - run: node --test tests/test_epistemology.mjs
