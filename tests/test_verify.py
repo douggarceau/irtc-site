@@ -37,13 +37,25 @@ RECORDS = [
      'status': 'TERMINATED', 'minAge': '16 Years', 'maxAge': '',
      'enroll': '55', 'therapies': ['FHD-609'],
      'conditions': ['Advanced Synovial Sarcoma']},
+    # iSTAR. An earlier fixture said RECRUITING; the registry says WITHDRAWN, which is
+    # why enrolment is zero. Reported by GPT, confirmed against the registry.
     {'nct': 'NCT05952687',
      'title': 'Trial of Idasanutlin and Selinexor Therapy for Children With '
               'Progressive/Relapsed AT/RT or Extra-CNS Malignant Rhabdoid Tumors',
      'summary': 'MDM2 and XPO1 inhibition in rhabdoid tumours.',
-     'status': 'RECRUITING', 'minAge': '', 'maxAge': '30 Years',
+     'status': 'WITHDRAWN', 'whyStopped': 'Drug withdrawn by company.',
+     'minAge': '', 'maxAge': '30 Years',
      'enroll': '0', 'therapies': ['Idasanutlin', 'Selinexor'],
      'conditions': ['Rhabdoid Tumor', 'Atypical Teratoid/Rhabdoid Tumor']},
+    # CFT-8634: a second BRD9 degrader, so target-level matching cannot tell it apart
+    # from FHD-609.
+    {'nct': 'NCT05355753',
+     'title': 'CFT8634 in Locally Advanced or Metastatic Synovial Sarcoma or '
+              'SMARCB1-Null Solid Tumors',
+     'summary': 'Oral BRD9 degrader.',
+     'status': 'TERMINATED', 'minAge': '16 Years', 'maxAge': '',
+     'enroll': '36', 'therapies': ['CFT8634'],
+     'conditions': ['Synovial Sarcoma']},
 ]
 
 
@@ -118,10 +130,54 @@ class TestVerify(unittest.TestCase):
         self.assertIn(('age-exclusion', 'NCT03709680'),
                       self.kinds(doc, min_age_months=12.0))
 
-    def test_empty_trial_is_flagged(self):
-        """A prioritised combination with a registered trial and nobody in it."""
+    def test_withdrawn_is_distinguished_from_an_empty_open_trial(self):
+        """Zero enrolment on a WITHDRAWN study is explained by the withdrawal.
+
+        Reporting it as an open trial nobody joined is a different and wrong claim.
+        """
         doc = 'MDM2 plus XPO1 should be evaluated preclinically (NCT05952687).'
-        self.assertIn(('empty-trial', 'NCT05952687'), self.kinds(doc))
+        found = self.kinds(doc)
+        self.assertIn(('withdrawn-trial', 'NCT05952687'), found)
+        self.assertNotIn(('empty-trial', 'NCT05952687'), found)
+
+    def test_withdrawal_reason_is_reported(self):
+        doc = 'Idasanutlin and selinexor, NCT05952687.'
+        hits = [f for f in verify(doc, index()) if f['kind'] == 'withdrawn-trial']
+        self.assertTrue(hits)
+        self.assertIn('Drug withdrawn by company', hits[0]['detail'])
+
+    def test_two_correct_citations_in_one_paragraph_do_not_cross_contaminate(self):
+        """Reported by GPT: each ID was inheriting the other's drug names.
+
+        Both citations below are correct. Neither should be flagged.
+        """
+        doc = ('The BRD9 degrader FHD-609 was tested in NCT04965753, and the MDM2 '
+               'inhibitor idasanutlin with selinexor in NCT05952687.')
+        found = self.kinds(doc)
+        for kind in ('intervention-mismatch', 'drug-mismatch'):
+            self.assertNotIn((kind, 'NCT04965753'), found)
+            self.assertNotIn((kind, 'NCT05952687'), found)
+
+    def test_a_wrong_citation_beside_a_correct_one_is_still_caught(self):
+        """Narrowing the span must not blind the check to a real error next to it."""
+        doc = ('The BRD9 degrader FHD-609 was tested in NCT04965753, and BRD9 '
+               'tractability is supported by NCT03709680.')
+        found = self.kinds(doc)
+        self.assertIn(('intervention-mismatch', 'NCT03709680'), found)
+        self.assertNotIn(('intervention-mismatch', 'NCT04965753'), found)
+
+    def test_two_drugs_sharing_a_target_are_not_interchangeable(self):
+        """Reported by GPT: CFT-8634 cited to the FHD-609 trial passed the target check.
+
+        Both degrade BRD9, so only drug-level identity catches this.
+        """
+        found = self.kinds('The BRD9 degrader CFT-8634 was evaluated in NCT04965753.')
+        self.assertIn(('drug-mismatch', 'NCT04965753'), found)
+        self.assertNotIn(('intervention-mismatch', 'NCT04965753'), found)
+
+    def test_correct_drug_citation_is_not_flagged(self):
+        found = self.kinds('CFT-8634 was evaluated in NCT05355753.')
+        self.assertNotIn(('drug-mismatch', 'NCT05355753'), found)
 
     def test_unknown_id_is_reported_not_silently_passed(self):
         self.assertIn(('not-in-index', 'NCT09999999'),
@@ -154,3 +210,36 @@ class TestVerify(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestSeverity(unittest.TestCase):
+    """A correct citation to a closed trial is context, not an error."""
+
+    def find(self, doc):
+        return {(f['kind'], f['severity']) for f in verify(doc, index())}
+
+    def test_closed_trial_correctly_cited_is_context_not_error(self):
+        doc = 'FHD-609 was evaluated in NCT04965753, which was terminated.'
+        self.assertIn(('inactive-trial', 'context'), self.find(doc))
+
+    def test_closed_trial_described_as_active_is_an_error(self):
+        doc = 'The BRD9 degrader FHD-609 trial NCT04965753 is currently enrolling.'
+        self.assertIn(('inactive-trial', 'error'), self.find(doc))
+
+    def test_exit_code_ignores_context_only_findings(self):
+        idx = write_index()
+
+        def doc_with(text):
+            fh = tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False)
+            fh.write(text)
+            fh.close()
+            return fh.name
+
+        # correct citation to a terminated, age-restricted trial: findings, no errors
+        ok = doc_with('FHD-609 was evaluated in NCT04965753, now terminated.')
+        self.assertEqual(main([ok, '--index', idx]), 0)
+        # a genuine miscitation still fails
+        bad = doc_with('BRD9 tractability is supported by NCT03709680.')
+        self.assertEqual(main([bad, '--index', idx]), 1)
+
+

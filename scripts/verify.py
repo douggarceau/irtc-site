@@ -39,9 +39,42 @@ TERMS = {
     'FGFR/PDGFR': ['fgfr', 'pdgfr', 'lenvatinib', 'cabozantinib'],
 }
 
+# Specific agents, checked on their own. Two drugs can share a target and still not
+# be each other: citing NCT04965753 (FHD-609) for CFT-8634 is wrong even though both
+# degrade BRD9. Target-level matching alone lets that through.
+DRUGS = {
+    'FHD-609': ['fhd-609', 'fhd609'], 'CFT-8634': ['cft-8634', 'cft8634'],
+    'tazemetostat': ['tazemetostat', 'tazverik', 'epz-6438'],
+    'valemetostat': ['valemetostat'], 'selinexor': ['selinexor'],
+    'eltanexor': ['eltanexor'], 'idasanutlin': ['idasanutlin', 'ro5503781'],
+    'milademetan': ['milademetan'], 'palbociclib': ['palbociclib'],
+    'ribociclib': ['ribociclib', 'lee011'], 'alisertib': ['alisertib'],
+    'tiragolumab': ['tiragolumab'], 'paxalisib': ['paxalisib'],
+    'gallium maltolate': ['gallium maltolate'], 'MV-NIS': ['mv-nis'],
+}
+
 AGE = re.compile(r'(\d+(?:\.\d+)?)\s*(year|month|week|day)s?', re.I)
 MONTHS = {'year': 12.0, 'month': 1.0, 'week': 12 / 52.0, 'day': 12 / 365.0}
-DEAD = {'TERMINATED', 'WITHDRAWN', 'SUSPENDED', 'NO_LONGER_AVAILABLE'}
+DEAD = {'TERMINATED', 'SUSPENDED', 'NO_LONGER_AVAILABLE'}
+
+# Not every finding is a defect. A trial correctly described as terminated still
+# produces an inactive-trial finding, and that is context, not an error, unless the
+# document presents it as active. Severity keeps the two apart so a reader is not
+# told a correct citation is wrong.
+SEVERITY = {
+    'malformed-id': 'error', 'conflicting-citation': 'error',
+    'intervention-mismatch': 'error', 'drug-mismatch': 'error',
+    'age-exclusion': 'context', 'withdrawn-trial': 'context',
+    'empty-trial': 'context', 'inactive-trial': 'context',
+    'not-in-index': 'unchecked',
+}
+ACTIVE_CLAIM = re.compile(
+    r'\b(ongoing|recruiting|currently enrolling|accruing|is enrolling|under way|'
+    r'underway|in progress|active trial)\b', re.I)
+# WITHDRAWN is its own case: the study stopped before enrolling anyone, so zero
+# enrolment is explained by the withdrawal and must not be reported as an open trial
+# nobody joined.
+WITHDRAWN = 'WITHDRAWN'
 
 
 def months(text):
@@ -89,15 +122,31 @@ def paragraph_bounds(doc, start, end):
     return lo, hi if hi != -1 else len(doc)
 
 
-def paragraph(doc, start, end):
-    """The whole enclosing paragraph, for deciding what a citation is cited FOR.
+def claim_span(doc, start, end):
+    """The text a citation is answerable for.
 
-    Term detection must not use the truncated display context: a table row can name
-    its intervention well before the trial ID, and clipping to a fixed width silently
-    drops it, which is how a real conflicting citation goes unreported.
+    The whole paragraph is too wide: two correct citations in one paragraph each
+    inherit the other's drug names and both get falsely flagged. A fixed width is too
+    narrow: a table row names its drug well before the ID. So take the paragraph, then
+    cut it back to the nearest other citation on either side — each ID claims the text
+    between it and its neighbours.
     """
     lo, hi = paragraph_bounds(doc, start, end)
-    return doc[lo:hi]
+    for m in NCT.finditer(doc, lo, hi):
+        if m.end() <= start:
+            lo = max(lo, m.end())
+        elif m.start() >= end:
+            hi = min(hi, m.start())
+    # A citation trails its claim, so the text before it is its own. Text after it
+    # belongs to the next claim, except a short trailing clause such as "(FHD-609)".
+    # Stop at the first clause boundary so a neighbouring claim's drugs stay out.
+    tail = doc[end:hi]
+    cut = len(tail)
+    for sep in (', and ', ', or ', '; ', '. ', '\n'):
+        i = tail.find(sep)
+        if i != -1:
+            cut = min(cut, i)
+    return doc[lo:start] + doc[start:end] + tail[:cut]
 
 
 def claimed_terms(snippet):
@@ -120,7 +169,8 @@ def verify(doc, index, min_age_months=24.0):
                 'context': snippet})
             continue
 
-        terms = claimed_terms(paragraph(doc, m.start(), m.end()))
+        span = claim_span(doc, m.start(), m.end())
+        terms = claimed_terms(span)
         if terms:
             seen.setdefault(raw, {})[paragraph_bounds(doc, m.start(), m.end())[0]] = terms
 
@@ -137,6 +187,15 @@ def verify(doc, index, min_age_months=24.0):
                 findings.append({
                     'kind': 'intervention-mismatch', 'id': raw,
                     'detail': f'cited near "{name}" but the record does not mention it. '
+                              f'Record: {rec.get("title", "")[:90]}',
+                    'context': snippet})
+
+        low = span.lower()
+        for drug, keys in DRUGS.items():
+            if any(k in low for k in keys) and not any(k in text for k in keys):
+                findings.append({
+                    'kind': 'drug-mismatch', 'id': raw,
+                    'detail': f'cited for {drug}, which the record does not name. '
                               f'Record: {rec.get("title", "")[:90]}',
                     'context': snippet})
 
@@ -157,9 +216,17 @@ def verify(doc, index, min_age_months=24.0):
             enroll = int(str(rec.get('enroll', '')).strip() or -1)
         except ValueError:
             enroll = -1
-        if enroll == 0:
+        if status == WITHDRAWN:
+            why = str(rec.get('whyStopped', '')).strip()
+            findings.append({
+                'kind': 'withdrawn-trial', 'id': raw,
+                'detail': 'registry status WITHDRAWN: stopped before enrolling its first '
+                          'participant' + (f'. Reason given: {why}' if why else ''),
+                'context': snippet})
+        elif enroll == 0:
             findings.append({'kind': 'empty-trial', 'id': raw,
-                             'detail': 'enrolment recorded as 0',
+                             'detail': 'enrolment recorded as 0 with status '
+                                       f'{status or "unknown"}',
                              'context': snippet})
 
     for nct, by_para in seen.items():
@@ -173,8 +240,16 @@ def verify(doc, index, min_age_months=24.0):
                           + ' | '.join(', '.join(sorted(g)) for g in groups),
                 'context': ''})
 
+    for f in findings:
+        f['severity'] = SEVERITY.get(f['kind'], 'context')
+        if f['kind'] in ('withdrawn-trial', 'inactive-trial', 'empty-trial') \
+                and ACTIVE_CLAIM.search(f.get('context', '')):
+            f['severity'] = 'error'
+            f['detail'] += '; the document describes it as active'
+
     order = {'malformed-id': 0, 'conflicting-citation': 1, 'intervention-mismatch': 2,
-             'age-exclusion': 3, 'empty-trial': 4, 'inactive-trial': 5, 'not-in-index': 6}
+             'drug-mismatch': 3, 'age-exclusion': 4, 'withdrawn-trial': 5, 'empty-trial': 6,
+             'inactive-trial': 7, 'not-in-index': 8}
     findings.sort(key=lambda f: (order.get(f['kind'], 9), f['id']))
     return findings
 
@@ -182,9 +257,10 @@ def verify(doc, index, min_age_months=24.0):
 def report(findings):
     if not findings:
         return 'No findings.'
-    lines = [f'{len(findings)} finding(s):', '']
+    errors = sum(1 for f in findings if f.get('severity') == 'error')
+    lines = [f'{len(findings)} finding(s), {errors} error(s):', '']
     for f in findings:
-        lines.append(f'[{f["kind"]}] {f["id"]}')
+        lines.append(f'[{f.get("severity", "context")}] [{f["kind"]}] {f["id"]}')
         lines.append(f'  {f["detail"]}')
         if f['context']:
             lines.append(f'  cited as: ...{f["context"]}...')
@@ -217,7 +293,12 @@ def main(argv=None):
 
     findings = verify(doc, index, a.min_age_months)
     print(json.dumps(findings, indent=2) if a.json else report(findings))
-    return 1 if findings else 0
+    checked = sorted({m.group(0).upper() for m in NCT.finditer(doc)})
+    unchecked = sorted({f['id'] for f in findings if f['kind'] == 'not-in-index'})
+    print(f'\nIDs seen: {len(checked)}; with no registry record available: '
+          f'{len(unchecked)}' + (f' ({", ".join(unchecked)})' if unchecked else ''),
+          file=sys.stderr)
+    return 1 if any(f.get('severity') == 'error' for f in findings) else 0
 
 
 def fetch(ids):
@@ -235,6 +316,7 @@ def fetch(ids):
                 'title': p['identificationModule'].get('briefTitle', ''),
                 'summary': p.get('descriptionModule', {}).get('briefSummary', ''),
                 'status': p['statusModule'].get('overallStatus', ''),
+                'whyStopped': p['statusModule'].get('whyStopped', ''),
                 'minAge': e.get('minimumAge', ''), 'maxAge': e.get('maximumAge', ''),
                 'enroll': str(p.get('designModule', {}).get('enrollmentInfo', {}).get('count', '')),
                 'conditions': p.get('conditionsModule', {}).get('conditions', []),
