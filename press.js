@@ -273,6 +273,7 @@
   rail(l,a,left);rail(r,b,right);
   decorate(a,0);decorate(b,1);
   const top=element('div','nd-report');center.prepend(top);
+  if(kids){const ge=$('.ge-home-link');if(ge)center.prepend(ge);}
   const draw=()=>{
    stamp(bar,[date.dateTime||date.dataset.refreshed]);
    const row=record.querySelector('article'),link=row?.querySelector('h3 a');
