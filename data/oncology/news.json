@@ -544,6 +544,112 @@
       "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/ojemda",
       "title": "EU grants conditional authorization for tovorafenib in pediatric low-grade glioma",
       "summary": "The decision covers patients aged six months and older whose tumors progressed after systemic therapy and carry a BRAF fusion, rearrangement or V600 mutation. The regulator requires further evidence, including a comparison with chemotherapy."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "atrt",
+        "embryonal"
+      ],
+      "source": "Journal of Neuro-Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43206586/",
+      "title": "Eight-child series describes MRI patterns of post-treatment radiation effects in embryonal brain tumors",
+      "summary": "A retrospective case series described nine post-treatment radiation-effect episodes in eight children with AT/RT or embryonal tumor with multilayered rosettes after high-dose chemotherapy, autologous transplantation and radiotherapy. Lesions arose within boost fields, usually without restricted diffusion or mass effect, and five children initially treated for presumed progression received additional oncologic interventions; the very small series can suggest imaging clues but cannot define a diagnostic rule."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "teams",
+      "topics": [
+        "brain",
+        "dmg",
+        "leukemia",
+        "aml",
+        "neuroblastoma",
+        "bone",
+        "soft-tissue",
+        "care",
+        "transplant"
+      ],
+      "source": "Children’s Hospital Colorado",
+      "url": "https://www.prnewswire.com/news-releases/childrens-hospital-colorado-advances-car-t-cancer-research-with-three-first-in-human-clinical-trials-302970884.html",
+      "title": "Colorado program plans three pediatric first-in-human cellular-therapy studies for 2027",
+      "summary": "Children’s Hospital Colorado announced plans for Phase 1 programs evaluating B7-H3-CXCR2 CAR T cells in difficult solid tumors, CD64 CAR T cells in relapsed or refractory AML, and CD99-targeted antibody or dual CD99/B7-H3 CAR T approaches in DIPG. The pediatric studies are not open, depend on regulatory and institutional approvals and have no human efficacy results; an adult CD64 study began in July 2026."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "clinical",
+      "topics": [
+        "lymphoma",
+        "nhl"
+      ],
+      "source": "Leukemia & Lymphoma · JPLSG B-NHL14",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43202349/",
+      "title": "JPLSG trial analysis leaves MRD and PET prognostic value uncertain in high-risk pediatric B-cell lymphoma",
+      "summary": "An exploratory analysis of 44 patients in the rituximab-containing JPLSG B-NHL14 trial evaluated minimal disseminated disease, minimal residual disease and PET-CT, but each marker was available in only 14–18 patients. The sole relapse followed an equivocal response-evaluation PET result, while MYC-based MRD was positive in three patients who did not relapse; the small evaluable subsets do not establish prognostic utility."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "Haematologica",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43200766/",
+      "title": "Pediatric AML cohorts distinguish del(7q) from monosomy 7 and link prognosis to molecular context",
+      "summary": "A genomic analysis of 330 Japanese AML-05 samples, with validation in 1,918 TARGET cases, found that monosomy 7 and del(7q) had different molecular patterns. Del(7q) was associated with worse event-free survival in AML-05 and in TARGET non-core-binding-factor AML, but not across the full TARGET cohort; the rare cytogenetic subgroups and retrospective analyses do not show that changing treatment improves outcomes."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "advances",
+      "topics": [
+        "lymphoma",
+        "alcl"
+      ],
+      "source": "Cancer Treatment and Research Communications",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43205264/",
+      "title": "Fujian cohort reports outcomes in pediatric ALK-positive anaplastic large-cell lymphoma",
+      "summary": "A multicenter retrospective study followed 37 children with newly diagnosed systemic ALK-positive anaplastic large-cell lymphoma treated in Fujian Province from 2011 through 2023. Estimated five-year overall survival was 75.6% and event-free survival 67.6%; all three patients with concurrent hemophagocytic lymphohistiocytosis progressed rapidly, but that signal is based on only three cases and requires prospective validation."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "advances",
+      "topics": [
+        "care",
+        "general"
+      ],
+      "source": "Lasers in Medical Science",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43203301/",
+      "title": "Brazilian observational study reports oral-mucositis rates with prophylactic LED photobiomodulation",
+      "summary": "At one pediatric oncology hospital, 205 patients received daily intraoral red-light photobiomodulation during 698 high-dose methotrexate cycles. Oral mucositis occurred in 9.7% of cycles, usually grade 1 or 2, and more severe cases had longer hospital stays; because every patient received the intervention and there was no comparison group, the study cannot determine how much the protocol prevented mucositis."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "Journal of Palliative Medicine",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43202681/",
+      "title": "North India pediatric palliative-care audit identifies gaps in goals-of-care documentation",
+      "summary": "A retrospective audit examined 21 deceased patients from a 33-patient advanced-cancer cohort at Homi Bhabha Cancer Hospital and Research Centre, New Chandigarh. No ICU deaths occurred and 90.5% died at home, while formal goals-of-care or resuscitation documentation was present for 28.6% and psychological support for 47.6%; the small single-center review lacks family-reported experience and cannot compare models of care."
+    },
+    {
+      "date": "2026-12-17",
+      "kind": "teams",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "Cancer Epidemiology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43205250/",
+      "title": "Rapid review finds sparse evidence on childhood cancer survival in migrant and refugee families",
+      "summary": "A rapid review found only four eligible studies among 119 records: reports from Finland, Switzerland and Turkey described survival disadvantages for migrant or refugee children, while an older disparity among children of Turkish descent in Germany was not seen in more recent periods. The evidence is too limited and heterogeneous for pooled estimates or causal conclusions, underscoring a major data gap."
     }
   ]
 }
