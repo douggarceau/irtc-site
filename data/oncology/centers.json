@@ -5580,6 +5580,29 @@
       "source": "Union for International Cancer Control",
       "url": "https://www.uicc.org/membership/mahak-society-support-children-suffering-cancer",
       "topics": []
+    },
+    {
+      "name": "Homi Bhabha Cancer Hospital & Research Centre",
+      "city": "New Chandigarh",
+      "region": "Punjab",
+      "country": "India",
+      "kind": "Care & research",
+      "source": "Press Information Bureau, Government of India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310500&lang=2&reg=48",
+      "topics": []
+    },
+    {
+      "name": "Shenzhen Children’s Hospital",
+      "city": "Shenzhen",
+      "region": "Guangdong",
+      "country": "China",
+      "kind": "Care & research",
+      "source": "Chinese University of Hong Kong, Shenzhen",
+      "url": "https://med.cuhk.edu.cn/en/page/712",
+      "topics": [
+        "brain",
+        "leukemia"
+      ]
     }
   ]
 }
