@@ -5603,6 +5603,18 @@
         "brain",
         "leukemia"
       ]
+    },
+    {
+      "name": "Children’s Hospital of Soochow University",
+      "city": "Suzhou",
+      "region": "Jiangsu",
+      "country": "China",
+      "kind": "Care & research",
+      "source": "Soochow University",
+      "url": "https://eng.suda.edu.cn/eng/Research/AffiliatedHospitals/201712/ed5022a3-db4a-4c06-8aae-124b5c9dc7d1.html",
+      "topics": [
+        "leukemia"
+      ]
     }
   ]
 }
