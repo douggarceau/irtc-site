@@ -650,6 +650,77 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43205250/",
       "title": "Rapid review finds sparse evidence on childhood cancer survival in migrant and refugee families",
       "summary": "A rapid review found only four eligible studies among 119 records: reports from Finland, Switzerland and Turkey described survival disadvantages for migrant or refugee children, while an older disparity among children of Turkish descent in Germany was not seen in more recent periods. The evidence is too limited and heterogeneous for pooled estimates or causal conclusions, underscoring a major data gap."
+    },
+    {
+      "date": "2026-12-15",
+      "kind": "teams",
+      "topics": [
+        "brain"
+      ],
+      "source": "Society for Neuro-Oncology",
+      "url": "https://www.soc-neuro-onc.org/news/international-travel-scholarships-eano-sno-joint-meeting-on-pediatric-neuro-oncology",
+      "title": "SNO opens pediatric neuro-oncology meeting scholarships for professionals from LMICs",
+      "summary": "The Society for Neuro-Oncology opened applications for three scholarships supporting medical professionals from low- and middle-income countries to attend the June 2027 EANO-SNO pediatric neuro-oncology meeting. Each award includes registration, hotel accommodation and a $2,000 travel stipend; applications close January 29, 2027. This is a professional-development opportunity, not a research finding."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "neuroblastoma",
+        "hrnb"
+      ],
+      "source": "bioRxiv",
+      "url": "https://doi.org/10.64898/2026.12.17.774888",
+      "title": "Preprint links opaganib with N-Myc destabilization in neuroblastoma models",
+      "summary": "Researchers reported that opaganib bound and destabilized N-Myc in high-risk neuroblastoma cell lines and that combining it with oxaliplatin and doxorubicin reduced tumor volume and extended survival in immunocompetent mouse models. The work is a preprint awaiting peer review, remains preclinical and provides no evidence of safety or benefit in children."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "clinical",
+      "topics": [
+        "care",
+        "general"
+      ],
+      "source": "ClinicalTrials.gov · Mayo Clinic",
+      "url": "https://clinicaltrials.gov/study/NCT07729384",
+      "title": "Mayo STRUM music-therapy feasibility study begins recruiting adolescents receiving radiotherapy",
+      "summary": "NCT07729384 changed from not yet recruiting to recruiting after an actual December 17 start. The Mayo Clinic and NCI-supported single-group pilot plans to enroll 30 patients aged 12–17 for ten weeks of virtual ukulele-based music therapy during curative-intent radiotherapy; its primary outcomes are feasibility and acceptability, so it is not designed to establish prevention of cognitive decline."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "teams",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "Clinical Pharmacology & Therapeutics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43212243/",
+      "title": "Survey finds pharmacogenomic testing common but decision support limited in pediatric ALL care",
+      "summary": "In a cross-sectional survey of pediatric oncology institutions, 54 of 58 reported TPMT testing and 51 reported NUDT15 testing before thiopurine use. Among respondents to the relevant questions, 19 of 39 stored results as discrete electronic-record data and 10 used clinical decision support; variable denominators, self-reporting and the absence of toxicity outcomes limit conclusions about implementation quality."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "care",
+        "general"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210987/",
+      "title": "National surgical cohort links preoperative malnutrition indicators with pediatric oncology complications",
+      "summary": "A retrospective analysis of 10,219 children in the U.S. NSQIP-Pediatric database found that 24.4% met at least one malnutrition indicator. After adjustment, any indicator was associated with higher odds of postoperative infection and overall morbidity, with greater risk as indicators accumulated; database definitions and observational confounding prevent causal conclusions about nutritional intervention."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43210986/",
+      "title": "Recorded induction-treatment delays are associated with later relapse in childhood B-ALL cohort",
+      "summary": "A Chinese single-center analysis examined induction-treatment timing records in 606 children with B-cell acute lymphoblastic leukemia, 88 of whom relapsed after the day-46 landmark. Recorded delays in anthracycline, pegaspargase and intrathecal treatment were associated with subsequent relapse, but incomplete timing data and observational confounding mean the study cannot support causal scheduling recommendations."
     }
   ]
 }
