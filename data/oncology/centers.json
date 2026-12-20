@@ -5615,6 +5615,46 @@
       "topics": [
         "leukemia"
       ]
+    },
+    {
+      "name": "Barncancercentrum Linköping, H.K.H. Crown Princess Victoria Children’s and Youth Hospital",
+      "city": "Linköping",
+      "country": "Sweden",
+      "kind": "Care & research",
+      "source": "Swedish Regional Cancer Centres",
+      "url": "https://cancercentrum.se/diagnosbehandling/cancerdiagnoser/barncancer.8212.html?region=sydost",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "Barncancercentrum, Skåne University Hospital",
+      "city": "Lund",
+      "country": "Sweden",
+      "kind": "Treatment",
+      "source": "Southern Healthcare Region",
+      "url": "https://sodrasjukvardsregionen.se/barncancercentrum/",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "Barn- och ungdomscentrum, Norrland University Hospital",
+      "city": "Umeå",
+      "country": "Sweden",
+      "kind": "Treatment",
+      "source": "Region Västerbotten",
+      "url": "https://regionvasterbotten.se/organisation-och-verksamheter/sjukhusvard/a-d/barn-och-ungdomscentrum",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "Department for Paediatric Haematology and Tumour Diseases, Uppsala University Hospital",
+      "city": "Uppsala",
+      "country": "Sweden",
+      "kind": "Treatment",
+      "source": "Uppsala University Hospital",
+      "url": "https://www.akademiska.se/en/care-departments/childrens-hospital/paediatric-haematology-and-oncology/childrens-department-for-blood-and-tumor-diseases/",
+      "topics": [],
+      "region": ""
     }
   ]
 }
