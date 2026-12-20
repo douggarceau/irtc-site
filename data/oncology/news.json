@@ -721,6 +721,59 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43210986/",
       "title": "Recorded induction-treatment delays are associated with later relapse in childhood B-ALL cohort",
       "summary": "A Chinese single-center analysis examined induction-treatment timing records in 606 children with B-cell acute lymphoblastic leukemia, 88 of whom relapsed after the day-46 landmark. Recorded delays in anthracycline, pegaspargase and intrathecal treatment were associated with subsequent relapse, but incomplete timing data and observational confounding mean the study cannot support causal scheduling recommendations."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "dmg",
+        "hgg",
+        "ependymoma"
+      ],
+      "source": "ClinicalTrials.gov · City of Hope",
+      "url": "https://clinicaltrials.gov/study/NCT08002969",
+      "title": "City of Hope posts pooled EGFR/IL13Rα2 CAR-T protocol for pediatric-type CNS tumors",
+      "summary": "The NCI-collaborative, single-group Phase 1/2 trial NCT08002969 plans to enroll 66 participants aged 4 years or older with EGFR-altered or IL13Rα2-positive pediatric high-grade glioma or high-grade ependymoma, using lymphodepletion followed by intraventricular pooled CAR T cells. It is not yet recruiting, lists an estimated November 2027 start and has no upper age limit; the registry contains no human safety or efficacy results."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "care",
+        "survivorship"
+      ],
+      "source": "ClinicalTrials.gov · Västra Götaland Region",
+      "url": "https://clinicaltrials.gov/study/NCT08002813",
+      "title": "International MOVE trial will test remote exercise after medulloblastoma treatment",
+      "summary": "NCT08002813 is a planned randomized supportive-care trial comparing immediate versus delayed access to a 24-week remote exercise and activity program in 150 patients aged 3–18 who completed medulloblastoma treatment 6–48 weeks earlier. The primary endpoint is quality of life at 24 weeks; the study is not yet recruiting, has an estimated January 2027 start and provides no outcome data."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "British Journal of Haematology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43212757/",
+      "title": "NOPHO cohort links cytogenetic change at pediatric AML relapse with poorer survival",
+      "summary": "Among 190 first hematologic relapses in Nordic countries and Hong Kong, 110 children had cytogenetic results at diagnosis and relapse; 74 showed karyotype changes, which were associated with poorer adjusted overall survival. The retrospective cohort had paired results for only 58% of relapses and cannot show that changing treatment according to repeat cytogenetics improves outcomes."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "teams",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43211009/",
+      "title": "Small training pilot tests health-literacy education for pediatric oncology providers",
+      "summary": "A single-center team gave a 45-minute health-literacy communication workshop to 32 pediatric oncology fellows, advanced-practice providers and physicians. Thirteen completed the post-workshop assessment and showed gains in selected knowledge measures; the small self-selected sample, substantial follow-up attrition and absence of caregiver or patient outcomes limit conclusions about clinical impact."
     }
   ]
 }
