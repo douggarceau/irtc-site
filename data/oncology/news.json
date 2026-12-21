@@ -774,6 +774,45 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43211009/",
       "title": "Small training pilot tests health-literacy education for pediatric oncology providers",
       "summary": "A single-center team gave a 45-minute health-literacy communication workshop to 32 pediatric oncology fellows, advanced-practice providers and physicians. Thirteen completed the post-workshop assessment and showed gains in selected knowledge measures; the small self-selected sample, substantial follow-up attrition and absence of caregiver or patient outcomes limit conclusions about clinical impact."
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "advances",
+      "topics": [
+        "neuroblastoma",
+        "hrnb"
+      ],
+      "source": "bioRxiv",
+      "url": "https://doi.org/10.64898/2026.12.16.774533",
+      "title": "Preprint maps an immunosuppressive macrophage–fibroblast niche in high-risk neuroblastoma",
+      "summary": "Researchers combined single-cell RNA sequencing, spatial transcriptomics, multiplex imaging and functional assays to identify a C1q-expressing macrophage/POSTN-positive fibroblast niche expanded in high-risk neuroblastoma; estimated POSTN-positive fibroblast abundance was associated with poorer event-free survival in an independent cohort. The work is a preprint awaiting peer review, its signaling candidates are not validated treatment targets and it provides no clinical intervention evidence."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "advances",
+      "topics": [
+        "care",
+        "survivorship",
+        "general"
+      ],
+      "source": "Medicine & Science in Sports & Exercise",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217812/",
+      "title": "St. Jude cohort links lower muscle strength with exercise intolerance in young survivors",
+      "summary": "Among 478 childhood cancer survivors aged 18 or younger in the St. Jude Lifetime Cohort, 55.2% met the study definition for exercise intolerance, and impaired grip or knee-extension strength was associated with roughly twice the adjusted odds of intolerance. The cross-sectional analysis cannot establish direction or show that strength training improves fitness, mobility or social outcomes."
+    },
+    {
+      "date": "2026-12-19",
+      "kind": "advances",
+      "topics": [
+        "kidney",
+        "wilms",
+        "care",
+        "general"
+      ],
+      "source": "International Journal of Pediatrics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43217363/",
+      "title": "Addis Ababa record study reports remission patterns in childhood Wilms tumor",
+      "summary": "A single-center cross-sectional medical-record study reported a 46.6% remission rate and found lower odds of remission with advanced stage, high-risk histology, treatment default and loss to follow-up. The abstract does not report the cohort size, and the observational design, record quality and single-center setting prevent causal interpretation or comparison of treatment approaches."
     }
   ]
 }
