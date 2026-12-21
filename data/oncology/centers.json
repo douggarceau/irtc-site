@@ -5655,6 +5655,46 @@
       "url": "https://www.akademiska.se/en/care-departments/childrens-hospital/paediatric-haematology-and-oncology/childrens-department-for-blood-and-tumor-diseases/",
       "topics": [],
       "region": ""
+    },
+    {
+      "name": "Tikur Anbessa Specialized Hospital",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "kind": "Care & research",
+      "source": "Addis Ababa University",
+      "url": "https://etd.aau.edu.et/items/3aff9f49-bb77-494b-bcb0-f6ec10e088c2",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "Jimma University Medical Center",
+      "city": "Jimma",
+      "country": "Ethiopia",
+      "kind": "Care & research",
+      "source": "Jimma University",
+      "url": "https://ju.edu.et/jimma-university-leads-national-dissemination-workshop-on-digital-innovation-in-pediatric-oncology-care/",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "St. Paul’s Hospital Millennium Medical College",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "kind": "Care & research",
+      "source": "St. Jude Global Alliance",
+      "url": "https://global.stjude.org/en-us/global-alliance/members.html",
+      "topics": [],
+      "region": ""
+    },
+    {
+      "name": "University of Gondar Comprehensive Specialized Hospital",
+      "city": "Gondar",
+      "country": "Ethiopia",
+      "kind": "Care & research",
+      "source": "University of Gondar",
+      "url": "https://hospital.uog.edu.et/pediatrics-services/",
+      "topics": [],
+      "region": ""
     }
   ]
 }
