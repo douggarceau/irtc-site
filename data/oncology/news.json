@@ -813,6 +813,58 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43217363/",
       "title": "Addis Ababa record study reports remission patterns in childhood Wilms tumor",
       "summary": "A single-center cross-sectional medical-record study reported a 46.6% remission rate and found lower odds of remission with advanced stage, high-risk histology, treatment default and loss to follow-up. The abstract does not report the cohort size, and the observational design, record quality and single-center setting prevent causal interpretation or comparison of treatment approaches."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "medulloblastoma"
+      ],
+      "source": "AJNR",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43223704/",
+      "title": "Metastatic medulloblastoma cohort tests molecular-group imaging patterns",
+      "summary": "A retrospective study of 46 children with methylation-classified metastatic medulloblastoma found supratentorial involvement more often in Group 4 than SHH among those metastatic at diagnosis, while Group 3 had worse survival than Group 4. Most other proposed group-specific imaging patterns were not reproduced; the small metastatic-only cohort, especially its WNT and SHH subsets, cannot establish reliable diagnostic or prognostic rules."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "advances",
+      "topics": [
+        "neuroblastoma",
+        "hrnb",
+        "care",
+        "transplant"
+      ],
+      "source": "Blood Research",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43222163/",
+      "title": "Taiwan center compares transplant-conditioning eras in high-risk neuroblastoma",
+      "summary": "A single-center retrospective cohort compared 25 transplanted children treated in a carboplatin-etoposide-melphalan era with 15 treated in a later busulfan-melphalan era. Survival did not differ significantly, while severe mucositis and febrile neutropenia were less frequent in the later era; regimen and calendar period were inseparable, follow-up differed and the study does not establish comparative efficacy."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "PLOS ONE",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43222356/",
+      "title": "Northern Egypt study finds limited disclosure of complementary medicine use",
+      "summary": "In a mixed-methods study at one pediatric oncology referral center, 24 of 63 parents reported traditional or complementary medicine use after diagnosis, most often nutritional practices, and disclosure to clinicians was uncommon. The self-reported single-center survey and nine qualitative interviews cannot estimate broader prevalence or establish the safety or effectiveness of any practice."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "clinical",
+      "topics": [
+        "care",
+        "family",
+        "general"
+      ],
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT08006531",
+      "title": "Oxford posts pilot of parent-led developmental play during active cancer treatment",
+      "summary": "University of Oxford registered a single-center, non-randomized pilot targeting 20 children aged five or younger receiving systemic treatment for non-CNS cancers. The Building Brains Together intervention uses brief parent-led play activities for three months; the study is not yet recruiting and is designed to test feasibility and acceptability, not whether the program improves neurodevelopment."
     }
   ]
 }
