@@ -5695,6 +5695,100 @@
       "url": "https://hospital.uog.edu.et/pediatrics-services/",
       "topics": [],
       "region": ""
+    },
+    {
+      "name": "Taipei Medical University Hospital",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Linkou Chang Gung Memorial Hospital",
+      "city": "Taoyuan",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Taichung Veterans General Hospital",
+      "city": "Taichung",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Taipei Veterans General Hospital",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "National Cheng Kung University Hospital",
+      "city": "Tainan",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "National Taiwan University Children’s Hospital",
+      "city": "Taipei",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Kaohsiung Medical University Chung-Ho Memorial Hospital",
+      "city": "Kaohsiung",
+      "country": "Taiwan",
+      "kind": "Care & research",
+      "source": "Taiwan Pediatric Brain Tumor Consortium",
+      "url": "https://www.tpbtc.org.tw/OnePage_en.aspx?tid=208",
+      "topics": [
+        "brain"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Alexandria University Children’s Cancer Hospital – Borg El Arab",
+      "city": "Alexandria",
+      "country": "Egypt",
+      "kind": "Care & research",
+      "source": "Alexandria University Hospitals",
+      "url": "https://auhospitals.alexu.edu.eg/?page_id=1598",
+      "topics": [],
+      "region": ""
     }
   ]
 }
