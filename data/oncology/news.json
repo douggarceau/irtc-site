@@ -877,6 +877,73 @@
       "url": "https://doi.org/10.20944/preprints202612.2198.v1",
       "title": "Preprint finds uneven developmental profiles during treatment in children under six",
       "summary": "An exploratory cross-sectional study assessed 44 children aged five or younger during active cancer treatment and found broadly age-expected scores in several domains, while gross-motor performance was lower and more variable in the tested subgroup. The preprint is not peer reviewed, diagnoses and treatments were heterogeneous, some assessments involved very small subsets, and the study cannot show change over time or benefit from an intervention."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "care"
+      ],
+      "source": "JCO Global Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43233405/",
+      "title": "Kenyan study pinpoints delays in care for children with CNS tumors",
+      "summary": "A retrospective review of 502 children aged 0–14 at two Kenyan referral hospitals found a median of 58 days from symptom onset to imaging and two days from imaging to neurosurgical review. For children with documented dates after surgery, the median was 49 days from the pathology report to oncology review. Missing dates and the two-hospital design limit generalizability."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "ependymoma",
+        "care",
+        "survivorship"
+      ],
+      "source": "Journal of Neuro-Oncology · HIT2000",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43231346/",
+      "title": "HIT2000 follow-up finds frequent hearing toxicity after pediatric brain tumor treatment",
+      "summary": "In an observational analysis of 101 children treated on HIT2000 (NCT00303810), 65% developed hearing toxicity of at least grade 1 over a median six years of audiology follow-up. Higher cumulative cisplatin exposure remained associated with hearing toxicity after adjustment. The association with cochlear radiation dose was borderline, and exploratory dose cutoffs were not validated."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "care",
+        "survivorship"
+      ],
+      "source": "Neuro-Oncology Advances",
+      "url": "https://doi.org/10.1093/noajnl/vdag303",
+      "title": "MARLEN study models cognitive outcomes after childhood medulloblastoma",
+      "summary": "A prospective single-center cohort followed 46 children with serial IQ testing for up to 10 years after treatment. In model simulations, age at diagnosis had the largest effect on predicted scores, with smaller effects for hydrocephalus and sex. The model has not been validated in an independent cohort."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "cml",
+        "care",
+        "transplant"
+      ],
+      "source": "Haematologica · EBMT Pediatric Diseases Working Party",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43230948/",
+      "title": "EBMT registry reports long-term transplant outcomes in children with CML",
+      "summary": "Among 209 children transplanted between 2006 and 2022, estimated eight-year progression-free survival was 73% in first chronic phase, 53% in later chronic phases and 65% in advanced or blast phase. Estimated eight-year chronic graft-versus-host disease incidence was 30%. The retrospective registry included only transplant recipients, so it cannot compare transplant with continued drug therapy."
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "advances",
+      "topics": [
+        "histiocytosis",
+        "lch"
+      ],
+      "source": "BMC Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43229049/",
+      "title": "Small pediatric LCH study finds blood biomarker patterns differ by treatment",
+      "summary": "Researchers tracked BRAF V600E in 134 samples from eight children with Langerhans cell histiocytosis. In multisystem disease, plasma levels tracked disease activity during conventional chemotherapy, while blood-cell levels fluctuated during dabrafenib treatment without clinical signs of disease. The small observational cohort cannot establish when either measurement should guide care."
     }
   ]
 }
