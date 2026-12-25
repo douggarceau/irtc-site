@@ -944,6 +944,55 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43229049/",
       "title": "Small pediatric LCH study finds blood biomarker patterns differ by treatment",
       "summary": "Researchers tracked BRAF V600E in 134 samples from eight children with Langerhans cell histiocytosis. In multisystem disease, plasma levels tracked disease activity during conventional chemotherapy, while blood-cell levels fluctuated during dabrafenib treatment without clinical signs of disease. The small observational cohort cannot establish when either measurement should guide care."
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "teams",
+      "topics": [
+        "brain",
+        "care",
+        "survivorship"
+      ],
+      "source": "Cleveland Clinic Children’s",
+      "url": "https://consultqd.clevelandclinic.org/meet-amy-smith-md-director-of-cleveland-clinic-childrens-pediatric-neuro-oncology-program",
+      "title": "Cleveland Clinic’s pediatric neuro-oncology director outlines program priorities",
+      "summary": "In a December interview, pediatric neuro-oncology director Amy Smith described plans to coordinate care and trials across Cleveland Clinic Children’s hematology-oncology service, the Cancer Institute and the Brain Tumor Center. She also identified access to rehabilitation and other survivorship services as a priority. The hospital did not give rollout dates for new services."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "JNCI Cancer Spectrum",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43235464/",
+      "title": "Pediatric AML study links higher ozone exposure to intensive care needs at diagnosis",
+      "summary": "In a multicenter cohort of 901 children with acute myeloid leukemia, higher estimated ozone exposure was associated with a 35% higher risk of needing intensive care support at presentation. Early mortality associations appeared only in analyses restricted to complete records. Area-level exposure estimates and the observational design limit causal conclusions."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "teams",
+      "topics": [
+        "care",
+        "general"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43230758/",
+      "title": "Jordan pediatric oncology wards report fewer blood tests after ordering changes",
+      "summary": "Two pediatric oncology wards paired ordering guidelines with physician and nurse training. In an interrupted time-series analysis, lab panels per patient-day fell 24% and hemoglobin specimens, a proxy for blood draws, fell 16%. ICU transfers did not increase significantly, while severe anemia became more frequent over time. The single-center design cannot establish what caused the anemia trend."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "advances",
+      "topics": [
+        "kidney",
+        "wilms"
+      ],
+      "source": "Journal of Pediatric Surgery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43234126/",
+      "title": "U.S. registry documents gaps in lymph-node sampling during Wilms tumor surgery",
+      "summary": "Among 2,541 patients diagnosed before age 20, with a median age of three, 45% had at least five lymph nodes sampled and 14% had none. Sampling improved between 2000 and 2022. The retrospective registry analysis excluded cases with missing sampling data and did not test whether changes in sampling improved survival."
     }
   ]
 }
