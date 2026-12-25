@@ -5852,6 +5852,76 @@
         "transplant"
       ],
       "region": ""
+    },
+    {
+      "name": "Yeolyan Hematology and Oncology Center – Pediatric Cancer and Blood Disorders Center",
+      "city": "Yerevan",
+      "country": "Armenia",
+      "kind": "Care & research",
+      "source": "Yeolyan Hematology and Oncology Center",
+      "url": "https://yeolyan.org/en/clinics/pediatric-oncology-department/",
+      "topics": [
+        "brain",
+        "leukemia",
+        "lymphoma",
+        "neuroblastoma",
+        "care",
+        "transplant"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Dharmais National Cancer Hospital – Pediatric Oncology",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "kind": "Treatment",
+      "source": "Dharmais National Cancer Hospital",
+      "url": "https://www.rskdharmais.go.id/layanan/onkologi-anak/poliklinik-onkologi-anak",
+      "topics": [
+        "care",
+        "transplant"
+      ],
+      "region": ""
+    },
+    {
+      "name": "Kilimanjaro Christian Medical Centre – Pediatric Oncology",
+      "city": "Moshi",
+      "country": "Tanzania",
+      "kind": "Care & research",
+      "source": "ACT for Children",
+      "url": "https://act-4-children.org/the-initiative/",
+      "topics": [],
+      "region": "Kilimanjaro"
+    },
+    {
+      "name": "National Cancer Institute, Nagpur – Pediatric Oncology",
+      "city": "Nagpur",
+      "country": "India",
+      "kind": "Care & research",
+      "source": "National Cancer Institute, Nagpur",
+      "url": "https://ncinagpur.in/department_PaediatricOncology_.php",
+      "topics": [],
+      "region": "Maharashtra"
+    },
+    {
+      "name": "Hospital Escuela – Pediatric Hematology and Oncology",
+      "city": "Tegucigalpa",
+      "country": "Honduras",
+      "kind": "Treatment",
+      "source": "Fundación Hondureña para el Niño con Cáncer",
+      "url": "https://salvamivida.org/ubicaciones",
+      "topics": [],
+      "region": "Francisco Morazán"
+    },
+    {
+      "name": "Hospital Mario Catarino Rivas – Pediatric Oncology",
+      "city": "San Pedro Sula",
+      "country": "Honduras",
+      "kind": "Treatment",
+      "source": "Fundación Hondureña para el Niño con Cáncer",
+      "url": "https://salvamivida.org/ubicaciones",
+      "topics": [],
+      "region": "Cortés"
     }
   ]
 }
