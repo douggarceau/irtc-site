@@ -993,6 +993,20 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43234126/",
       "title": "U.S. registry documents gaps in lymph-node sampling during Wilms tumor surgery",
       "summary": "Among 2,541 patients diagnosed before age 20, with a median age of three, 45% had at least five lymph nodes sampled and 14% had none. Sampling improved between 2000 and 2022. The retrospective registry analysis excluded cases with missing sampling data and did not test whether changes in sampling improved survival."
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "caregivers",
+      "topics": [
+        "leukemia",
+        "all-leukemia",
+        "care",
+        "survivorship"
+      ],
+      "source": "Acta Paediatrica",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43229397/",
+      "title": "Swedish study finds memory and learning difficulties after childhood ALL",
+      "summary": "A Swedish cross-sectional study evaluated 61 childhood acute lymphoblastic leukemia survivors a median of eight years after diagnosis. Visual-learning and working-memory difficulties were more common than expected for age, while health-related quality of life was comparable to reference values. Outcomes did not differ significantly by history of acute central nervous system toxicity during treatment, but only 15 survivors had that history."
     }
   ]
 }
