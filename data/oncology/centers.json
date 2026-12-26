@@ -5922,6 +5922,99 @@
       "url": "https://salvamivida.org/ubicaciones",
       "topics": [],
       "region": "Cortés"
+    },
+    {
+      "name": "Mbingo Baptist Hospital – Pediatric Oncology",
+      "city": "Mbingo",
+      "country": "Cameroon",
+      "kind": "Treatment",
+      "source": "Mbingo Baptist Hospital",
+      "url": "https://mbingo.org/pediatrics/",
+      "topics": [
+        "lymphoma",
+        "burkitt"
+      ],
+      "region": "Northwest"
+    },
+    {
+      "name": "Centre Mère et Enfant de la Fondation Chantal Biya – Pediatric Oncology",
+      "city": "Yaoundé",
+      "country": "Cameroon",
+      "kind": "Treatment",
+      "source": "GFAOP",
+      "url": "https://www.gfaop.org/cameroun/",
+      "topics": [],
+      "region": "Centre"
+    },
+    {
+      "name": "Mboppi Baptist Hospital",
+      "city": "Douala",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Littoral"
+    },
+    {
+      "name": "Baptist Hospital Mutengene",
+      "city": "Mutengene",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Southwest"
+    },
+    {
+      "name": "Meskine Baptist Hospital",
+      "city": "Maroua",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Far North"
+    },
+    {
+      "name": "Ngaoubela Protestant Hospital",
+      "city": "Ngaoubela",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Adamawa"
+    },
+    {
+      "name": "Mount Mary Catholic Hospital",
+      "city": "Buea",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Southwest"
+    },
+    {
+      "name": "Banso Baptist Hospital",
+      "city": "Kumbo",
+      "country": "Cameroon",
+      "kind": "Shared care",
+      "source": "World Child Cancer",
+      "url": "https://worldchildcancer.org/countries/cameroon/?geo=us",
+      "topics": [],
+      "region": "Northwest"
+    },
+    {
+      "name": "Hospital General de Atlántida – Pediatric Hematology and Oncology",
+      "city": "La Ceiba",
+      "country": "Honduras",
+      "kind": "Treatment",
+      "source": "Fundación Hondureña para el Niño con Cáncer",
+      "url": "https://salvamivida.org/ubicaciones",
+      "topics": [],
+      "region": "Atlántida"
     }
   ]
 }
