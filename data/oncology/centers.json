@@ -6015,6 +6015,64 @@
       "url": "https://salvamivida.org/ubicaciones",
       "topics": [],
       "region": "Atlántida"
+    },
+    {
+      "name": "Clinical Center for Pediatric Medicine – Pediatric Oncology and Bone Marrow Transplant Clinic",
+      "city": "Lviv",
+      "country": "Ukraine",
+      "kind": "Care & research",
+      "source": "Ministry of Health of Ukraine",
+      "url": "https://moz.gov.ua/en/princess-maxima-center-for-pediatric-oncology-utrecht-netherlands-and-the-lviv-regional-council-s-municipal-non-commercial-enterprise-clinical-center-for-pediatric-medicine-lviv-ukraine",
+      "topics": [
+        "care",
+        "transplant"
+      ],
+      "region": "Lviv Oblast"
+    },
+    {
+      "name": "Saint Nicholas Children’s Hospital – Pediatric Oncology, Hematology and Immunology",
+      "city": "Lviv",
+      "country": "Ukraine",
+      "kind": "Treatment",
+      "source": "First Medical Association of Lviv",
+      "url": "https://1tmo.lviv.ua/viddilennya-dytyachoyi-onkologiyi-gematologiyi-ta-imunologiyi-likarnya-svyatogo-mykolaya/",
+      "topics": [],
+      "region": "Lviv Oblast"
+    },
+    {
+      "name": "Hospital de Niños Dr. Ricardo Gutiérrez – Oncology Service",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "kind": "Treatment",
+      "source": "Buenos Aires City Government",
+      "url": "https://buenosaires.gob.ar/gcaba_historico/salud/hospitalgutierrez/ocnologia",
+      "topics": [],
+      "region": "Autonomous City of Buenos Aires"
+    },
+    {
+      "name": "Instituto Multidisciplinario de Investigaciones en Patologías Pediátricas – Molecular Biology Laboratory",
+      "city": "Buenos Aires",
+      "country": "Argentina",
+      "kind": "Research lab",
+      "source": "CONICET / IMIPP",
+      "url": "https://imipp.conicet.gov.ar/un-proyecto-del-imipp-sobre-oncologia-pediatrica-obtiene-financiamiento-pits-del-conicet/",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "lymphoma",
+        "burkitt"
+      ],
+      "region": "Autonomous City of Buenos Aires"
+    },
+    {
+      "name": "Hospital Metropolitano – Pediatric Hematology and Oncology",
+      "city": "Quito",
+      "country": "Ecuador",
+      "kind": "Treatment",
+      "source": "Hospital Metropolitano",
+      "url": "https://www.hospitalmetropolitano.org/es/nuestros-medicos/dep-medicina-interna/oncologia-hm/oncologia-pediatrica",
+      "topics": [],
+      "region": "Pichincha"
     }
   ]
 }
