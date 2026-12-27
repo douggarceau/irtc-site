@@ -1007,6 +1007,70 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43229397/",
       "title": "Swedish study finds memory and learning difficulties after childhood ALL",
       "summary": "A Swedish cross-sectional study evaluated 61 childhood acute lymphoblastic leukemia survivors a median of eight years after diagnosis. Visual-learning and working-memory difficulties were more common than expected for age, while health-related quality of life was comparable to reference values. Outcomes did not differ significantly by history of acute central nervous system toxicity during treatment, but only 15 survivors had that history."
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "care"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43242314/",
+      "title": "Study links an EPAS1 variant to a kidney-function marker after cisplatin in pediatric medulloblastoma",
+      "summary": "A genome-wide association study of 230 patients with pediatric medulloblastoma linked an EPAS1 variant to a larger rise in serum creatinine after cisplatin. The association reached genome-wide significance, but it needs independent validation before it can inform treatment decisions."
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "care"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43242387/",
+      "title": "Lviv study tracks premature catheter removal in children with solid and CNS tumors",
+      "summary": "A single-center review in Ukraine tracked 305 central venous catheters in 242 children. Sixty catheters were removed early, 42 because of infection. The study found no statistically clear change between prewar and wartime periods after adjustment, but the confidence interval still allowed for substantially higher wartime risk."
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "teams",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "lymphoma",
+        "burkitt"
+      ],
+      "source": "CONICET / IMIPP",
+      "url": "https://imipp.conicet.gov.ar/un-proyecto-del-imipp-sobre-oncologia-pediatrica-obtiene-financiamiento-pits-del-conicet/",
+      "title": "Argentina funds pediatric liquid-biopsy study for brain tumors and Burkitt lymphoma",
+      "summary": "CONICET awarded a three-year grant to a Buenos Aires team to identify tumor markers in pediatric gliomas, medulloblastoma and Burkitt lymphoma. The team will test whether the markers can be detected in blood or cerebrospinal fluid. Clinical utility remains unproven."
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "survivorship"
+      ],
+      "source": "Journal of Adolescent and Young Adult Oncology",
+      "url": "https://journals.sagepub.com/doi/10.1177/21565333261516276",
+      "title": "German teams report staffing and funding barriers to childhood cancer follow-up",
+      "summary": "In an interview study embedded in Germany’s AELKI trial, clinicians described better coordination and greater attention to psychosocial needs after introducing multidisciplinary follow-up for childhood cancer survivors. Staffing shortages and uncertain funding persisted. The study drew on 12 interviews before implementation and 17 afterward and focused on staff experience."
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family",
+        "transplant"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/1545-5017.70977",
+      "title": "SickKids evaluates its inpatient portal for pediatric oncology and transplant families",
+      "summary": "In a Toronto pilot, 27 of 30 surveyed caregivers used the inpatient portal to access information such as results and schedules. Some requested clearer test displays and timelier access. The small, single-center survey assessed caregiver experience with an English-language portal and measured reported use and satisfaction."
     }
   ]
 }
