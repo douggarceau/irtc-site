@@ -6073,6 +6073,39 @@
       "url": "https://www.hospitalmetropolitano.org/es/nuestros-medicos/dep-medicina-interna/oncologia-hm/oncologia-pediatrica",
       "topics": [],
       "region": "Pichincha"
+    },
+    {
+      "name": "Pakistan Institute of Medical Sciences Children’s Hospital – Pediatric Hematology, Oncology and Bone Marrow Transplant",
+      "city": "Islamabad",
+      "country": "Pakistan",
+      "kind": "Care & research",
+      "source": "Pakistan Institute of Medical Sciences",
+      "url": "https://www.pims.gov.pk/department-pediatric-oncology.php",
+      "topics": [
+        "care",
+        "transplant"
+      ],
+      "region": "Islamabad Capital Territory"
+    },
+    {
+      "name": "Philippine Children’s Medical Center – Cancer and Hematology Center",
+      "city": "Quezon City",
+      "country": "Philippines",
+      "kind": "Care & research",
+      "source": "Philippine Children’s Medical Center",
+      "url": "https://pcmc.gov.ph/service/cancer-and-hermatology-center/",
+      "topics": [],
+      "region": "Metro Manila"
+    },
+    {
+      "name": "Samitivej International Children’s Hospital – Pediatric Cancer Center",
+      "city": "Bangkok",
+      "country": "Thailand",
+      "kind": "Treatment",
+      "source": "Samitivej International Children’s Hospital",
+      "url": "https://www.samitivejchildren.com/en/our-centers/pediatric-cancer-center",
+      "topics": [],
+      "region": "Bangkok"
     }
   ]
 }
