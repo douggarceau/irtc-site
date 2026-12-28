@@ -1071,6 +1071,18 @@
       "url": "https://onlinelibrary.wiley.com/doi/10.1002/1545-5017.70977",
       "title": "SickKids evaluates its inpatient portal for pediatric oncology and transplant families",
       "summary": "In a Toronto pilot, 27 of 30 surveyed caregivers used the inpatient portal to access information such as results and schedules. Some requested clearer test displays and timelier access. The small, single-center survey assessed caregiver experience with an English-language portal and measured reported use and satisfaction."
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "aml"
+      ],
+      "source": "International Journal of Cancer",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ijc.70804",
+      "title": "CD276 expression identifies a higher-risk group in pediatric AML",
+      "summary": "A retrospective study linked higher CD276 expression to poorer survival in pediatric AML, including among children with no measurable residual disease after treatment. The survival association held in a separate Chinese cohort of 140 pediatric patients. An exploratory subgroup showed higher mortality with gemtuzumab ozogamicin, a finding that needs prospective validation before it can guide treatment."
     }
   ]
 }
