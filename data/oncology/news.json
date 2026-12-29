@@ -1083,6 +1083,56 @@
       "url": "https://onlinelibrary.wiley.com/doi/10.1002/ijc.70804",
       "title": "CD276 expression identifies a higher-risk group in pediatric AML",
       "summary": "A retrospective study linked higher CD276 expression to poorer survival in pediatric AML, including among children with no measurable residual disease after treatment. The survival association held in a separate Chinese cohort of 140 pediatric patients. An exploratory subgroup showed higher mortality with gemtuzumab ozogamicin, a finding that needs prospective validation before it can guide treatment."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "caregivers",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "care",
+        "survivorship"
+      ],
+      "source": "JAMA Network Open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43245248/",
+      "title": "Model estimates late health risks after childhood medulloblastoma",
+      "summary": "A simulation informed by 924 five-year survivors diagnosed from 1970 to 1999 estimated that 46% would reach age 50, with an uncertainty interval of 35% to 57%. Compared with the 1970s, the model projected fewer late recurrences but more strokes and subsequent malignant glial tumors among survivors treated in the 1990s. The estimates reflect historical treatment and may not apply to children treated today."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "general"
+      ],
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT07773454",
+      "title": "Pediatric zanzalintinib trial opens recruitment for relapsed or refractory solid tumors",
+      "summary": "The Dec. 28 registry update changed Exelixis’s phase 1 trial, NCT07773454, to recruiting. The trial includes eligible children and adolescents with solid tumors, including primary CNS tumors. It will assess safety and tolerability and seek a dose for later trials. Results have yet to be posted."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "teams",
+      "topics": [
+        "general",
+        "care"
+      ],
+      "source": "Government of Castilla-La Mancha",
+      "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-de-garcia-page-refuerza-la-atencion-oncohematologica-infantil-en-albacete-con-un-nuevo",
+      "title": "Albacete expands pediatric oncology day care with dedicated nursing",
+      "summary": "Castilla-La Mancha reported that Albacete’s university hospital expanded its pediatric day unit from four to seven treatment and observation stations and assigned dedicated pediatric nursing staff. The unit, which primarily serves pediatric hematology and oncology, has operated in its new space since Nov. 17. The announcement reported capacity and staffing changes."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "caregivers",
+      "topics": [
+        "care",
+        "family"
+      ],
+      "source": "Clinical Pediatrics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43244746/",
+      "title": "Small study finds less distress during pediatric cancer port access with virtual reality",
+      "summary": "In a before-and-after study of 55 children aged 6 to 10 with cancer, fear, anxiety and pain scores were lower during port access with virtual reality, and parents reported greater satisfaction. The study used a single group, so the effect of virtual reality could not be separated from other differences between the procedures."
     }
   ]
 }
