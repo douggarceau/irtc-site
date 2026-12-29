@@ -6106,6 +6106,26 @@
       "url": "https://www.samitivejchildren.com/en/our-centers/pediatric-cancer-center",
       "topics": [],
       "region": "Bangkok"
+    },
+    {
+      "name": "Complejo Hospitalario Universitario de Albacete – Pediatric Hematology and Oncology Day Hospital",
+      "city": "Albacete",
+      "country": "Spain",
+      "kind": "Treatment",
+      "source": "Government of Castilla-La Mancha",
+      "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/el-gobierno-de-garcia-page-refuerza-la-atencion-oncohematologica-infantil-en-albacete-con-un-nuevo",
+      "topics": [],
+      "region": "Castilla-La Mancha"
+    },
+    {
+      "name": "Hospital Pediátrico de Alta Complejidad de Ciudad de la Salud – Pediatric Hematology and Oncology",
+      "city": "Panama City",
+      "country": "Panama",
+      "kind": "Treatment",
+      "source": "Caja de Seguro Social",
+      "url": "https://prensa.css.gob.pa/2025/02/17/realizan-jornada-de-concientizacion-sobre-el-cancer-infantil-en-la-ciudad-de-la-salud/",
+      "topics": [],
+      "region": "Panamá"
     }
   ]
 }
