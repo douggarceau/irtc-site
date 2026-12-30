@@ -6126,6 +6126,26 @@
       "url": "https://prensa.css.gob.pa/2025/02/17/realizan-jornada-de-concientizacion-sobre-el-cancer-infantil-en-la-ciudad-de-la-salud/",
       "topics": [],
       "region": "Panamá"
+    },
+    {
+      "name": "Centre Hospitalier Universitaire de Kigali – Pediatric Hematology and Oncology",
+      "city": "Kigali",
+      "country": "Rwanda",
+      "kind": "Treatment",
+      "source": "University Teaching Hospital of Kigali",
+      "url": "https://www.chuk.rw/clinical-services/pediatrics",
+      "topics": [],
+      "region": "Kigali City"
+    },
+    {
+      "name": "Butaro Cancer Center of Excellence – Pediatric Oncology",
+      "city": "Butaro",
+      "country": "Rwanda",
+      "kind": "Treatment",
+      "source": "Dana-Farber Cancer Institute",
+      "url": "https://www.dana-farber.org/global-health/global-cancer-medicine/rwanda-clinical-care",
+      "topics": [],
+      "region": "Northern Province"
     }
   ]
 }
