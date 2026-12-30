@@ -1133,6 +1133,32 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43244746/",
       "title": "Small study finds less distress during pediatric cancer port access with virtual reality",
       "summary": "In a before-and-after study of 55 children aged 6 to 10 with cancer, fear, anxiety and pain scores were lower during port access with virtual reality, and parents reported greater satisfaction. The study used a single group, so the effect of virtual reality could not be separated from other differences between the procedures."
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "medulloblastoma",
+        "care",
+        "survivorship"
+      ],
+      "source": "Neuro-Oncology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43252582/",
+      "title": "COG follow-up tracks IQ after lower-dose radiation for childhood medulloblastoma",
+      "summary": "A new neurocognitive analysis of the Children’s Oncology Group phase 3 trial ACNS0331 found better IQ trajectories with lower-dose craniospinal irradiation in children younger than 8. The original trial found worse event-free survival with the lower dose in that age group. Cognitive data were available for 353 of 464 participants, limiting the follow-up analysis."
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "dmg"
+      ],
+      "source": "ClinicalTrials.gov",
+      "url": "https://clinicaltrials.gov/study/NCT04773782",
+      "title": "Pediatric avapritinib trial posts results after missing its response endpoint",
+      "summary": "ClinicalTrials.gov posted results on Dec. 29 for ROVER (NCT04773782), a single-arm phase 1/2 study sponsored by Blueprint Medicines, a Sanofi company. The EMA’s assessment reported no confirmed tumor responses among 29 pediatric participants with relapsed or refractory CNS tumors and one fatal intracranial hemorrhage considered treatment-related. A median treatment duration of 1.4 months limited safety conclusions."
     }
   ]
 }
