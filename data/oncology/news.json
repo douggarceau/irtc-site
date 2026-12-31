@@ -1159,6 +1159,33 @@
       "url": "https://clinicaltrials.gov/study/NCT04773782",
       "title": "Pediatric avapritinib trial posts results after missing its response endpoint",
       "summary": "ClinicalTrials.gov posted results on Dec. 29 for ROVER (NCT04773782), a single-arm phase 1/2 study sponsored by Blueprint Medicines, a Sanofi company. The EMA’s assessment reported no confirmed tumor responses among 29 pediatric participants with relapsed or refractory CNS tumors and one fatal intracranial hemorrhage considered treatment-related. A median treatment duration of 1.4 months limited safety conclusions."
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "advances",
+      "topics": [
+        "brain",
+        "care",
+        "survivorship"
+      ],
+      "source": "International Journal of Radiation Oncology, Biology, Physics",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43254174/",
+      "title": "Review compares MRI changes after proton and photon radiation for pediatric CNS tumors",
+      "summary": "A systematic review of 36 studies estimated that MRI changes accompanied by symptoms occurred in 5.4% of children after proton therapy and 3.4% after photon therapy. The difference was statistically inconclusive. Only four studies reported outcomes for both treatments, and differences in study design, imaging and outcome definitions limited the comparison."
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "advances",
+      "topics": [
+        "rare",
+        "lung",
+        "care",
+        "predisposition"
+      ],
+      "source": "Current Oncology",
+      "url": "https://www.mdpi.com/1718-7729/34/1/23",
+      "title": "Polish case series describes diagnostic pitfalls in childhood pleuropulmonary blastoma",
+      "summary": "A Gdańsk center reviewed four suspected cases. Three were ultimately confirmed as pleuropulmonary blastoma, including two initially treated for presumed infection around the lung. Expert pathology reclassified one suspected case as rhabdomyosarcoma. The small, single-center series limits conclusions about how often these diagnostic errors occur."
     }
   ]
 }
