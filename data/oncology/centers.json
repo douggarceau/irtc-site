@@ -6146,6 +6146,46 @@
       "url": "https://www.dana-farber.org/global-health/global-cancer-medicine/rwanda-clinical-care",
       "topics": [],
       "region": "Northern Province"
+    },
+    {
+      "name": "Japan Heart Asia Children’s Medical Center – Pediatric Oncology",
+      "city": "Ta Khmau",
+      "country": "Cambodia",
+      "kind": "Treatment",
+      "source": "Japan Heart",
+      "url": "https://www.japanheart.org/en/en-topics/en-activity-report/cambodia-new-hospitaljapans-large-scale-childrens-hospital-20251216.html",
+      "topics": [],
+      "region": "Kandal"
+    },
+    {
+      "name": "Dr. Cipto Mangunkusumo National Central Public Hospital – Pediatric Oncology",
+      "city": "Jakarta",
+      "country": "Indonesia",
+      "kind": "Care & research",
+      "source": "Princess Máxima Center for Pediatric Oncology",
+      "url": "https://research.prinsesmaximacentrum.nl/en/news/maxima-international-expands-its-impact-in-indonesia",
+      "topics": [],
+      "region": "Special Capital Region of Jakarta"
+    },
+    {
+      "name": "Dr. Soetomo Hospital – Pediatric Oncology",
+      "city": "Surabaya",
+      "country": "Indonesia",
+      "kind": "Care & research",
+      "source": "Princess Máxima Center for Pediatric Oncology",
+      "url": "https://research.prinsesmaximacentrum.nl/en/news/maxima-international-expands-its-impact-in-indonesia",
+      "topics": [],
+      "region": "East Java"
+    },
+    {
+      "name": "University Clinical Centre Gdańsk – Pediatric Hematology and Oncology",
+      "city": "Gdańsk",
+      "country": "Poland",
+      "kind": "Treatment",
+      "source": "University Clinical Centre Gdańsk",
+      "url": "https://uck.pl/jednostki-szpitala/klinika-dla-dzieci/klinika-pediatrii-hematologii-i-onkologii.html",
+      "topics": [],
+      "region": "Pomeranian Voivodeship"
     }
   ]
 }
