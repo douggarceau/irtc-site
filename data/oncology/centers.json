@@ -6186,6 +6186,36 @@
       "url": "https://uck.pl/jednostki-szpitala/klinika-dla-dzieci/klinika-pediatrii-hematologii-i-onkologii.html",
       "topics": [],
       "region": "Pomeranian Voivodeship"
+    },
+    {
+      "name": "Centro Oncológico Ambulatorio Infantil TROI Araucanía",
+      "city": "Temuco",
+      "country": "Chile",
+      "kind": "Treatment",
+      "source": "Ministry of Health of Chile",
+      "url": "https://www.minsal.cl/presidente-kast-junto-a-ministra-de-salud-inaugura-centro-oncologico-ambulatorio-infantil-en-la-region-de-la-araucania/",
+      "topics": [],
+      "region": "La Araucanía"
+    },
+    {
+      "name": "Hospital Dr. Exequiel González Cortés – National Pediatric Radiotherapy Center",
+      "city": "Santiago (San Miguel)",
+      "country": "Chile",
+      "kind": "Treatment",
+      "source": "Hospital Dr. Exequiel González Cortés",
+      "url": "https://www.hegc.gob.cl/2026/03/07/hegc-presento-el-nuevo-centro-nacional-de-radioterapia-infantojuvenil-de-chile/",
+      "topics": [],
+      "region": "Santiago Metropolitan Region"
+    },
+    {
+      "name": "Hospital da Criança de Alagoas – Pediatric Oncology and Chemotherapy",
+      "city": "Maceió",
+      "country": "Brazil",
+      "kind": "Treatment",
+      "source": "Alagoas State Health Department",
+      "url": "https://www.saude.al.gov.br/hospital-da-crianca-de-alagoas-conta-com-servico-de-oncologia-e-quimioterapia-pediatrica/",
+      "topics": [],
+      "region": "Alagoas"
     }
   ]
 }
