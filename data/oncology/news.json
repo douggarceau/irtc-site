@@ -1186,6 +1186,18 @@
       "url": "https://www.mdpi.com/1718-7729/34/1/23",
       "title": "Polish case series describes diagnostic pitfalls in childhood pleuropulmonary blastoma",
       "summary": "A Gdańsk center reviewed four suspected cases. Three were ultimately confirmed as pleuropulmonary blastoma, including two initially treated for presumed infection around the lung. Expert pathology reclassified one suspected case as rhabdomyosarcoma. The small, single-center series limits conclusions about how often these diagnostic errors occur."
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "all-leukemia"
+      ],
+      "source": "Cancer",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43256698/",
+      "title": "Italian study links somatic variants to residual disease in a pediatric B-ALL subgroup",
+      "summary": "Researchers analyzed RNA sequencing from 300 patients in Italy enrolled in the AIEOP-BFM ALL 2017 study. In a subgroup with chromosomal rearrangements outside the protocol’s risk classification, somatic single-nucleotide variants were associated with detectable residual leukemia after consolidation. The finding was an association within one cohort and needs independent validation before it can inform risk classification."
     }
   ]
 }
