@@ -6216,6 +6216,49 @@
       "url": "https://www.saude.al.gov.br/hospital-da-crianca-de-alagoas-conta-com-servico-de-oncologia-e-quimioterapia-pediatrica/",
       "topics": [],
       "region": "Alagoas"
+    },
+    {
+      "name": "Hospital de Clínicas de Porto Alegre – Pediatric Oncology",
+      "city": "Porto Alegre",
+      "country": "Brazil",
+      "kind": "Care & research",
+      "source": "Hospital de Clínicas de Porto Alegre",
+      "url": "https://www.hcpa.edu.br/assistencia-servicos-medicos-oncologia-pediatrica",
+      "topics": [],
+      "region": "Rio Grande do Sul"
+    },
+    {
+      "name": "Hospital Infantil San Vicente Fundación – Pediatric Oncology",
+      "city": "Medellín",
+      "country": "Colombia",
+      "kind": "Treatment",
+      "source": "San Vicente Fundación",
+      "url": "https://hospitalmedellin.sanvicentefundacion.com/especialidades-y-servicios/pediatria-oncologia/oncologia-pediatrica",
+      "topics": [
+        "eye",
+        "retinoblastoma",
+        "bone",
+        "soft-tissue"
+      ],
+      "region": "Antioquia"
+    },
+    {
+      "name": "SOLCA Guayaquil – Pediatric Oncology",
+      "city": "Guayaquil",
+      "country": "Ecuador",
+      "kind": "Treatment",
+      "source": "SOLCA Guayaquil",
+      "url": "https://www.solca.med.ec/service/hematology/",
+      "topics": [
+        "brain",
+        "leukemia",
+        "lymphoma",
+        "neuroblastoma",
+        "eye",
+        "retinoblastoma",
+        "bone"
+      ],
+      "region": "Guayas"
     }
   ]
 }
