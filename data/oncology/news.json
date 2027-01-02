@@ -1198,6 +1198,65 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/43256698/",
       "title": "Italian study links somatic variants to residual disease in a pediatric B-ALL subgroup",
       "summary": "Researchers analyzed RNA sequencing from 300 patients in Italy enrolled in the AIEOP-BFM ALL 2017 study. In a subgroup with chromosomal rearrangements outside the protocol’s risk classification, somatic single-nucleotide variants were associated with detectable residual leukemia after consolidation. The finding was an association within one cohort and needs independent validation before it can inform risk classification."
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "clinical",
+      "topics": [
+        "brain",
+        "medulloblastoma"
+      ],
+      "source": "International Journal of Radiation Oncology, Biology, Physics",
+      "url": "https://www.redjournal.org/article/S0360-3016%2826%2904612-2/fulltext",
+      "title": "Blood counts during radiation linked to survival in pediatric medulloblastoma",
+      "summary": "In a post hoc analysis of 155 children treated on a phase 3 trial, lower neutrophil counts and severe lymphopenia early in photon radiation were associated with shorter overall survival after adjustment for clinical risk and molecular group. Associations varied by molecular group. The findings need prospective validation before use in risk classification."
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "advances",
+      "topics": [
+        "neuroblastoma"
+      ],
+      "source": "Pediatric Blood & Cancer",
+      "url": "https://stemcellsjournals.onlinelibrary.wiley.com/doi/10.1002/1545-5017.70976",
+      "title": "Multicenter study tracks observation and surgery for childhood ganglioneuroma",
+      "summary": "The Pediatric Surgical Oncology Research Collaborative reviewed 275 children at 26 institutions. Of 61 initially observed, 11 later had surgery. Among 223 resected cases, four tumors were reclassified as nodular ganglioneuroblastoma or neuroblastoma. Progression and long-term disability did not differ significantly, but retrospective treatment selection limits the comparison."
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "teams",
+      "topics": [
+        "general"
+      ],
+      "source": "BMJ Open",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43263542/",
+      "title": "APHOG publishes plan to assess pediatric cancer data infrastructure across Asia",
+      "summary": "The Asian Pediatric Hematology and Oncology Group will use two surveys and optional interviews to map data centers, assess staffing and governance, and identify priorities for multicenter research. The protocol reports no findings, and invitation-based participation may leave some countries or regions underrepresented."
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "advances",
+      "topics": [
+        "leukemia",
+        "lymphoma",
+        "care"
+      ],
+      "source": "Journal of Pediatric Surgery",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43258781/",
+      "title": "Registry study links complications to mortality during pediatric leukemia and lymphoma ECMO",
+      "summary": "A retrospective Extracorporeal Life Support Organization registry analysis covered 376 ECMO runs in 375 patients aged 1–18 with leukemia or lymphoma. Neurologic and metabolic complications were independently associated with higher in-hospital mortality. The analysis included only patients who received ECMO, so it cannot establish the effect of starting ECMO or of preventing complications."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "advances",
+      "topics": [
+        "eye",
+        "retinoblastoma"
+      ],
+      "source": "Ophthalmology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43254239/",
+      "title": "Two international cohorts find higher retinoblastoma incidence in boys",
+      "summary": "The Global Retinoblastoma Study Group analyzed 9,913 children diagnosed in 2024 or 2017. Adjusted incidence was 12% higher in boys in the 2024 cohort, and the earlier cohort also showed higher incidence in boys. The cross-sectional data from participating centers cannot establish why the difference occurred."
     }
   ]
 }
